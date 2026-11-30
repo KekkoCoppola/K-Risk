@@ -1,1009 +1,1773 @@
 /**
- * K-Risk Research Platform — Internationalization (i18n) Module
- * English & Italian Full Scientific Translation Dictionary & Bilingual Datasets
+ * K-Risk · Prototipo interattivo della tesi: testi in italiano e in inglese.
+ * Ogni testo è preso dalla tesi (docs/thesis/main.tex, snapshot SHA-256 a65b486d…40bc8ab);
+ * il commento sopra ogni chiave indica la riga di origine ("ui" = etichetta dell'interfaccia).
+ * I numeri sono scritti come token {{0.703}}: app.js li formatta per lingua
+ * (IT: virgola decimale e punto delle migliaia; EN: punto decimale e virgola delle migliaia).
+ * L'inglese è la traduzione dell'italiano, senza aggiunte.
  */
-
 window.KRISK_I18N = {
-  // Current active language (default 'it')
-  currentLang: localStorage.getItem("krisk_lang") || "it",
-
-  // Static DOM Elements Translations (keyed by data-i18n attribute)
   translations: {
     it: {
-      // Document Metadata
-      page_title: "K-Risk — Piattaforma Scientifica di Screening Non-Invasivo della Malattia Renale Cronica",
-      page_description: "Piattaforma scientifica K-Risk: triage clinico di primo livello per la stima dei marcatori di malattia renale cronica senza esami specialistici. Decision Curve Analysis e diagnostica del tetto informativo.",
-      
-      // Topbar & Navigation
-      git_chip_title: "Commit hash registrato al congelamento del protocollo",
-      theme_btn_title: "Cambia tema (Chiaro / Scuro)",
-      nav_scope: "Scope",
-      nav_cohort: "Coorte",
-      nav_phase_a: "Fase A",
-      nav_phase_b: "Fase B",
-      nav_phase_d: "Fase D",
-      nav_unsupervised: "Non Supervisionato",
-      nav_external: "Validazione NHANES",
-      nav_final_test: "Lockbox & DCA",
-      nav_gallery: "Atlas Grafici",
-      nav_results: "Risultati & Tesi",
+      // ui (titolo della pagina)
+      ui_page_title: "K-Risk · Prototipo interattivo",
+      // r.1069
+      ui_page_description: "Per consultare i risultati senza aprire il codice è stato realizzato un prototipo interattivo.",
+      // ui
+      ui_nav_scroll_prev: "Scorri schede a sinistra",
+      // ui
+      ui_nav_scroll_next: "Scorri schede a destra",
+      // ui
+      ui_tour_label: "Tour del progetto",
+      // ui
+      ui_prev: "← Scheda precedente",
+      // ui
+      ui_next: "Scheda successiva →",
+      // ui
+      ui_counter: "Scheda {n} di {tot}",
+      // r.1069
+      ui_lang_btn: "Passa alla versione in inglese",
+      // ui
+      ui_lang_label: "EN",
+      // ui
+      ui_theme_btn: "Cambia tema (chiaro / scuro)",
+      // ui
+      ui_zoom: "Clicca per ingrandire",
+      // ui
+      ui_close: "Chiudi",
+      // ui
+      ui_figure: "Figura",
+      // ui
+      ui_table: "Tabella",
+      // ui
+      ui_in_thesis: "Nella tesi:",
+      // r.1071
+      ui_gallery_search: "Cerca un grafico per titolo…",
+      // ui
+      ui_gallery_empty: "Nessun grafico ha un titolo che contiene il testo cercato.",
+      // r.1071
+      ui_disclaimer: "Il prototipo non stima il rischio di una singola persona e non è uno strumento clinico.",
+      // ui
+      ui_nav_label: "Schede del prototipo",
 
-      // Tab 05: Unsupervised Learning & AI Threshold
-      unsupervised_h2: "05. Apprendimento Non Supervisionato & 'Soglia AI'",
-      unsupervised_p: "Esperimento condotto su richiesta dei relatori: eliminazione di formule KDIGO, cut-off clinici ed esami renali per comprendere il ragionamento autonomo dell'AI e verificare l'esistenza di un gradiente continuo di danno d'organo.",
-      unsupervised_badge: "Richiesta Relatori",
-      unsupervised_callout: "<strong>Cosa scopre l'AI senza formule né etichette:</strong> In assenza di vincoli diagnostici artificiali, il punteggio non supervisionato cresce in modo lineare e continuo con l'albuminuria (<strong>+0.092 deviazioni standard per ogni raddoppio di ACR</strong>, IC 95%: 0.080–0.104) <strong>già al di sotto della soglia clinica convenzionale di 30 mg/g</strong>. L'AI dimostra sperimentalmente che il danno cardio-metabolico renale è un continuum privo di gradini naturali.",
+      // r.70, r.80, r.83 (frontespizio)
+      hero_kicker: "Tesi di laurea · Corso di Laurea Triennale in Informatica",
+      // r.83
+      hero_title: "Profili Clinici e Metabolici per l'Individuazione del Danno Renale Occulto: Modelli di Machine Learning e Stratificazione KDIGO",
+      // r.1069
+      hero_subtitle: "Per consultare i risultati senza aprire il codice è stato realizzato un prototipo interattivo.",
+      // r.435
+      hero_levels_label: "Soggetti eleggibili per livello di rischio KDIGO (Tabella 3.1)",
+      // r.428
+      hero_stat_eligible: "soggetti eleggibili",
+      // r.430
+      hero_stat_positives: "positivi ({{9.77}}%)",
+      // r.635
+      hero_stat_vars: "variabili ammesse",
+      // r.529
+      hero_stat_nhanes: "soggetti NHANES (popolazione esterna)",
+      // r.428, r.430, r.635, r.529
+      hero_n_eligible: "{{5801}}",
+      hero_n_positives: "567",
+      hero_n_vars: "74",
+      hero_n_nhanes: "{{34494}}",
 
-      // Tab 06: External Validation & Long-Term Mortality
-      external_h2: "06. Validazione Esterna Trans-Popolazione & Mortalità (NHANES)",
-      external_p: "Valutazione su 34.494 adulti statunitensi (NHANES 2005–2018) senza riaddestramento (Zero-Shot). Dissezione della filtrazione (eGFR < 60) e associazione longitudinale con la mortalità cardiovascolare (CDC NDI).",
-      external_badge: "Validazione Trans-Continentale",
-      external_callout: "<strong>Trasportabilità e Hard Outcomes:</strong> Il modello applicato direttamente alla popolazione USA individua <strong>+410 pazienti nefropatici in più (+22%)</strong> rispetto alle linee guida a parità di carico di esami urinari (AUROC 0.790). Inoltre, nei 28.433 soggetti considerati 'sani' da KDIGO, ogni deviazione standard in più nel punteggio predice un aumento del <strong>38% del rischio di morte cardiovascolare</strong> (HR 1.38), con controllo negativo perfetto sulle morti per incidente (HR 1.08).",
+      // r.441-444 (Tabella 3.1)
+      lvl_basso: "Basso",
+      lvl_moderato: "Moderato",
+      lvl_alto: "Alto",
+      lvl_molto_alto: "Molto alto",
+      // r.446
+      t_totale: "Totale",
 
-      // Tab 08: Scientific Atlas Gallery
-      gallery_h2: "08. Atlas Scientifico Completo: Tutti i Grafici",
-      gallery_p: "Galleria ad altissima risoluzione di tutti gli 82 grafici prodotti durante le fasi sperimentali, audit e sintesi per i relatori. Filtra per categoria, cerca per parola chiave e ingrandisci in lightbox.",
-      gallery_badge: "82 Grafici Certificati",
-      gallery_filter_all: "Tutti i Grafici",
-      gallery_filter_impact: "Breakthrough & Relatori",
-      gallery_filter_unsupervised: "Non Supervisionato & Soglia AI",
-      gallery_filter_dataset: "Coorte & Dataset",
-      gallery_filter_prep: "Preprocessing",
-      gallery_filter_phase_a: "Fasi A–E",
-      gallery_filter_clinical: "Utilità Clinica & DCA",
-      gallery_search_placeholder: "Cerca grafico per titolo, marcatore o tag...",
+      // ui: etichette della navigazione (titoli delle sezioni della tesi, abbreviati)
+      nav_intro: "Introduzione",
+      nav_dataset: "Dataset",
+      nav_pre: "Pre-elaborazione",
+      nav_feat: "Caratteristiche in ingresso",
+      nav_rec: "Riconoscimento dei marcatori",
+      nav_liv: "Livelli KDIGO",
+      nav_bil: "Bilanciamento",
+      nav_esp: "Modelli esplorativi",
+      nav_ns: "Non supervisionati",
+      nav_ut: "Utilità clinica",
+      nav_test: "Insieme di test",
+      nav_ext: "Validazione esterna",
+      nav_ver: "Spiegabilità e verifiche",
+      nav_gal: "Galleria",
 
-      // Hero Bento Header
-      hero_title: "Welcome in, K-Risk",
-      hero_subtitle: "Screening Non-Invasivo della Malattia Renale Cronica · Triage di 1° Livello & Decision Curve Analysis",
-      prev_label_1: "KDIGO Basso (90.2%)",
-      prev_label_2: "Moderato (8.2%)",
-      prev_label_3: "Alto (1.2%)",
-      prev_label_4: "Molto Alto (0.5%)",
-      stat_cohort_label: "Coorte Totale",
-      stat_positives_label: "Positivi KDIGO",
-      stat_renal_exams_label: "Esami Renali",
-      stat_auroc_label: "AUROC Test",
+      // ===== Scheda: Introduzione =====
+      // r.115
+      intro_h2: "Introduzione",
+      // ui
+      intro_ref: "Capitolo 1 (Sez. 1.1, 1.4) · Capitolo 3 (Sez. 3.1) · Capitolo 5",
+      // r.120
+      intro_h_ckd: "Cap. 1 · 1.1 La malattia renale cronica",
+      // r.123
+      intro_p_ckd1: "Secondo KDIGO (Stevens et al., 2024), la CKD è un'alterazione renale persistente ≥ 3 mesi identificata da <code>eGFR &lt; 60</code> mL/min/{{1.73}} m² o <code>ACR ≥ 30</code> mg/g, con rischio diviso in quattro livelli (basso, moderato, alto, molto alto). La tesi misura che cosa riconosce un modello dai soli dati di una visita di routine, senza esami renali.",
+      // r.161
+      intro_h_obj: "Cap. 1 · 1.4 Obiettivi della tesi",
+      // r.164
+      intro_obj1: "<strong>Predizione senza <em>leakage</em>:</strong> stimare i marcatori KDIGO (e i due criteri separatamente) dai soli dati di routine.",
+      // r.165-166
+      intro_obj2: "<strong>Stratificazione KDIGO:</strong> verificare se il punteggio rispetta i livelli di gravità.",
+      // r.167
+      intro_obj3: "<strong>Non supervisionati:</strong> confrontare metodi senza etichette con i modelli supervisionati e KDIGO.",
+      // r.168
+      intro_obj4: "<strong>Confronto con la pratica:</strong> verificare se, a parità di esami, il modello trova più casi della regola su diabete e ipertensione.",
+      // r.169
+      intro_obj5: "<strong>Trasporto esterno:</strong> applicare i modelli senza riaddestramento a una coorte esterna.",
+      // r.188-197 (Figura 1.1)
+      intro_flow1: "Dataset pubblico (coorte ospedaliera)",
+      intro_flow2: "Etichetta: marcatori KDIGO",
+      intro_flow3: "Separazione dell'insieme di test",
+      intro_flow4: "Esclusione degli esami renali",
+      intro_flow5: "Modelli di complessità crescente",
+      intro_flow6: "Bilanciamento delle classi e sottogruppo diabetico",
+      intro_flow7: "Confronto con i livelli KDIGO",
+      intro_flow8: "Apprendimento non supervisionato",
+      intro_flow9: "Conferma sull'insieme di test",
+      intro_flow10: "Validazione su coorte esterna",
+      // r.210
+      intro_flow_cap: "Schema della procedura (Capitolo 1, Figura 1.1; dettagli e parametri nel Capitolo 3).",
+      // r.351
+      intro_h_rules: "Cap. 3 · 3.1 Quadro d'insieme della procedura",
+      // r.353
+      intro_p_rules1: "Da {{5922}} soggetti e 190 colonne: i modelli a 74 variabili sono valutati in cross-validation e confermati una sola volta sul test interno; quelli sulle 14 variabili comuni a NHANES (definiti post-test) passano direttamente alla coorte esterna. Valgono tre regole:",
+      // r.355
+      intro_rule1: "<strong>Input:</strong> nelle analisi <em>predittive</em> gli esami renali definiscono solo l'etichetta; sono ammessi soltanto nelle analisi <em>esplicative</em>.",
+      // r.355
+      intro_rule2: "<strong><em>Leakage</em>:</strong> ogni stima dai dati (scaling, imputazione, bilanciamento, tuning) avviene dentro il fold di training (Kapoor &amp; Narayanan, 2023). La soglia fa eccezione: scelta out-of-fold nei modelli principali e congelata prima del test.",
+      // r.355
+      intro_rule3: "<strong>Protocollo:</strong> le analisi decise dopo i risultati iniziali sono dichiarate esplorative.",
+      // r.1067
+      intro_h_proto: "3.9 Prototipo interattivo",
+      // r.1069, r.1071
+      intro_p_proto: "Per consultare i risultati senza aprire il codice è stato realizzato un prototipo interattivo. Si tratta di un'applicazione web statica in cui è possibile visualizzare un tour interattivo del progetto. È disponibile in italiano e in inglese all'indirizzo <a href=\"https://kekkocoppola.github.io/K-Risk/\" target=\"_blank\" rel=\"noopener noreferrer\">https://kekkocoppola.github.io/K-Risk/</a>. Le schede seguono l'ordine della procedura. Una galleria raccoglie i grafici con una ricerca per titolo, e una scheda permette di variare la soglia di probabilità per leggerne l'effetto sull'utilità clinica (Van Calster et al., 2025).",
+      // r.1084
+      intro_p_code: "Il codice è disponibile all'indirizzo <a href=\"https://github.com/KekkoCoppola/K-Risk\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/KekkoCoppola/K-Risk</a>.",
+      c5_sum: "In breve: conclusioni (Capitolo 5)",
+      c5_p: "Il presente lavoro misura che cosa un modello riconosce della malattia renale cronica a partire dai soli dati di routine, senza alcun esame renale, e confronta il risultato con la pratica clinica e con una seconda popolazione.",
+      c5_h_contr: "Contributi",
+      c5_h_lim: "Limiti",
+      c5_h_svi: "Sviluppi futuri",
+      c5_c1: "La filtrazione ridotta si riconosce con un'AUROC fino a {{0.837}}, mentre l'albuminuria non va oltre {{0.685}}, e il bersaglio composito segue la seconda perché ne è dominato.",
+      c5_c2: "Pur addestrato su un'etichetta binaria, il modello rispetta la gravità clinica: mette in ordine i livelli, ma non li ricostruisce.",
+      c5_c3: "Il modello non supervisionato non ritrova KDIGO, ma fra i sani secondo KDIGO il suo punteggio cresce con l'albuminuria già sotto la soglia.",
+      c5_c4: "A parità di esami il modello trova più malati della regola in uso: {{22}} positivi in più (IC 95% da {{6}} a {{38}}).",
+      c5_c5: "Applicata senza riaddestramento a {{34494}} adulti statunitensi, la Random Forest trova {{410}} positivi in più della regola (da {{351}} a {{469}}).",
+      c5_c6: "Il vantaggio del bilanciamento delle classi è apparente: a sensibilità complessiva fissata nessuna tecnica trova più casi gravi.",
+      c5_l1: "L'etichetta deriva da una sola rilevazione per soggetto, e le unità dell'albumina e della creatinina urinarie non sono documentate.",
+      c5_l2: "I dati provengono da un solo reparto e da una sola minoranza etnica.",
+      c5_l3: "Il guadagno di {{22}} casi sulla regola delle linee guida non è una stima cieca.",
+      c5_l4: "Sulla popolazione esterna il modello usa le sole {{14}} variabili comuni, e le probabilità trasportate sottostimano il rischio.",
+      c5_l5: "L'analisi della mortalità è stata decisa dopo i risultati principali e resta un'associazione osservazionale, non un effetto causale.",
+      c5_l6: "Il modello non sostituisce l'esame delle urine.",
+      c5_s1: "Una coorte con due misure dell'ACR a distanza di almeno tre mesi, e con unità documentate, darebbe un'etichetta conforme alla definizione KDIGO.",
+      c5_s2: "Il confronto a parità di esami va confermato su una coorte che non abbia partecipato alla scelta del modello.",
+      c5_s3: "Il posto del modello è il primo passo di uno screening in due tempi, in cui il modello sceglie chi inviare all'esame delle urine.",
+      c5_s4: "Il prototipo interattivo, che oggi mostra solo risultati aggregati, potrebbe diventare lo strumento con cui calcolare il rischio individuale.",
 
-      // Tab 00: Scope
-      scope_h2: "00. Scope Formale del Progetto K-Risk",
-      scope_p: "Definizione degli obiettivi clinici, perimetro operativo, popolazione di riferimento, vincoli architetturali e presupposti scientifici.",
-      scope_badge: "Protocollo Registrato",
-      scope_callout: "<strong>Sintesi clinica ed operativa:</strong> K-Risk allena e valida modelli di classificazione che, <strong>senza alcun esame renale</strong>, stimano chi presenta marcatori di malattia renale cronica (CKD), confrontano le stime con la stratificazione clinica <strong>KDIGO</strong> e misurano rigorosamente quanto le tecniche di bilanciamento migliorano il riconoscimento dei casi più gravi.",
-      scope_sheet_title: "Scheda di Definizione dello Scope Clinico",
-      scope_q_title: "Le 6 Domande Scientifiche Fondamentali",
-      scope_q1: "<strong>Discriminazione:</strong> Il modello distingue chi presenta marcatori di malattia renale? (AUROC, PR-AUC, operating point).",
-      scope_q2: "<strong>Gradiente di Rischio:</strong> Il rischio predetto cresce monotonicamente con la gravità KDIGO? (Test di tendenza di Jonckheere-Terpstra).",
-      scope_q3: "<strong>Casi Gravi:</strong> Quanti casi ad alto e molto alto rischio riconosce? Mancare un \"molto alto\" è l'errore clinico più grave.",
-      scope_q4: "<strong>Calibrazione Clinica:</strong> Le fasce di rischio corrispondono alla reale stratificazione di popolazione? (Indice Kappa pesato).",
-      scope_q5: "<strong>Imbalance Fallacy:</strong> Il bilanciamento sintetico (SMOTE/CTGAN) migliora i casi gravi o solo le metriche medie a soglia fissa?",
-      scope_q6: "<strong>Sottogruppo Diabetico:</strong> Come si comporta il modello su soggetti con diabete rispetto alla popolazione generale?",
-      scope_rules_title: "Regole Metodologiche Tassative",
-      scope_r1: "<strong>Data Augmentation solo sul training:</strong> Le tecniche di campionamento operano esclusivamente dentro ogni fold di training interno; nessun dato sintetico tocca mai la validazione o il test.",
-      scope_r2: "<strong>Ricalibrazione di Platt obbligatoria:</strong> Le probabilità distorte dal campionamento artificiale vengono ricalibrate su dati reali prima della valutazione clinica.",
-      scope_r3: "<strong>Confronto KDIGO solo su dati reali:</strong> I soggetti sintetici non possiedono una categoria KDIGO biologica.",
-      scope_r4: "<strong>Test set congelato (Lockbox):</strong> 1.451 soggetti mai letti durante la fase di sviluppo; aperto una sola volta per la validazione finale dei claim pre-registrati.",
+      // ===== Scheda: Dataset =====
+      // r.415
+      ds_h2: "Dataset e vincoli strutturali",
+      // ui
+      ds_ref: "Capitolo 3 (Sez. 3.2.1–3.2.3)",
+      // r.419
+      ds_h_orig: "Cap. 3 · 3.2.1 Origine e formato",
+      // r.422
+      ds_p_orig1: "Dataset pubblico su Zenodo (<code>10.5281/zenodo.18270337</code> v10, CC BY 4.0; Li et al., 2026): {{5922}} righe, 190 colonne, indagine trasversale su adulti di etnia Jinuo (Jiang et al., 2016) raccolta in 39 giornate (feb–apr 2012), senza follow-up e con dizionario privo di unità di misura.",
+      // r.426
+      ds_h_pop: "Cap. 3 · 3.2.2 Popolazione analizzabile e sbilanciamento",
+      // r.428-430
+      ds_p_pop1: "Esclusi 121 soggetti senza i dati per l'etichetta; restano {{5801}} eleggibili (18–91 anni, mediana 39; {{53.1}}% donne; 351 diabetici) con 567 positivi ({{9.77}}%): 509 con ACR ≥ 30 mg/g (33 anche eGFR &lt; 60) e 58 con solo eGFR &lt; 60 (Tabella 3.1, Figura 3.2).",
+      // r.435
+      t31_cap: "Soggetti eleggibili per livello di rischio KDIGO, nell'intera coorte e fra i diabetici. Il livello basso coincide con y = 0, gli altri tre con y = 1.",
+      // r.439
+      t31_h1: "Livello KDIGO",
+      t31_h2: "Coorte",
+      t31_h3: "Diabetici",
+      // r.454
+      fig32_title: "Soggetti eleggibili nelle celle della classificazione KDIGO",
+      // r.454
+      fig32_cap: "Soggetti eleggibili nelle celle della classificazione KDIGO (categorie di filtrazione G1–G5 per categorie di albuminuria A1–A3), colorate per livello di rischio. La massa dei positivi sta nelle celle G1–G2 con A2: il bersaglio è dominato dall'albuminuria con filtrazione conservata, mentre i livelli alto e molto alto contano insieme 94 soggetti.",
+      // r.458
+      ds_h_crit: "Cap. 3 · 3.2.3 Criticità dei dati di partenza",
+      // r.460
+      ds_p_crit: "Prima di descrivere la procedura conviene dichiarare i limiti dei dati, perché motivano molte delle scelte.",
+      // r.464
+      ds_crit1: "<strong>Unità non documentate.</strong> Sulle {{4350}} righe del training vale, a meno dell'arrotondamento, <code>UMAUCR</code> = {{176.8}} · <code>UmALB</code>/<code>UCRE</code>, ma le unità di <code>UmALB</code> e <code>UCRE</code> non sono documentate. Se la creatinina urinaria fosse in mg/dL il fattore corretto sarebbe 100, e la soglia di 30 mg/g corrisponderebbe a <code>UMAUCR</code> ≥ {{53.04}}. L'effetto è misurato con un'analisi di sensibilità.",
+      // r.466
+      ds_crit2: "<strong>Colonna <code>GFR</code> non standard.</strong> I valori presenti nella colonna <code>GFR</code> non sono riconducibili ad alcuna equazione nota (CKD-EPI 2009 e 2021, MDRD, MDRD cinese, Cockcroft-Gault). L'eGFR è quindi ricalcolato mediante CKD-EPI 2021 basata sulla sola creatinina, senza coefficiente etnico (Inker et al., 2021).",
+      // r.468
+      ds_crit3: "<strong>Codice 9 per “sconosciuto”.</strong> In 26 colonne il dizionario usa 9 come valore mancante.",
+      // r.470
+      ds_crit4: "<strong>Valori mancanti.</strong> Il 38% dei soggetti del training ha almeno un valore mancante fra le variabili in ingresso.",
+      // r.472
+      ds_crit5: "<strong>Struttura per giornata di raccolta.</strong> La prevalenza dei positivi varia fra il {{4.5}}% e il {{24.5}}% nelle 39 giornate. Nelle giornate con creatinina urinaria mediana più bassa la quota di ACR ≥ 30 cresce, mentre l'albumina urinaria non segue lo stesso andamento (Figura 3.3). La giornata non entra fra i predittori.",
+      // r.474
+      ds_crit6: "<strong>Sbilanciamento e livelli gravi rari.</strong> I positivi sono il {{9.77}}% e il livello molto alto conta 27 soggetti. Il problema guida la separazione del test e le tecniche di bilanciamento.",
+      // r.480
+      fig33_title: "Giornate di raccolta del training",
+      // r.480
+      fig33_cap: "Giornate di raccolta del training (area del punto proporzionale ai soggetti). A sinistra, la quota di soggetti con ACR ≥ 30 diminuisce al crescere della creatinina urinaria mediana della giornata (rho di Spearman {{-0.70}}); a destra, l'albumina urinaria mediana non mostra la stessa relazione (+{{0.16}}). Parte della variazione dell'ACR fra giornate dipende quindi dal denominatore del rapporto e non dall'albuminuria.",
 
-      // Tab 01: Cohort & Data Integrity
-      t1_h2: "01. Coorte Clinica, Matrice KDIGO e Zero Data Leakage",
-      t1_p: "Preparazione del dataset: ricalcolo eGFR con formula CKD-EPI 2021, partizione stratificata test al 25% congelata e protocollo di imputazione MissForest vincolato.",
-      t1_badge: "Protocollo Fissato A Priori",
-      t1_kdigo_title: "Matrice di Rischio KDIGO 2D (6 × 3)",
-      t1_kdigo_sub: "Distribuzione osservata dei 5.801 soggetti nella griglia eGFR × ACR",
-      badge_interactive: "Interattivo",
-      t1_leg_low: "Basso Rischio (5.234 - 90.2%)",
-      t1_leg_mod: "Moderato (473 - 8.2%)",
-      t1_leg_high: "Alto (67 - 1.2%)",
-      t1_leg_vhigh: "Molto Alto (27 - 0.5%)",
-      t1_imp_title: "Confronto dei Metodi di Imputazione (Solo Training)",
-      t1_imp_sub: "Cross-Validation a 5 fold con maschera del 10% sui valori osservati",
-      t1_imp_badge: "5-Fold CV",
-      t1_imp_p: "Le prestazioni a valle (PR-AUC ~0.257) risultano invarianti al metodo, ma <strong>MissForest vincolato</strong> (50 alberi, min_samples_leaf=5, max_iter=5) riduce l'errore di ricostruzione quadratico (RMSE 0.7337) del <strong>29.3%</strong> rispetto alla mediana.",
-      t1_th_imp_method: "Metodo",
-      t1_th_imp_rmse: "RMSE (10% mask)",
-      t1_th_imp_mae: "MAE",
-      t1_th_imp_prauc: "PR-AUC",
-      t1_th_imp_auroc: "AUROC",
-      t1_th_imp_time: "Tempo",
-      t1_leak_title: "Protocollo Rigido di Esclusione Variabili (Anti-Leakage Guard)",
-      t1_leak_sub: "85 colonne escluse analiticamente per garantire la validità scientifica",
-      t1_leak_badge: "Zero Leakage",
-      t1_th_fam: "Famiglia di Esclusione",
-      t1_th_vars: "Variabili",
-      t1_th_ex: "Esempi di Variabili Escluse",
-      t1_th_reas: "Motivazione Metodologica Formale",
+      // ===== Scheda: Pre-elaborazione =====
+      // r.543
+      pre_h2: "Pre-elaborazione e preparazione del dato",
+      // ui
+      pre_ref: "Capitolo 3 (Sez. 3.3)",
+      // r.547
+      pre_h_lab: "Cap. 3 · 3.3.1 Costruzione dell'etichetta",
+      // r.549, r.556, r.560
+      pre_p_lab1: "Etichetta KDIGO (Stevens et al., 2024) con eGFR CKD-EPI 2021 senza coefficiente etnico (Inker et al., 2021): <code>y = 1[ACR ≥ 30 ∨ eGFR &lt; 60]</code>. I 4 livelli di rischio (basso, moderato, alto, molto alto) servono solo per stratificazione, valutazione e due tecniche di bilanciamento.",
+      // r.562-566
+      pre_p_lab3: "Scartate la colonna nefropatia diabetica (coincide con sola albumina urinaria ≥ 30, 455/456 casi) e il bersaglio a 4 classi (solo 27 casi molto alti).",
+      // r.569
+      pre_h_split: "Cap. 3 · 3.3.2 Separazione dell'insieme di test",
+      // r.573
+      pre_p_split2: "Holdout 75/25 stratificato su 8 strati (4 livelli KDIGO × 2 stati di diabete, seme 42): {{4350}} in training (425 positivi: 354 moderati, 50 alti, 21 molto alti) e {{1451}} in test (142 positivi: 119, 17, 6) (Tabella 3.4).",
+      // r.578
+      t34_cap: "Numerosità del test per tre proporzioni di split, a parità di seme e stratificazione.",
+      // r.582
+      t34_h1: "Split",
+      t34_h2: "Test",
+      t34_h3: "Positivi test",
+      t34_h4: "Positivi training",
+      t34_h5: "Molto alto test",
+      t34_h6: "Diabetici positivi test",
+      // r.591
+      pre_p_split3: "La stratificazione sui livelli KDIGO garantisce 6 casi molto alti nel test, contro 1–14 stratificando solo su y e 0–15 senza stratificazione su {{1000}} split (Figura 3.4).",
+      // r.596
+      fig34_title: "Simulazione di {{1000}} split 75/25",
+      // r.596
+      fig34_cap: "Simulazione di {{1000}} split 75/25: non stratificati (sinistra) vs stratificati sul solo bersaglio (destra). Lo split adottato (linea blu) garantisce sempre 6 casi molto alti nel test.",
+      // r.600, r.605, r.607
+      pre_p_split4: "Equilibrio training/test verificato via SMD (&lt; {{0.1}}, max {{0.059}} sulla pressione sistolica). Scartati lo split temporale (copre solo ~2 mesi) e l'uso della sola CV.",
+      // r.609
+      pre_h_cod: "Cap. 3 · 3.3.3 Codifica",
+      // r.611
+      pre_p_cod: "Sesso 0/1; ipertensione 1/0 (campi vuoti = non nota); fumo, alcol e tè 0/1/2. Niente one-hot per evitare combinazioni sintetiche impossibili.",
+      // r.613
+      pre_h_imp: "Cap. 3 · 3.3.4 Standardizzazione e imputazione",
+      // r.615
+      pre_p_imp1: "Escluse le colonne con oltre il 15% di mancanti (max ammesso {{13.1}}%, tè); il 38% del training ha almeno un mancante.",
+      // r.617
+      pre_p_imp2: "Due stadi per fold: (1) z-score sulle 60 continue (solo osservati) e moda sulle categoriche; (2) MissForest iterativo sulle 74 variabili, senza indicatori di mancante per non catturare la giornata di raccolta.",
+      // r.627
+      pre_p_imp4: "Confronto su 5 fold (mediana, k-NN k = 5, MICE, MissForest): prestazioni a valle equivalenti; scelto MissForest per minor errore di ricostruzione in 5 fold su 5 (RMSE {{0.734}} ± {{0.066}} vs {{0.793}} k-NN; Hastie et al., 2009).",
 
-      // Tab 02: Phase A
-      t2_h2: "02. Fase A: Modelli di Screening & Spiegabilità (SHAP)",
-      t2_p: "Valutazione dei cinque modelli candidati addestrati in Cross-Validation Annidata con tuning Optuna su PR-AUC. Analisi di sensibilità no_consequence e importanza esatta TreeSHAP.",
-      t2_btn_export: "<span>📥</span> Esporta SVG",
-      t2_roc_title: "Curve ROC di Discriminazione sul Test Set",
-      t2_roc_sub: "Confronto diretto tra modelli reali e Controllo Positivo (con UmALB)",
-      t2_leg_rf: "Random Forest (AUC 0.743)",
-      t2_leg_xgb: "XGBoost (AUC 0.738)",
-      t2_leg_lr: "LR Penalized (AUC 0.735)",
-      t2_leg_pos: "Controllo Positivo (AUC 0.933)",
-      t2_leg_scored: "LR SCORED (AUC 0.723)",
-      t2_leg_chance: "Caso Casuale (AUC 0.500)",
-      t2_feat_title: "Top 10 Feature per Importanza Clinica (SHAP / Odds Ratio)",
-      t2_feat_sub: "Confronto tra coefficienti ElasticNet e valori medi assoluti TreeSHAP",
-      t2_feat_badge: "Spiegabilità",
-      t2_th_rank: "Rango",
-      t2_th_lr: "LR ElasticNet (|β|)",
-      t2_th_rf: "Random Forest (TreeSHAP)",
-      t2_th_xgb: "XGBoost (TreeSHAP)",
-      t2_perf_title: "Tabella Completa delle Prestazioni (Fase A)",
-      t2_perf_sub: "Metriche Out-Of-Fold (5-fold annidata) e Conferma Finale sul Test Set",
-      t2_perf_badge: "Soglia Operativa Fissata a Sensibilità 0.90",
-      t2_th_model: "Modello",
-      t2_th_oof_auc: "OOF AUROC [IC 95%]",
-      t2_th_oof_prauc: "OOF PR-AUC",
-      t2_th_test_auc: "Test Set AUROC [IC 95%]",
-      t2_th_spec: "Specificità (Sens 0.90)",
-      t2_th_alert: "Quota Allerta",
-      t2_th_feats: "Feature Usate",
+      // ===== Scheda: Caratteristiche in ingresso =====
+      // r.629
+      feat_h2: "Caratteristiche in ingresso",
+      // ui
+      feat_ref: "Capitolo 3 (Sez. 3.4)",
+      // r.633
+      feat_h_amm: "Cap. 3 · 3.4.1 Variabili ammesse",
+      // r.635
+      feat_p_amm: "74 variabili ammesse (60 numeriche, 14 categoriche; Tabella 3.5); unità verificate ricalcolando 12 formule note (BMI, HOMA-IR, FIB-4, indici eritrocitari), rapporto mediano osservato/atteso = 1.",
+      // r.640
+      t35_cap: "Le 74 variabili in ingresso, raggruppate per famiglia (N = numerica, C = categorica o ordinale).",
+      // r.644
+      t35_h1: "Famiglia",
+      t35_h2: "Variabili",
+      t35_h3: "Tipo",
+      t35_h4: "n",
+      // r.646-657
+      t35_f1: "Anagrafica",
+      t35_f2: "Antropometria e composizione corporea",
+      t35_f3: "Parametri emodinamici",
+      t35_f4: "Metabolismo glucidico e insulinico",
+      t35_f5: "Lipidi",
+      t35_f6: "Funzione epatica e proteine",
+      t35_f7: "Acido urico",
+      t35_f8: "Emocromo",
+      t35_f9: "Anamnesi",
+      t35_f10: "Complicanze microvascolari non renali",
+      t35_f11: "Stili di vita",
+      t35_f12: "Sierologia",
+      // r.664
+      feat_h_esc: "Cap. 3 · 3.4.2 Variabili escluse",
+      // r.666
+      feat_p_esc: "Le 116 colonne escluse sono riportate per motivo nella Tabella 3.6 e nella Figura 3.5.",
+      // r.671
+      t36_cap: "Colonne escluse dall'ingresso, per motivo.",
+      // r.675
+      t36_h1: "Motivo",
+      t36_h2: "n",
+      t36_h3: "Esempi e ragione",
+      // r.677-688
+      t36_m1: "Leakage del bersaglio",
+      t36_e1: "<code>SCRE</code>, <code>UMAUCR</code>, <code>UmALB</code>, <code>UCRE</code>, <code>GFR</code>, <code>DN</code> e i flag derivati: definiscono il bersaglio o ne sono una copia",
+      t36_m2: "Esami e diagnosi renali",
+      t36_e2: "<code>BUN</code>, <code>RF</code>: misurano la funzione renale; <code>RF</code> è la diagnosi già nota",
+      t36_m3: "Amministrative",
+      t36_e3: "<code>NO</code>, <code>Data</code>, <code>filter</code>, <code>GAnum</code>, <code>GAstudy</code>: non descrivono il soggetto",
+      t36_m4: "Non documentate",
+      t36_e4: "<code>VAR00001</code>, <code>ALT.1</code>, <code>DF</code>: senza etichetta o con codifica incoerente con il dizionario",
+      t36_m5: "Vuote o di sottogruppo",
+      t36_e5: "oltre il 50% di mancanti, costanti, o compilate solo da fumatori e bevitori",
+      t36_m6: "Questionario di conoscenza",
+      t36_e6: "misurano la conoscenza del diabete, non lo stato di salute",
+      t36_m7: "Derivati a soglia",
+      t36_e7: "categorie di variabili continue già presenti (<code>BMI25</code>, <code>Anemia</code>, <code>AgeGroup</code>, …)",
+      t36_m8: "Misure duplicate",
+      t36_e8: "<code>Waist2</code>, seconda misura della vita (r = {{0.86}} con <code>waist1</code>)",
+      t36_m9: "Combinazioni lineari",
+      t36_m10: "Comorbidità con codice 9",
+      t36_e10: "oltre il 15% di mancanti dopo la ricodifica di 9 come mancante",
+      t36_m11: "Indici instabili",
+      t36_e11: "<code>Homaβ</code>: diverge per glicemie vicine a {{3.5}}",
+      t36_m12: "Mancanti oltre il 15%",
+      // r.698
+      fig35_title: "Destinazione delle 190 colonne del dataset",
+      // r.698
+      fig35_cap: "Destinazione delle 190 colonne del dataset. Le esclusioni più numerose riguardano i derivati a soglia e le colonne vuote, che non portano informazione nuova; quelle per leakage sono 16 e comprendono tutte le grandezze da cui è calcolato il bersaglio.",
+      // r.702
+      feat_p_kept: "Escluse 116 colonne (Tabella 3.6, Figura 3.5); mantenuti gli indici clinici continui non lineari (BMI, rapporto vita-fianchi, HOMA-IR, Gutt, FIB-4, AST/ALT).",
+      // r.704
+      feat_h_leak: "Cap. 3 · 3.4.3 Controllo del leakage residuo",
+      // r.706
+      feat_p_leak: "Asserzione in codice contro colonne renali/leakage/codice 9 e controllo dell'AUROC univariata sul training (&lt; soglia {{0.75}}): max {{0.653}} (<code>Age</code>), <code>ALP</code> ({{0.631}}), <code>FIB4</code> ({{0.623}}), <code>Bpsys</code> ({{0.610}}) (Figura 3.6).",
+      // r.711
+      fig36_title: "AUROC univariata sul training delle prime 12 variabili in ingresso e delle colonne renali escluse",
+      // r.711
+      fig36_cap: "AUROC univariata sul training: prime 12 variabili in ingresso (blu) vs colonne renali escluse (arancione). Nessun ingresso supera la soglia di allarme {{0.75}}.",
+      // r.715
+      feat_h_cons: "Cap. 3 · 3.4.4 Variabili conseguenza",
+      // r.717
+      feat_p_cons: "7 variabili alterabili dalla CKD stessa (emoglobina, globuli rossi, ematocrito, acido urico, albumina, proteine totali, albumina glicata) restano nell'insieme principale e sono escluse in una verifica di sensibilità a 67 variabili.",
 
-      // Tab 03: Phase B
-      t3_h2: "03. Fase B: Smascherare l'Illusione del Bilanciamento delle Classi",
-      t3_p: "Confronto metodologico tra valutazione ingenua a soglia fissa 0.50 e valutazione clinica a soglia operativa calibrata con correzione di Holm.",
-      t3_badge: "Risultato Metodologico Chiave",
-      t3_callout: "<strong>L'Illusione del Bilanciamento (*Class Imbalance Fallacy*):</strong> In letteratura si applica spesso SMOTE e si valuta il recall a soglia 0.50, dichiarando aumenti di sensitività (dal 4.4% al 64.6%). Questo studio dimostra che ciò è una pura illusione dovuta allo spostamento della distribuzione dei punteggi: non appena si adotta una soglia operativa a sensibilità clinica fissata (0.90) o si ricalibrano le probabilità con Platt scaling, <strong>nessuna tecnica di bilanciamento individua un singolo caso grave in più</strong> (p di Holm = 1.000).",
-      t3_comp_title: "Confronto Sperimentale: Valutazione Ingenua (0.50) vs Recupero Casi Gravi Reale",
-      t3_comp_sub: "Test set da 1.451 soggetti con 23 casi KDIGO gravi (17 ad alto rischio + 6 a rischio molto alto)",
-      t3_comp_badge: "Test di Holm Multiplo",
-      t3_th_tech: "Tecnica di Bilanciamento",
-      t3_th_naive_grp: "Valutazione Ingenua (Soglia Grezza 0.50)",
-      t3_th_real_grp: "Soglia Operativa Reale (Sensibilità 0.90)",
-      t3_th_rec: "Recall Apparente",
-      t3_th_prec: "Precisione",
-      t3_th_spec: "Specificità",
-      t3_th_sev: "Casi Gravi Trovati",
-      t3_th_diff: "Δ vs Baseline",
-      t3_th_holm: "p-value Holm",
-      t3_ctgan_title: "CTGAN & Metodi Generativi Esplorativi",
-      t3_ctgan_p: "L'adozione di reti generative avversarie (CTGAN a 300 epoche) per sintetizzare righe tabulari complete peggiora significativamente la discriminazione rispetto alla baseline (<span style=\"color: var(--accent-rose); font-family: var(--font-mono); font-weight: 600;\">Δ AUROC = -0.117, p = 0.006</span> su LR Penalized). Inoltre, perde 2 casi gravi rispetto al modello naturale.",
-      t3_platt_title: "Ricalibrazione Annidata di Platt",
-      t3_platt_p: "La ricalibrazione logistica su logit(p) stimata sui fold interni riallinea le probabilità previste alla prevalenza reale della popolazione. Questo riallineamento fa evaporare il vantaggio fittizio delle tecniche di sovracampionamento, riconducendo le curve di decisione esattamente sulla baseline naturale.",
+      // ===== Scheda: Riconoscimento dei marcatori =====
+      // r.1090
+      rec_h2: "Riconoscimento dei marcatori",
+      // ui
+      rec_ref: "Capitolo 3 (Sez. 3.5.1–3.5.3, 3.6.1–3.6.3) · Capitolo 4 (Sez. 4.1)",
+      // r.723
+      rec_h_mod: "Cap. 3 · 3.5.1 Modelli",
+      // r.725
+      rec_p_mod: "I modelli sono stati scelti per famiglia e per ruolo, in ordine di complessità crescente (Tabella 3.7).",
+      // r.730
+      t37_cap: "Modelli delle analisi registrate.",
+      // r.734
+      t37_h1: "Modello",
+      t37_h2: "Ruolo",
+      t37_h3: "Implementazione",
+      // r.736-738
+      m_maggioranza: "Classificatore di maggioranza",
+      m_scored: "Logistica SCORED",
+      m_penalizzata: "Logistica penalizzata",
+      // r.736
+      t37_r1: "soglia minima e controllo di coerenza: AUC {{0.5}} e PR-AUC pari alla prevalenza",
+      t37_i1: "<code>DummyClassifier</code>, strategia <code>prior</code>",
+      // r.737
+      t37_r2: "punteggio clinico con i predittori di SCORED (Bang, 2007) disponibili: <code>Age</code>, <code>Gender</code>, <code>HGB</code>, <code>Bpsys</code>, <code>DM</code>; coefficienti ristimati",
+      t37_i2: "<code>LogisticRegression</code>, nessuna penalizzazione",
+      // r.738
+      t37_r3: "modello lineare di riferimento sulle 74 variabili",
+      // r.739
+      t37_r4: "insieme di alberi per bagging (Breiman, 2001)",
+      // r.740
+      t37_r5: "insieme di alberi per gradient boosting (Chen &amp; Guestrin, 2016)",
+      // r.745-754
+      rec_p_roles: "SCORED (Echouffo-Tcheugui &amp; Kengne, 2012) funge da riferimento clinico a 5 variabili (età continua, emoglobina per anemia, pressione sistolica misurata); la logistica sulle 74 variabili è penalizzata ({{5.7}} eventi/variabile &lt; 10); Random Forest e XGBoost misurano le relazioni non lineari (un solo modello per famiglia nelle analisi registrate).",
+      // r.756
+      rec_h_opt: "Cap. 3 · 3.5.2 Ottimizzazione degli iperparametri",
+      // r.758
+      rec_p_opt: "Optuna TPE (seme 42), 100 tentativi per modello e fold esterno, massimizzando la PR-AUC media sui 5 fold interni; confronto fra modelli tramite AUROC (Van Calster et al., 2025).",
+      // r.912
+      rec_h_cv: "Cap. 3 · 3.6.1 Partizionamento e prevenzione del leakage",
+      // r.921
+      rec_p_cv: "Cross-validation annidata 5×5 stratificata sui quattro livelli KDIGO: fold interni per il tuning, fold esterni per previsioni out-of-fold prive di leakage.",
+      // r.791
+      rec_h_soglia: "Cap. 3 · 3.5.3 Soglia e fasce di rischio",
+      // r.793, r.797, r.799
+      rec_p_soglia1: "Soglia scelta out-of-fold per garantire sensibilità ≥ {{0.90}} (scartato Youden; Van Calster et al., 2025) e 4 fasce dai quantili nelle proporzioni KDIGO ({{90.2}}%, {{8.1}}%, {{1.1}}%, {{0.5}}%), poi congelate prima del test.",
+      // r.923, r.950
+      rec_h_met: "Cap. 3 · 3.6.2 Metriche e 3.6.3 Test statistici",
+      // r.925-933, r.952, r.956
+      rec_p_met: "Metriche out-of-fold: AUROC (DeLong), PR-AUC (logit), metriche alla soglia (Wilson); confronti appaiati con test di Nadeau e Bengio (2003) e correzione di Holm.",
+      // r.1092
+      rec_h_res: "Cap. 4 · 4.1.1 Analisi predittiva",
+      // r.1094
+      rec_p_res1: "Valutazione sul composito e, senza riaddestramento, sui due criteri separati contro i {{3925}} negativi (425 positivi nel training: 362 sola albuminuria, 38 solo eGFR &lt; 60, 25 entrambi; Figura 4.1).",
+      // r.1099
+      fig41_title: "Discriminazione per criterio KDIGO, senza riaddestrare i modelli",
+      // r.1099
+      fig41_cap: "Discriminazione per criterio KDIGO senza riaddestramento: (A) curve ROC della Random Forest; (B) AUROC (IC 95% DeLong) per i quattro modelli.",
+      // r.1103
+      rec_p_res2: "Composito: Random Forest {{0.703}} ({{0.676}}–{{0.731}}) vs SCORED {{0.675}} ({{0.646}}–{{0.704}}), differenza {{0.029}} (IC {{-0.008}}–{{0.066}}, p = {{0.098}}, Holm {{0.437}}); fra i modelli a 74 variabili scarto ≤ {{0.007}}.",
+      // r.1105
+      rec_p_res3: "Criteri separati: sulla filtrazione ridotta AUROC da {{0.781}} (SCORED) a {{0.837}} ({{0.785}}–{{0.890}}, logistica penalizzata; RF {{0.807}}); sulla sola albuminuria {{0.657}}–{{0.685}}. Il composito è dominato dall'albuminuria (85% dei positivi), rilevabile dal sangue solo tramite fattori di rischio (Muntner et al., 2011; Bragg-Gresham et al., 2025).",
+      // r.1110
+      t41_cap: "Prestazioni sul composito oltre l'AUROC (prevalenza {{0.098}}; soglia a sensibilità {{0.901}} [{{0.869}}–{{0.926}}], IC di Wilson).",
+      // r.1114
+      t41_h1: "Modello",
+      t41_h3: "Specificità",
+      t41_h4: "Quota da esaminare",
+      // r.1124
+      rec_p_res5: "PR-AUC {{2.3}}–{{2.6}}× la prevalenza (Tabella 4.1); per ottenere sensibilità 90% va esaminato il {{76.9}}%–{{80.2}}% dei soggetti (~1 positivo ogni 9 esaminati).",
+      // r.1129
+      fig42_title: "Calibrazione dei quattro modelli",
+      // r.1129
+      fig42_cap: "Calibrazione dei quattro modelli (spline cubica ristretta con banda al 95% e decili stimati).",
+      // r.1133
+      rec_p_res6: "Rapporto eventi osservati/attesi {{0.99}}–{{1.01}} e Brier score {{0.082}}–{{0.083}} (&lt; {{0.088}} nullo; Figura 4.2). Pendenze: ~1 per le logistiche, {{0.86}} ({{0.75}}–{{0.98}}) XGBoost, {{1.31}} ({{1.13}}–{{1.49}}) Random Forest (richiede ricalibrazione per uso come rischio assoluto; ininfluente sull'ordinamento).",
 
-      // Tab 04: Phase D
-      t4_h2: "04. Fase D: Diagnostica del Tetto di Prestazione (Information Bottleneck)",
-      t4_p: "Esplorazione sistematica di architetture avanzate (TabPFN, CatBoost, LightGBM, EBM, Decomposizione del Target) e identificazione formale del limite biologico rispetto al selection bias.",
-      t4_forest_title: "Forest Plot: Valutazione Statistica del Tetto Informativo",
-      t4_forest_sub: "Intervalli di confidenza corretti Nadeau-Bengio (5x5 fold) rispetto alla baseline Random Forest",
-      t4_card_title: "Perché i Modelli Complessi non Superano la Baseline?",
-      t4_ins1_title: "Convergenza Algoritmica (Plateau 0.70-0.74)",
-      t4_ins1_badge: "Nadeau-Bengio",
-      t4_ins1_p: "Architetture basate su Prior-Data Fitted Networks (TabPFN), Explainable Boosting Machines (EBM) e GBDT avanzati (CatBoost, LightGBM) convergono tutte nello stesso intervallo di prestazione (AUROC 0.692–0.710). Nessuna supera la regola di decisione a priori (Δ ≥ 0.01 con IC 95% > 0).",
-      t4_ins2_title: "Decomposizione del Target (eGFR vs Albuminuria)",
-      t4_ins2_badge: "Biomarker Split",
-      t4_ins2_p: "Separando il target composito, emerge che la componente di filtrazione (eGFR < 60) è altamente prevedibile (AUROC 0.8172), mentre la componente di albuminuria (uACR ≥ 30) presenta un tetto biologico a 0.6865 con sole feature ematochimiche di routine.",
-      t4_ins3_title: "Risoluzione del Falso Leakage (Top 21 Features)",
-      t4_ins3_p: "Un'analisi preliminare informale otteneva AUROC 0.717 su un ensemble a 21 feature. Ricostruendo rigorosamente il codice, è stato provato che quel risultato era affetto da <strong>data leakage da feature selection</strong> (le 21 feature erano state scelte guardando l'intero dataset, dando AUROC 0.7155 OOF). Applicando la selezione dentro ciascun fold (Top 21 Nested), l'AUROC scende a <strong>0.7031</strong>, perfettamente in linea con i modelli singoli.",
-      t4_cand_title: "Candidati Esplorati alla Ricerca del Tetto (Fase D)",
-      t4_cand_sub: "Regola di decisione: miglioramento se Δ AUROC ≥ 0.01 e limite inferiore IC 95% Nadeau-Bengio > 0",
-      t4_cand_badge: "9 Architetture Valutate",
-      t4_th_cand: "Modello Candidato",
-      t4_th_fam: "Famiglia Algoritmica",
-      t4_th_oof: "AUROC OOF",
-      t4_th_diff: "Differenza vs RF",
-      t4_th_ci: "IC 95% Nadeau-Bengio",
-      t4_th_p: "p-value Holm",
-      t4_th_outcome: "Esito Regola",
+      // ===== Scheda: Rischio stimato e livelli KDIGO =====
+      // r.1135
+      liv_h2: "Rischio stimato e livelli KDIGO",
+      // ui
+      liv_ref: "Capitolo 3 (Sez. 3.6.2) · Capitolo 4 (Sez. 4.2)",
+      // r.923
+      liv_h_met: "Cap. 3 · 3.6.2 Metriche",
+      // r.936-940
+      liv_p_met: "Valutazione su tre assi: probabilità media per livello (test di Jonckheere-Terpstra e concordanza C), sensibilità per livello alla soglia e accordo fra fasce e livelli (kappa pesato lineare; Cohen, 1968).",
+      // r.1135
+      liv_h_res: "Cap. 4 · 4.2 Rischio stimato e livelli KDIGO",
+      // r.1142
+      fig43_title: "Rischio stimato per livello KDIGO",
+      // r.1142
+      fig43_cap: "Rischio stimato per livello KDIGO: (A) probabilità media (bootstrap stratificato 95%); (B) sensibilità per livello alla soglia globale {{0.90}} (IC di Wilson).",
+      // r.1146
+      liv_p2: "In tutti i modelli la probabilità media cresce a ogni livello (RF da {{0.093}} a {{0.195}}; XGBoost da {{0.086}} a {{0.284}}; Jonckheere-Terpstra p &lt; 10<sup>−32</sup>; Figura 4.3A). Concordanza C: {{0.702}} ({{0.674}}–{{0.728}}) per RF contro {{0.674}} ({{0.646}}–{{0.702}}) di SCORED.",
+      // r.1148
+      liv_p3: "Sui 71 casi gravi la sensibilità alla soglia va da {{0.901}} ({{0.810}}–{{0.951}}, RF) a {{0.944}} ({{0.864}}–{{0.978}}, logistica penalizzata): 46–47/50 nel livello alto e 18–20/21 nel molto alto (IC ampi fino a {{0.30}}; Figura 4.3B).",
+      // r.1150
+      liv_p4: "Accordo grezzo &gt; 85% (trainato dal 90% di livelli bassi), ma kappa pesato lineare fra {{0.197}} ({{0.156}}–{{0.236}}, SCORED) e {{0.228}} ({{0.183}}–{{0.266}}, XGBoost): il modello ordina la gravità ma non ricostruisce i livelli.",
 
-      // Tab 05: Final Test & DCA
-      t5_h2: "05. Lockbox Test Set & Decision Curve Analysis (DCA)",
-      t5_p: "Validazione formale dei Claim scientifici su 1.451 soggetti non visti e simulazione dell'impatto clinico ed economico con curve di beneficio netto.",
-      t5_btn_export: "<span>📥</span> Esporta DCA SVG",
-      t5_lockbox_title: "Lockbox Confermato & Dati Sigillati",
-      t5_lockbox_hash: "SHA-256 Lockbox Test Set: 7a8f3b... Congelato prima di qualsiasi calcolo",
-      t5_lockbox_badge: "1.451 Soggetti Isolati (20%)",
-      t5_dca_title: "Curve di Decisione Clinica (Decision Curve Analysis)",
-      t5_dca_sub: "Beneficio Netto standardizzato per soglia di preferenza clinica (Pt) rispetto alle strategie estreme",
-      t5_leg_rf: "Random Forest (K-Risk)",
-      t5_leg_xgb: "XGBoost",
-      t5_leg_all: "Testare Tutti",
-      t5_leg_none: "Non Testare Nessuno (Zero)",
-      t5_sim_title: "Simulatore della Soglia di Rischio Clinico",
-      t5_sim_badge: "Interattivo",
-      t5_sim_p: "Modifica la probabilità di soglia (P<sub>t</sub>) per osservare come varia l'accettazione del trade-off tra falsi positivi (esami urinari specialistici inutili) e falsi negativi (casi renali persi).",
-      t5_sim_slider: "Soglia Decisionale (P<sub>t</sub>):",
-      t5_sim_cost: "* Costo medio stimato di riferimento per test urinario ACR: <strong>49 €</strong> (intervallo 36–64 €, studio Cusick et al. 2023).",
+      // ===== Scheda: Bilanciamento delle classi =====
+      // r.1152
+      bil_h2: "Bilanciamento delle classi",
+      // ui
+      bil_ref: "Capitolo 3 (Sez. 3.5.4) · Capitolo 4 (Sez. 4.3)",
+      // r.801
+      bil_h_met: "Cap. 3 · 3.5.4 Trattamento dello sbilanciamento",
+      // r.803
+      bil_p1: "Con il {{9.77}}% di positivi si confrontano 6 tecniche principali e 2 esplorative contro l'assenza di correzione sui 4 modelli (Tabella 3.9), per verificare se aumentano i casi gravi (alto/molto alto) riconosciuti.",
+      // r.808
+      t39_cap: "Tecniche di bilanciamento. Il rapporto finale fra positivi e negativi delle tecniche di campionamento è 1:1.",
+      // r.812
+      t39_h1: "Tecnica",
+      t39_h2: "Definizione",
+      // r.814-821
+      t39_t1: "Pesi di classe",
+      t39_d1: "w<sub>i</sub> = n / (2 n<sub>y<sub>i</sub></sub>): le due classi pesano uguale, media dei pesi 1",
+      t39_t2: "Pesi per livello KDIGO",
+      t39_d2: "fra i positivi peso proporzionale al costo del livello (moderato 1, alto 2, molto alto 3), poi riscalato perché positivi e negativi pesino n/2 ciascuno",
+      t39_t3: "Sottocampionamento",
+      t39_d3: "rimozione casuale di negativi fino a 1:1",
+      t39_t4: "Sovracampionamento",
+      t39_d4: "duplicazione casuale di positivi fino a 1:1",
+      t39_d5: "interpolazione fra vicini con k = 5 (Chawla et al., 2002); le 14 categoriche trattate come nominali",
+      t39_t6: "SMOTE-NC per livello",
+      t39_d6: "generazione dentro ciascun livello positivo, k = min(5, n<sub>ℓ</sub> − 1), quote proporzionali alle numerosità con il metodo del resto più grande",
+      t39_t7: "CTGAN (esplorativa)",
+      t39_d7: "rete generativa condizionata sulla classe (Xu et al., 2019), 300 epoche, lotti da 500, addestrata sull'intero training del fold",
+      t39_t8: "CTGAN per livello (esplorativa)",
+      t39_d8: "come sopra, condizionata sul livello KDIGO",
+      // r.826-835
+      bil_p2: "Tecniche applicate al solo training di ciascun fold (validazione su soli soggetti reali), con ricalibrazione di Platt annidata (Platt, 2000) per la calibrazione; esito primario sulle probabilità grezze.",
+      // r.1152
+      bil_h_res: "Cap. 4 · 4.3 Bilanciamento delle classi",
+      // r.1159
+      fig44_title: "Effetto delle tecniche di bilanciamento sui quattro modelli",
+      // r.1159
+      fig44_cap: "Effetto del bilanciamento (riga grigia = nessuna correzione): (A) sensibilità a soglia {{0.5}}; (B) casi gravi trovati su 71 a sensibilità globale {{0.90}}; (C) probabilità media pre-ricalibrazione.",
+      // r.1163
+      bil_p5: "Alla soglia {{0.5}} il bilanciamento appare efficace (RF da {{0.000}} a {{0.626}} [{{57.9}}–{{67.1}}%] col sottocampionamento), ma a sensibilità complessiva {{0.90}} il vantaggio scompare: da 54–67/71 casi gravi senza correzione a 63–68/71 (RF al massimo +3; p di Holm = 1 in tutti i 24 confronti appaiati; Figura 4.4).",
+      // r.1165
+      bil_p6: "Il guadagno a {{0.5}} nasce dalla sovrastima delle probabilità (media RF {{0.466}} col sottocampionamento; Brier da {{0.083}} a {{0.222}}, riportato a {{0.083}} da Platt; effetto analogo a Van Den Goorbergh et al., 2022). CTGAN riduce anche l'AUROC ({{0.569}}–{{0.669}} vs {{0.675}}–{{0.703}}).",
 
-      // Tab 06: Results & Positioning
-      t6_h2: "06. Risultati Ottenuti & Posizionamento Scientifico di K-Risk",
-      t6_p: "Sintesi delle evidenze empiriche, collocazione di K-Risk nel continuum diagnostico e confronto con i modelli dello stato dell'arte.",
-      t6_flow_title: "Collocazione di K-Risk nel Continuum Diagnostico della Malattia Renale",
-      t6_flow_sub: "Architettura di triage a due livelli: dal medico di medicina generale allo specialista nefrologo",
-      t6_sota_title: "Matrice Comparativa sullo Stato dell'Arte Internazionale",
-      t6_sota_sub: "Confronto metodologico tra K-Risk e i modelli di riferimento per bersaglio, predittori ed esami renali",
-      t6_sota_badge: "Benchmark",
-      t6_th_mod: "Modello / Studio",
-      t6_th_target: "Bersaglio Clinico",
-      t6_th_exams: "Esami Renali Usati come Input",
-      t6_th_auc: "AUROC Validata",
-      t6_th_role: "Collocazione & Note Metodologiche",
-      t6_acc1_title: "1. Utilità Decisionale Dimostrata",
-      t6_acc1_p: "Attraverso la Decision Curve Analysis, alla soglia del 7% K-Risk evita <strong>43.2 esami urinari inutili ogni 100 persone</strong> rispetto a \"testare tutti\", garantendo un risparmio stimato di <strong>2.116 € per 100 soggetti</strong> senza compromettere la diagnosi dei casi gravi.",
-      t6_acc2_title: "2. Superiorità sul Benchmark SCORED",
-      t6_acc2_p: "K-Risk supera coerentemente il riferimento storico SCORED (Bang et al.) su AUROC (0.743 vs 0.723 sul test), PR-AUC e Net Benefit, pur non richiedendo l'esame della proteinuria nelle urine.",
-      t6_acc3_title: "3. Tetto Informativo Spiegato con i Dati",
-      t6_acc3_p: "Il plateau ad AUROC ~0.70–0.74 è documentato empiricamente: l'eGFR si predice con alta precisione (AUROC > 0.80), mentre l'albuminuria isolata ha un limite biologico di separabilità con soli esami ematochimici. Il controllo positivo (0.933) certifica l'efficacia algoritmica.",
+      // ===== Scheda: Modelli esplorativi =====
+      // r.1167
+      esp_h2: "Modelli esplorativi",
+      // ui
+      esp_ref: "Capitolo 3 (Sez. 3.5.5) · Capitolo 4 (Sez. 4.4)",
+      // r.837
+      esp_h_met: "Cap. 3 · 3.5.5 Modelli esplorativi",
+      // r.839-844
+      esp_p1: "Confronto di 29 candidati (Tabella 3.10) contro il miglior riferimento secondo regola pre-fissata: ΔAUROC ≥ {{0.01}}, limite inferiore IC 95% &gt; 0 e p di Holm &lt; {{0.05}}.",
+      // r.850
+      t310_cap: "Modelli esplorativi. Salvo diversa indicazione: stessi fold, Optuna con TPE e <code>MedianPruner</code>, 30 tentativi, PR-AUC sui fold interni.",
+      // r.854
+      t310_h1: "Candidato",
+      t310_h2: "Descrizione",
+      // r.856-871
+      t310_c1: "Media dei riferimenti",
+      t310_d1: "media delle probabilità out-of-fold di logistica penalizzata, Random Forest e XGBoost",
+      t310_c2: "XGBoost con mancanti nativi",
+      t310_d2: "dati non imputati e non scalati",
+      t310_c3: "XGBoost con spazio allargato",
+      t310_d3: "in più <code>min_child_weight</code> 1–50 (log) e <code>gamma</code> 0–5; 100 tentativi",
+      t310_c4: "XGBoost senza interruzione",
+      t310_d4: "spazio della sezione bilanciamento senza <code>MedianPruner</code>",
+      t310_c5: "Logistica tutta standardizzata",
+      t310_d5: "anche le categoriche standardizzate",
+      t310_c6: "Bersaglio scomposto",
+      t310_d6: "un XGBoost per l'albuminuria e uno per eGFR &lt; 60; p = 1 − (1 − p<sub>A</sub>)(1 − p<sub>G</sub>)",
+      t310_d8: "<code>n_estimators</code> 100–1200, <code>num_leaves</code> 2–64, <code>min_child_samples</code> 5–100, campionamenti e regolarizzazioni come XGBoost",
+      t310_d9: "iperparametri predefiniti",
+      t310_d10: "nessuna ottimizzazione, esecuzione su CPU",
+      t310_c11: "Tri-ensemble su 21 variabili",
+      t310_d11: "media dei tre riferimenti addestrati sulle prime 21 variabili, scelte <em>dentro</em> ogni fold per rango medio di coefficienti e SHAP",
+      t310_c12: "Bersaglio continuo",
+      t310_d12: "<code>XGBRegressor</code> su log(<code>UMAUCR</code>); probabilità per ACR ≥ 30 con logistica sulla stima, stimata sulle previsioni interne",
+      t310_c13: "Undici famiglie nuove",
+      t310_d13: "Extra Trees, gradient boosting a istogrammi, SVM a kernel RBF, k vicini, Naive Bayes, analisi discriminante lineare e quadratica, MLP, AdaBoost, logistica su spline (GAM), logistica con tutte le interazioni a coppie",
+      t310_c14: "ACR e creatinina continui",
+      t310_d14: "regressori su log(<code>UMAUCR</code>) e log(<code>SCRE</code>); la soglia entra solo nel calcolo finale della probabilità",
+      t310_c15: "Margine KDIGO",
+      t310_d15: "un solo bersaglio continuo, la distanza dalla soglia in larghezze di categoria",
+      t310_c16: "Stacking e media dei ranghi",
+      t310_d16: "meta-modello logistico L2 sulle previsioni out-of-fold di tutti i modelli; media dei ranghi senza parametri",
+      // r.876, r.878
+      esp_p2: "Nei modelli senza soglia ACR e creatinina sono stimati in continuo e KDIGO interviene solo alla fine; lo stacking può risultare lievemente ottimistico perché i modelli base usano l'intero training (ranghi convertiti in percentili dentro il fold).",
+      // r.1167
+      esp_h_res: "Cap. 4 · 4.4 Modelli esplorativi",
+      // r.1174
+      fig45_title: "Differenza di AUROC fra ciascun candidato e la Random Forest",
+      // r.1174
+      fig45_cap: "ΔAUROC rispetto alla Random Forest sui 5 fold (IC 95% Nadeau e Bengio); soglia di miglioramento {{0.01}}.",
+      // r.1178
+      esp_p4: "Nessuno dei 29 candidati soddisfa la regola (Figura 4.5): max +{{0.009}} ({{-0.014}}–{{0.032}}) con modello tabellare pre-addestrato e +{{0.008}} ({{-0.006}}–{{0.022}}) con stacking (p corretta min {{0.994}}); modelli continui senza soglia ≤ +{{0.006}}; kernel, k-NN e reti neurali fino a −{{0.079}} (coerente con Christodoulou et al., 2019).",
 
-      // Footer
-      footer_left: "<strong>K-Risk</strong> · Piattaforma Scientifica di Screening Non-Invasivo della Malattia Renale Cronica",
-      footer_arch: "Architettura Certificata & Protocollo Congelato",
-      t1_leg_low: "<span style=\"width: 10px; height: 10px; background: #0284c7; border-radius: 2px;\"></span> Basso Rischio (5.234 - 90.2%)",
-      t1_leg_mod: "<span style=\"width: 10px; height: 10px; background: #d97706; border-radius: 2px;\"></span> Moderato (473 - 8.2%)",
-      t1_leg_high: "<span style=\"width: 10px; height: 10px; background: #ea580c; border-radius: 2px;\"></span> Alto (67 - 1.2%)",
-      t1_leg_vhigh: "<span style=\"width: 10px; height: 10px; background: #dc2626; border-radius: 2px;\"></span> Molto Alto (27 - 0.5%)",
-      t2_leg_pos: "<span class=\"legend-line\" style=\"background: #10b981;\"></span> Controllo Positivo (AUC 0.933)",
-      t2_leg_rf: "<span class=\"legend-line\" style=\"background: #2563eb;\"></span> Random Forest (AUC 0.743)",
-      t2_leg_xgb: "<span class=\"legend-line\" style=\"background: #06b6d4;\"></span> XGBoost (AUC 0.725)",
-      t2_leg_scored: "<span class=\"legend-line\" style=\"background: #f59e0b;\"></span> LR SCORED (AUC 0.723)",
-      t2_leg_chance: "<span class=\"legend-line\" style=\"background: #64748b; border-style: dashed;\"></span> Caso Casuale (AUC 0.500)",
-      t3_th_rec: "Recall Apparente",
-      t3_th_prec: "Precisione",
-      t3_th_spec: "Specificit\u00e0",
-      t3_th_sev: "Casi Gravi Trovati",
-      t3_th_diff: "Delta vs Baseline",
-      t3_th_holm: "p-value di Holm",
-      t4_forest_title: "Forest Plot: Test Corretto di Nadeau-Bengio sui Fold",
-      t4_forest_sub: "Differenza di AUROC rispetto al riferimento (Random Forest) con IC 95%",
-      t4_card_title: "Le Due Diagnostiche Fondamentali",
-      t4_card_sub: "Verifica della capacit\u00e0 di apprendimento vs smascheramento del leakage",
-      t4_card_badge: "Evidenze Empiriche",
-      t4_diag1_title: "1. Controllo Positivo (+ UmALB)",
-      t4_diag1_p: "Aggiungendo la concentrazione di albumina urinaria tra le feature, la pipeline raggiunge istantaneamente un'AUROC di <strong>0.933</strong> (PR-AUC 0.809). Ci\u00f2 certifica che il plateau a ~0.70 non \u00e8 dovuto a limitazioni dell'architettura di apprendimento, bens\u00ec alla separabilit\u00e0 intrinseca delle sole variabili ematochimiche generali.",
-      t4_diag2_title: "2. Dimostrazione del Selection Bias (Ambroise & McLachlan)",
-      t4_diag2_p: "Un'analisi preliminare informale su 21 feature selezionate prima della CV (procedura scorretta) produceva un'AUROC fittizia di <strong>0.718</strong> contro lo <strong>0.703</strong> reale di Random Forest. Questo ha confermato empiricamente la necessit\u00e0 della nested CV.",
-      t5_h2: "05. Conferma Finale sul Test Set & Utilit\u00e0 Clinica (DCA)",
-      t5_p: "Esecuzione autorizzata a protocollo congelato (Lockbox) sui 1.451 soggetti di test. Verifica dei 5 Claim scientifici e Decision Curve Analysis di Vickers.",
-      t5_lockbox_title: "<span>\ud83d\udd12</span> Test Set Lockbox Ufficiale: Esecuzione Conclusa",
-      t5_lockbox_hash: "SHA256: 9d3fc900a6e8b621fe8e91e6fa8f7cf0c7b3d277825b948b2c45044cbcbf5a75 | Data: 22/09/2026 | Run ID: 1",
-      t5_claims_badge: "Tutti i 5 Claim Convalidati",
-      t5_dca_title: "Decision Curve Analysis (DCA) & Simulatore di Utilit\u00e0 Economico-Sanitaria",
-      t5_dca_desc: "Valutazione del Net Benefit clinico reale (Vickers & Elkin) rispetto all'approccio indiscriminato ('Testare Tutti') e all'inazione ('Nessuno').",
-      t5_curves_title: "Curve di Net Benefit (Decision Curves)",
-      t5_curves_sub: "Soglie decisionali cliniche da 0.02 a 0.20 (passo 0.005)",
-      t5_leg_rf: "<span class=\"legend-line\" style=\"background: #2563eb;\"></span> Random Forest",
-      t5_leg_xgb: "<span class=\"legend-line\" style=\"background: #06b6d4;\"></span> XGBoost",
-      t5_leg_lr: "<span class=\"legend-line\" style=\"background: #f59e0b;\"></span> LR Penalized",
-      t5_leg_all: "<span class=\"legend-line\" style=\"background: #64748b; border-style: dashed;\"></span> Testare Tutti",
-      t5_leg_none: "<span class=\"legend-line\" style=\"background: #94a3b8;\"></span> Non Testare Nessuno (Zero)",
-      t6_h2: "06. Risultati Ottenuti & Posizionamento Scientifico di K-Risk",
-      t6_p: "Mappatura di K-Risk lungo il percorso diagnostico-terapeutico e confronto oggettivo con i principali modelli della letteratura internazionale.",
-      t6_badge: "Valore Scientifico",
-      t6_callout: "<strong>Dove si colloca K-Risk:</strong> K-Risk non compete con i modelli prognostici a valle (come il celebre KFRE) che richiedono esami specialistici gi\u00e0 eseguiti, n\u00e9 sostituisce i test di laboratorio. Si posiziona <strong>a monte</strong>, agendo come filtro intelligente a zero costo diagnostico aggiuntivo per selezionare i pazienti a cui prescrivere l'approfondimento nefrologico.",
-      t6_flow_title: "Schema del Continuum Clinico: Il Ruolo Esatto di K-Risk",
-      t6_flow_sub: "Collocazione nel percorso di cura dalla popolazione sana alla nefrologia specialistica",
-      t6_flow_badge: "Pipeline Clinica",
-      footer_left: "<strong>K-Risk</strong> · Piattaforma Scientifica di Screening Non-Invasivo della Malattia Renale Cronica",
-      footer_arch: "Architettura Certificata & Protocollo Congelato",
+      // ===== Scheda: Modelli non supervisionati =====
+      // r.1180
+      ns_h2: "Modelli non supervisionati",
+      // ui
+      ns_ref: "Capitolo 3 (Sez. 3.5.6) · Capitolo 4 (Sez. 4.5)",
+      // r.880
+      ns_h_met: "Cap. 3 · 3.5.6 Modelli non supervisionati",
+      // r.882-884
+      ns_p1: "Metodi senza etichetta né soglie in due impieghi (Tabella 3.11): <em>esplicativo</em> su G e T (con esami renali: k-means con gap statistic 1–6, misture gaussiane, Mahalanobis, autoencoder 32–8–32, k-prototypes su T) e <em>predittivo</em> sulle sole ammesse/comuni (k-means a 4 gruppi, autoencoder). Punteggi: distanza dal centro del gruppo più numeroso (k-means) o errore di ricostruzione (autoencoder).",
+      // r.889
+      t311_cap: "Insiemi di variabili delle analisi non supervisionate.",
+      // r.893
+      t311_h1: "Insieme",
+      t311_h2: "Colonne",
+      t311_h4: "Tipo",
+      // r.895-898
+      t311_c1: "le 74 ammesse più <code>SCRE</code>, <code>UmALB</code>, <code>UCRE</code>, <code>BUN</code> grezze",
+      t311_t1: "esplicativo",
+      t311_c2: "tutte le colonne del file, esclusa <code>CDSMS</code> (vuota)",
+      t311_t2: "esplicativo; contiene il bersaglio già calcolato",
+      t311_n3: "Ammesse",
+      t311_c3: "le 74 della Tabella 3.5",
+      t311_t3: "predittivo",
+      t311_n4: "Comuni",
+      t311_c4: "le 14 della Tabella 3.13",
+      t311_t4: "predittivo, trasportato su NHANES",
+      // r.906
+      ns_p3: "<strong>Limiti:</strong> il punteggio misura l'atipicità, non la malattia; nei predittivi k = 4 è fisso e T contiene il bersaglio già calcolato (valore solo esplicativo).",
+      // r.1180
+      ns_h_res: "Cap. 4 · 4.5 Modelli non supervisionati",
+      // r.1184
+      ns_h_expl: "Cap. 4 · 4.5.1 Analisi esplicativa (insiemi G e T, con esami renali)",
+      // r.1188
+      ns_p6: "Accordo con i livelli KDIGO ≤ {{0.03}} in G e ≤ {{0.12}} in T (Figura 4.6A): k-means raggruppa per sesso ({{0.83}} a 2 gruppi) ed età (a 4 gruppi, quello più anziano ha mediana {{57.5}}–61 anni e prevalenza {{16.8}}%–{{26.8}}%, contro {{3.6}}%–{{7.3}}% per i gruppi per sesso).",
+      // r.1193
+      fig46_title: "Gruppi non supervisionati e livelli KDIGO negli insiemi esplicativi G e T",
+      // r.1193
+      fig46_cap: "Insiemi esplicativi G e T: (A) accordo k-means con livelli KDIGO e classi età/sesso; (B) AUROC contro KDIGO per non supervisionati, modelli supervisionati su G e k-means su T con/senza le 18 colonne renali.",
+      // r.1197
+      ns_p7: "In G l'AUROC arriva a {{0.706}} ({{0.680}}–{{0.732}}) con k-means e {{0.713}} ({{0.688}}–{{0.738}}) con l'autoencoder (vs {{0.997}}–{{0.998}} dei modelli supervisionati sugli stessi 78 ingressi; Figura 4.6B): il segnale c'è, ma senza etichetta l'algoritmo non pesa di più le variabili renali.",
+      // r.1199
+      ns_p8: "In T le AUROC salgono a {{0.838}} (k-means) e {{0.840}} (autoencoder) grazie alle 18 colonne renali/diagnostiche (senza di esse k-means scende a {{0.649}}, con le sole 18 arriva a {{0.993}}).",
+      // r.1201
+      ns_p9: "Su G il punteggio standardizzato cresce con l'ACR oltre la soglia KDIGO: da {{-0.17}}–{{0.05}} sotto 13 mg/g fino a {{1.24}} ({{0.82}}–{{1.67}}) oltre 300 mg/g con k-means e {{1.06}} ({{0.59}}–{{1.52}}) con l'autoencoder (Figura 4.7).",
+      // r.1206
+      fig47_title: "Punteggio non supervisionato per fascia di ACR nell'insieme esplicativo G",
+      // r.1206
+      fig47_cap: "Punteggio non supervisionato su G per fascia di ACR (IC 95% della media; linea tratteggiata = soglia 30 mg/g).",
+      // r.1210
+      ns_h_pred: "Cap. 4 · 4.5.2 Analisi predittiva (74 variabili ammesse)",
+      // r.1212-1214
+      ns_p10: "Sulle sole 74 variabili ammesse l'AUROC è {{0.648}} ({{0.619}}–{{0.677}}) per k-means e {{0.657}} ({{0.629}}–{{0.685}}) per l'autoencoder. A parità di esami con la regola R-a, k-means trova gli stessi positivi (Δ = 0, IC −18/+16; autoencoder −2, IC −19/+14) e con R-b entrambi +13 (−8/+35; −8/+33), senza aver mai visto un caso.",
+
+      // ===== Scheda: Utilità clinica e confronto con la pratica =====
+      // r.1216
+      ut_h2: "Utilità clinica e confronto con la pratica",
+      // ui
+      ut_ref: "Capitolo 3 (Sez. 3.6.2, 3.6.4) · Capitolo 4 (Sez. 4.6)",
+      // r.958
+      ut_h_met: "Cap. 3 · 3.6.4 Net benefit e soglie decisionali",
+      // r.944-948
+      ut_p_nb1: "NB(t) = VP/n − FP/n · t/(1 − t), confrontato con “esaminare tutti” (NB<sub>tutti</sub>); esami inutili evitati ogni 100 = 100 (NB − NB<sub>tutti</sub>) / [t/(1 − t)].",
+      // r.960
+      ut_p_nb2: "Curva su 37 soglie da {{0.02}} (49 falsi positivi tollerati per caso) a {{0.20}} (4), passo {{0.005}}; confronto a {{0.05}} e {{0.07}} con Bragg-Gresham et al. (2025) e analisi per sottogruppo diabetico.",
+      // r.1071
+      ut_sim_h: "Soglia di probabilità e utilità clinica",
+      // r.960, r.1220
+      ut_sim_p: "Il cursore percorre le 37 soglie della curva di decisione, da {{0.02}} a {{0.20}} con passo {{0.005}}. Per ogni soglia compaiono solo i risultati che la tesi riporta per quella soglia. Il net benefit è riportato in forma descrittiva, senza intervalli.",
+      // ui
+      ut_sim_label: "Soglia di probabilità",
+      // r.1220
+      ut_sim_all_title: "Random Forest, tutti i soggetti",
+      // r.1220
+      ut_sim_all_yes: "Supera entrambe le strategie, esaminare tutti e nessuno.",
+      // r.1220
+      ut_sim_all_nw: "Solo a questa soglia esaminare tutti non è peggio.",
+      // r.1250
+      ut_sim_dia_title: "Diabetici (prevalenza {{25.9}}%)",
+      // r.1250
+      ut_sim_dia_yes: "La Random Forest supera entrambe le strategie (tratti fra {{0.050}} e {{0.075}} e fra {{0.085}} e {{0.200}}).",
+      // r.1250
+      ut_sim_dia_no: "Soglia fuori dai tratti in cui la Random Forest supera entrambe le strategie (fra {{0.050}} e {{0.075}} e fra {{0.085}} e {{0.200}}).",
+      // r.1250
+      ut_sim_nodia_title: "Non diabetici (prevalenza {{8.7}}%)",
+      // r.1250
+      ut_sim_nodia_yes: "Il modello prevale, come sugli stessi tratti della popolazione intera.",
+      // r.1250
+      ut_sim_nodia_no: "Soglia fuori dai tratti in cui il modello prevale, gli stessi della popolazione intera.",
+      // r.1220
+      ut_sim_legend_yes: "La Random Forest supera entrambe le strategie",
+      // r.1220
+      ut_sim_legend_nw: "Esaminare tutti non è peggio",
+      // ui
+      ut_sim_values: "Valori riportati per questa soglia",
+      // r.960
+      ut_sim_pt_002: "A {{0.02}} si accettano 49 esami inutili per ogni caso trovato.",
+      // r.1248
+      ut_sim_pt_005: "A {{0.05}} la riduzione netta è piccola, perché il modello manda all'esame quasi nove persone su dieci.",
+      // r.1248
+      ut_sim_pt_007: "A {{0.07}} il modello lascia fuori dall'esame più di un terzo dei soggetti e trova ancora più di quattro malati su cinque.",
+      // r.960, r.1220
+      ut_sim_pt_020: "A {{0.20}} si accettano quattro esami inutili per ogni caso trovato, e il vantaggio della Random Forest equivale a una riduzione netta di {{55.5}} esami inutili ogni 100 persone rispetto a esaminare tutti.",
+      // r.1225
+      ut_sim_tab_src: "Random Forest in validazione incrociata (Tabella 4.2)",
+      // r.1294
+      ut_sim_test_title: "Insieme di test, quattro modelli principali",
+      // r.1294
+      ut_sim_test_007: "Tutti e quattro i modelli superano sia l'esame di tutti sia quello di nessuno; la riduzione è fra {{12.8}} e {{19.2}} esami inutili ogni 100 persone.",
+      // r.1294
+      ut_sim_test_010: "Tutti e quattro i modelli superano sia l'esame di tutti sia quello di nessuno, ed evitano fra {{29.5}} e {{33.1}} esami inutili ogni 100 persone.",
+      // ui
+      ut_sim_none: "Per questa soglia la tesi non riporta altri valori.",
+      // r.1216
+      ut_h_res: "Cap. 4 · 4.6 Utilità clinica (net benefit)",
+      // r.1220
+      ut_p_r1: "La Random Forest batte “tutti” e “nessuno” su 36 soglie su 37 (tranne {{0.045}}), fino a {{55.5}} esami inutili evitati/100 a soglia {{0.20}}; gli altri modelli prevalgono su 31–34 soglie (Tabella 4.2, forma descrittiva senza intervalli).",
+      // r.1225
+      t42_cap: "Random Forest alle soglie {{0.05}} e {{0.07}}, con intervalli al 95%. Gli esami evitati sono la riduzione netta di esami inutili ogni 100 persone rispetto a esaminare tutti. Le ultime due righe riportano i valori pubblicati da Bragg-Gresham e colleghi, senza intervalli (Bragg-Gresham et al., 2025).",
+      // r.1229
+      t42_h2: "Soglia {{0.05}}",
+      t42_h3: "Soglia {{0.07}}",
+      // r.1231-1243
+      t42_g1: "Tutti, bersaglio composito",
+      t42_r_evitati: "Esami evitati ogni 100",
+      t42_r_quota: "Quota esaminata",
+      t42_r_sens: "Sensibilità",
+      t42_g2: "Esami evitati ogni 100, per sottogruppo",
+      t42_r_dia: "Diabetici",
+      t42_r_nodia: "Non diabetici",
+      t42_g3: "Non diabetici, sola albuminuria",
+      t42_g4: "Bragg-Gresham e colleghi, non diabetici, albuminuria",
+      t42_bg_quota: "poco meno di {{0.5}}",
+      // r.1250
+      ut_p_r3: "Diabetici (prevalenza {{25.9}}%): guadagno max {{16.0}} esami evitati/100 (quasi equivalente a esaminarli tutti). Non diabetici ({{8.7}}%): fino a {{58.1}} esami evitati/100.",
+      // r.1252
+      ut_p_r4: "Confronto con Bragg-Gresham et al. (2025) su non diabetici (sola albuminuria): a parità di casi trovati la RF esamina di più ({{72.0}}% [{{70.6}}–{{73.3}}%] per eguagliare la soglia {{0.05}}), ma il loro modello includeva l'eGFR ridotto.",
+      // r.962, r.168
+      ut_h_par: "Cap. 3 (Sez. 3.6.4) e Cap. 4 (Sez. 4.6) · Confronto a parità di esami",
+      // r.962-964
+      ut_p_par1: "A parità di soggetti inviati all'esame con la regola delle linee guida R-a (diabete/ipertensione noti, 378 soggetti; Yoo et al., 2026) o varianti (+età ≥ 60, 723; +pressione ≥ 140/90, R-b, 929), si confrontano i positivi trovati out-of-fold (ΔN con IC bootstrap {{1000}} campioni e test di McNemar).",
+      // r.962
+      ut_p_par2: "La RF è stata scelta dopo confronto esplorativo di 71 modelli sulla stessa regola: stima non cieca nella coorte di sviluppo, validata indipendentemente su NHANES.",
+      // r.1254
+      ut_p_par4: "Contro R-a: Random Forest trova 120 positivi vs 98 della regola (+22, IC 95% 6–38; +22%; McNemar p = {{0.008}}; 32 vs 26 positivi su 100 esaminati; con 10 semi ΔN = 18–25; Figura 4.8).",
+      // r.1256
+      ut_p_par5: "I 43 positivi trovati solo dalla RF (vs 21 solo regola) sono più anziani (mediana 64 vs 47 anni), con più filtrazione ridotta (37% vs 19%) e più stadi KDIGO alti/molto alti (28% vs 14%).",
+      // r.1261
+      fig48_title: "Positivi KDIGO trovati in più rispetto a ciascuna regola, agli stessi esami",
+      // r.1261
+      fig48_cap: "ΔN positivi rispetto a ciascuna regola a parità di esami (IC 95% bootstrap {{1000}} campioni).",
+      // r.1265
+      ut_p_par6: "Sola età: −16 positivi (−40/+5); regola + età/sesso recupera metà del guadagno; contro regola + ≥ 60 anni (164 positivi) ΔN scende a +10 (−6/+27); contro R-b (162 positivi) RF trova +41 positivi (21–62, +25%).",
+      // r.1267
+      ut_p_par7: "Su 71 modelli esplorati, 63 superano R-a (mediana 114 positivi, 32 con IC &gt; 0); la conferma indipendente resta affidata a NHANES (Ramspek et al., 2021).",
+
+      // ===== Scheda: Conferma sull'insieme di test =====
+      // r.1271
+      test_h2: "Conferma sull'insieme di test",
+      // ui
+      test_ref: "Capitolo 3 (Sez. 3.6.5) · Capitolo 4 (Sez. 4.7)",
+      // r.966
+      test_h_met: "Cap. 3 · 3.6.5 Criteri pre-fissati per il test",
+      // r.968
+      test_p1: "L'insieme di test permette di verificare se i modelli e le validazioni fatte in precedenza reggono anche su soggetti mai visti (Tabella 3.12).",
+      // r.973
+      t312_cap: "Affermazioni verificate sull'insieme di test e criteri fissati prima dell'apertura. “Modelli reali”: logistica SCORED, logistica penalizzata, Random Forest, XGBoost.",
+      // r.977
+      t312_h2: "Affermazione",
+      t312_h3: "Criterio",
+      // r.979
+      t312_a: "la discriminazione stimata in validazione incrociata si conferma",
+      t312_ca: "AUROC out-of-fold dentro l'IC 95% del test per almeno 3 modelli reali su 4",
+      // r.980
+      t312_b: "nessuna tecnica di bilanciamento riconosce più casi gravi",
+      t312_cb: "nessuna tecnica con p di Holm &lt; {{0.05}} a favore",
+      // r.981
+      t312_c: "alla soglia globale il modello segnala quasi tutti i diabetici",
+      t312_cc: "quota di allerta fra i diabetici ≥ {{0.90}} per almeno 3 modelli su 4",
+      // r.982
+      t312_d: "il modello ha utilità clinica",
+      t312_cd: "net benefit sopra “testare tutti” e “nessuno” alle soglie {{0.07}} e {{0.10}} per almeno 3 modelli su 4",
+      // r.983
+      t312_e: "alla soglia {{0.5}} il bilanciamento migliora solo in apparenza",
+      t312_ce: "recall medio più alto di “nessuna correzione” per tutte le 6 tecniche principali",
+      // r.1271
+      test_h_res: "Cap. 4 · 4.7 Conferma sull'insieme di test",
+      // r.1273
+      test_p2: "Insieme di test ({{1451}} soggetti: 142 positivi, 23 gravi, 88 diabetici) aperto una sola volta dopo aver fissato modelli, soglie e criteri (Tabella 3.12, Tabella 4.3).",
+      // r.1278
+      t43_cap: "Prestazioni sul test dei quattro modelli principali (AUROC IC 95% DeLong; sensibilità e quota alla soglia fissata in CV per sensibilità {{0.90}}).",
+      // r.1282
+      t43_h3: "Sensibilità",
+      // r.1292
+      test_p3: "Discriminazione confermata: l'AUROC di CV cade dentro l'IC del test in 3 modelli su 4 (SCORED va meglio sul test). La soglia congelata mantiene ~90% di sensibilità, con Random Forest al primo posto.",
+      // r.1294
+      test_p4: "Confermati anche gli altri 4 criteri: nessun guadagno dal bilanciamento sui 23 casi gravi (−2/+2 casi, p di Holm = 1); allerta diabetici {{97.7}}%–100%; net benefit positivo a {{0.07}} ({{12.8}}–{{19.2}} esami evitati/100) e {{0.10}} ({{29.5}}–{{33.1}}/100); a soglia {{0.5}} effetto solo apparente (sensibilità media da {{0.044}} a {{0.403}}–{{0.646}}).",
+      // r.1296
+      test_note1: "Il confronto a parità di esami è stato definito dopo l'apertura del test e viene quindi validato in modo indipendente su NHANES.",
+      // r.353
+      test_note2: "I modelli sulle 14 variabili comuni a NHANES (post-test) passano dalla CV direttamente alla coorte esterna, senza toccare il test.",
+
+      // ===== Scheda: Validazione esterna =====
+      // r.1298
+      ext_h2: "Validazione esterna",
+      // ui
+      ext_ref: "Capitolo 3 (Sez. 3.2.4, 3.6.6) · Capitolo 4 (Sez. 4.8)",
+      // r.484
+      ext_h_pop: "Cap. 3 · 3.2.4 Popolazione esterna (NHANES)",
+      // r.486-513
+      ext_p1: "Sette cicli NHANES (2005–2018) con registro mortalità al 2019 (Ramspek et al., 2021): {{51.6}}% mancanti su glicemia a digiuno e {{52.1}}% su trigliceridi (gestiti nativamente dalla RF, mediana di sviluppo per k-means); selezione in Tabella 3.3.",
+      // r.518
+      t33_cap: "Selezione del campione NHANES.",
+      // r.522
+      t33_h1: "Passo",
+      t33_h2: "Criterio",
+      t33_h3: "Soggetti",
+      // r.524-530
+      t33_r0: "partecipanti dei sette cicli",
+      t33_r1: "età ≥ 20 anni",
+      t33_r2: "esclusione della gravidanza",
+      t33_r3: "eleggibili al collegamento con la mortalità",
+      t33_r4: "albumina, creatinina urinaria e ACR &gt; 0",
+      t33_r5: "eGFR calcolabile",
+      t33_r6: "tempo di follow-up e stato in vita presenti",
+      // r.535, r.537, r.539
+      ext_p4: "Prevalenza {{17.6}}% (analisi non pesate); follow-up mediano 87 mesi fino al 31/12/2019 ({{3590}} decessi, {{1102}} cardiovascolari).",
+      // r.541
+      ext_p5: "<strong>Limiti:</strong> diabete e ipertensione autoriferiti; la regola R-a esamina il {{40.0}}% di NHANES (vs {{8.7}}% nello sviluppo, dove l'ipertensione nota è compilata al {{3.4}}%). ACR da singola misura.",
+      // r.988
+      ext_h_val: "Cap. 3 · 3.6.6 Trasporto del modello",
+      // r.990
+      ext_p6: "Random Forest fissa (500 alberi, min 20 soggetti per foglia) stimata sui {{4350}} soggetti del training sulle sole 14 variabili comuni (Tabella 3.13) e applicata a NHANES senza ristimare alcun parametro.",
+      // r.995
+      t313_cap: "Le 14 variabili comuni e la conversione delle unità NHANES verso quelle della coorte di sviluppo.",
+      // r.999
+      t313_h1: "Variabile",
+      t313_h2: "Coorte di sviluppo",
+      t313_h3: "NHANES (conversione)",
+      // r.1001-1014
+      t313_v1: "età",
+      t313_v2: "sesso femminile",
+      t313_v4: "circonferenza vita",
+      t313_v5: "pressione sistolica",
+      t313_v6: "pressione diastolica",
+      t313_v8: "glicemia a digiuno",
+      t313_v9: "trigliceridi",
+      t313_v10: "colesterolo HDL",
+      t313_v11: "acido urico",
+      t313_v12: "emoglobina",
+      t313_v13: "diabete",
+      t313_v14: "ipertensione",
+      // r.1019
+      ext_p7: "Confronto a parità di esami con R-a ({{13788}} selezionati; criterio: ΔN &gt; 0 con IC &gt; 0) e modello di Cox (Cox, 1972) aggiustato per età e sesso sulla mortalità dei casi discordanti (post-hoc, regola fissata prima del calcolo).",
+      // r.353
+      ext_note: "Modelli a 14 variabili sviluppati dopo l'apertura del test e trasportati dalla CV direttamente a NHANES.",
+      // r.1298
+      ext_h_res: "Cap. 4 · 4.8 Validazione esterna",
+      // r.1305
+      fig49_title: "Confronto a parità di esami in NHANES con la regola R-a",
+      // r.1305
+      fig49_cap: "Confronto a parità di esami in NHANES vs R-a (RF a 14 variabili senza riaddestramento): (A) positivi trovati (IC 95% bootstrap {{1000}} campioni); (B) discordanti per criterio.",
+      // r.1309
+      ext_p9: "RF trova {{4710}} positivi vs {{4300}} della regola: +410 (IC 95% 351–469; +{{9.5}}%; 34 vs 31 per 100 esaminati; discordanti 697 RF vs 287 regola, p &lt; 10<sup>−39</sup>; Figura 4.9A).",
+      // r.1311
+      ext_p10: "AUROC sulle 14 variabili: da {{0.690}} ({{0.662}}–{{0.719}}) nello sviluppo a {{0.790}} ({{0.783}}–{{0.796}}) in NHANES (dove il {{45.1}}% dei positivi ha eGFR ridotto vs {{14.8}}%). Media probabilità {{14.6}}% (&lt; {{17.6}}%: per uso assoluto serve ricalibrazione, ordinamento invariato).",
+      // r.1313
+      ext_p11: "I casi aggiunti dalla RF hanno più spesso filtrazione ridotta ({{43.6}}% vs {{33.8}}%; Figura 4.9B) e sono più anziani (mediana 73 vs 52 anni).",
+      // r.1315
+      ext_p12: "Mortalità grezza {{34.9}}% (solo modello) vs {{15.0}}% (solo regola), spiegata dall'età: a parità di età e sesso, HR Cox = {{0.92}} ({{0.65}}–{{1.30}}), cuore {{0.81}} ({{0.41}}–{{1.60}}), tumori {{1.21}} ({{0.57}}–{{2.59}}). I casi aggiunti hanno peso clinico compatibile con quelli della regola.",
+      // r.1317
+      ext_h_fil: "Cap. 4 · 4.8.1 Modello per la filtrazione ridotta",
+      // r.1023-1025
+      ext_p13: "Analisi post-hoc su eGFR &lt; 60 (63 positivi in training, {{2733}} in NHANES): confronto senza riaddestramento fra SCORED (Bang, 2007), SCORED + acido urico, RF, logistica 14 variabili e XGBoost (primaria: ΔAUROC XGBoost vs SCORED).",
+      // r.1319
+      ext_p15: "Esito negativo sull'analisi primaria: XGBoost perde {{0.053}} di AUROC vs SCORED ({{-0.059}} / {{-0.047}}, p &lt; {{0.001}}), mentre RF e logistica restano entro {{0.005}} (con pochi positivi in training il modello flessibile sovra-adatta).",
+      // r.1324
+      fig410_title: "Filtrazione ridotta (eGFR &lt; 60) in NHANES",
+      // r.1324
+      fig410_cap: "eGFR &lt; 60 in NHANES senza riaddestramento: (A) AUROC complessiva e per età; (B) casi trovati al top 5%, 10% e 20%.",
+      // r.1328
+      ext_p16: "L'aggiunta dell'acido urico a SCORED porta l'AUROC a {{0.914}} ({{0.909}}–{{0.919}}; +{{0.028}} su SCORED, p &lt; {{0.001}}; +{{0.032}} su età+sesso), confermata in entrambe le fasce d'età (Figura 4.10A).",
+      // r.1330
+      ext_p17: "Al top 5% di NHANES, SCORED + acido urico trova {{1076}} casi vs 841 (+235, IC 180–294; 62 vs 49 su 100 esaminati); +236 al 10%, +175 al 20% (XGBoost sotto SCORED ovunque; sull'albuminuria +{{0.005}} AUROC).",
+
+      // ===== Scheda: Spiegabilità e verifiche =====
+      // r.1332
+      ver_h2: "Spiegabilità e verifiche",
+      // ui
+      ver_ref: "Capitolo 3 (Sez. 3.7, 3.8) · Capitolo 4 (Sez. 4.9)",
+      // r.1031, r.1334
+      ver_h_int: "Cap. 3 (Sez. 3.7.1) e Cap. 4 (Sez. 4.9.1) · Interpretazione",
+      // r.1033
+      ver_p1: "Odds ratio per le logistiche e valori SHAP (Lundberg &amp; Lee, 2017) per RF e XGBoost (analisi esplicativa, non causale).",
+      // r.1336
+      ver_p2: "SHAP (RF/XGBoost): età, fosfatasi alcalina, FIB-4 e peptide C; nella logistica penalizzata pesano retinopatia, ipertensione nota ed emoglobina bassa. Nessun sostituto degli esami renali.",
+      // r.1035, r.1338
+      ver_h_pip: "Cap. 3 (Sez. 3.7.2) e Cap. 4 (Sez. 4.9.2) · Verifiche su pipeline ed etichetta",
+      // r.1037
+      ver_p3: "Prima di interpretare i risultati bisogna escludere che dipendano da un difetto della pipeline o dell'etichetta. Le verifiche sono quattro.",
+      // r.1039
+      ver_chk1: "<strong>Controllo positivo.</strong> Si aggiunge ai predittori l'albumina urinaria, numeratore dell'ACR. Se la pipeline funziona, l'AUROC deve salire; il risultato è esplicativo e non predittivo.",
+      // r.1040
+      ver_chk2: "<strong>Variabili conseguenza.</strong> Le valutazioni sono ripetute senza le sette variabili alterate dalla malattia renale.",
+      // r.1041
+      ver_chk3: "<strong>Unità dell'ACR.</strong> Le previsioni sono rivalutate con soglie alternative dell'ACR, senza riaddestrare.",
+      // r.1042
+      ver_chk4: "<strong>Curva di apprendimento.</strong> La logistica penalizzata e XGBoost sono riaddestrati su quote crescenti del training, dal 20 al 100%, per stimare quanto conterebbero più dati.",
+      // r.1340
+      ver_p4: "Controllo positivo (albumina urinaria): XGBoost sale da {{0.696}} ({{0.668}}–{{0.724}}) a {{0.933}} ({{0.917}}–{{0.949}}). Senza le 7 variabili conseguenza nessuna variazione significativa; unità alternativa ACR (soglia 53) RF {{0.706}} ({{0.673}}–{{0.738}}); curva 60–100% training {{0.694}}→{{0.700}} (logistica) e {{0.690}}→{{0.698}} (XGBoost).",
+      // r.1045, r.1342
+      ver_h_seg: "Cap. 3 (Sez. 3.7.3) e Cap. 4 (Sez. 4.9.3) · Verifiche sul segnale appreso",
+      // r.1049
+      ver_seg1: "<strong>Reni o muscoli:</strong> scomposizione di log(ACR) (soglia criterio: IC creatinina urinaria tutto &gt; {{0.10}}) e riconteggio a creatinina urinaria mediana.",
+      // r.1051
+      ver_seg2: "<strong>Rischio sotto soglia:</strong> sui {{28433}} sani KDIGO in NHANES, associazione del punteggio (14 variabili) con l'ACR a parità di età e sesso.",
+      // r.1053-1055
+      ver_seg3: "<strong>Mortalità (Cox, 1972):</strong> HR per DS (età/sesso e +ACR; morti accidentali come controllo negativo) e verifica di eventuale gradino a ACR = 30 (ΔAIC ≥ 2).",
+      // r.1344
+      ver_p7: "Solo il 16% (IC 8–23%) dell'associazione passa dalla creatinina urinaria (sotto la soglia dell'intervallo tutto &gt; 10%); con ACR corretto restano 21/22 casi nello sviluppo (IC 6–35) e 377/410 in NHANES (IC 317–440).",
+      // r.1346
+      ver_p8: "In NHANES la mortalità cresce in modo continuo con l'ACR senza gradini a 30 mg/g (ΔAIC &lt; 2; Matsushita et al., 2010): a 10 mg/g il rischio è già {{1.38}}× ({{1.31}}–{{1.45}}) rispetto a 5 mg/g (Figura 4.11A).",
+      // r.1351
+      fig411_title: "Mortalità e ACR in NHANES",
+      // r.1351
+      fig411_cap: "Mortalità e ACR in NHANES (IC 95%): (A) spline rispetto a ACR 5 mg/g; (B) nei {{28433}} sani KDIGO, HR per DS dei punteggi (controllo negativo: morti accidentali).",
+      // r.1355
+      ver_p9: "Nei {{28433}} sani KDIGO il punteggio non supervisionato cresce di {{0.092}} DS ({{0.080}}–{{0.104}}) per raddoppio di ACR e associa ogni DS a +38% di morte cardiovascolare (HR {{1.38}} [{{1.20}}–{{1.58}}]; +28% a parità di ACR, HR {{1.28}} [{{1.12}}–{{1.47}}]), nullo per incidenti (Figura 4.11B).",
+      // r.1057
+      ver_h_lim: "Cap. 3 · 3.8 Limiti del protocollo",
+      // r.1061
+      ver_lim1: "<strong>Singola partizione 5-fold:</strong> nessuna ripetizione su altri semi.",
+      // r.1062
+      ver_lim2: "<strong>Casi gravi rari:</strong> 71 in training, 23 in test (emergono solo differenze ampie).",
+      // r.1063
+      ver_lim3: "<strong>Nessuna separazione per giornata:</strong> test interno dalla stessa coorte e periodo.",
+      // r.1064
+      ver_lim4: "<strong>Fattori noti:</strong> l'associazione con la mortalità combina fattori cardiovascolari già noti e non prova un rischio indipendente.",
+
+      // ===== Scheda: Galleria =====
+      // r.1071
+      gal_h2: "Galleria dei grafici",
+      // ui
+      gal_ref: "Capitolo 3 (Sez. 3.9) · Figure Capitoli 3 e 4",
+      // r.1071
+      gal_p: "Tutte le figure dei Capitoli 3 e 4 con ricerca per titolo e numerazione della tesi.",
+
+      // ===== Footer =====
+      // ui
+      foot_left: "<strong>K-Risk</strong> · Prototipo interattivo della tesi",
+      // r.65, r.70, r.97, r.103
+      foot_center: "Francesco Coppola · Università degli Studi di Salerno · Corso di Laurea Triennale in Informatica · Anno Accademico 2025/2026",
+      // r.91
+      foot_supervisors: "Relatori: Dott.ssa Fabiola De Marco, Dott. Domenico Rossi",
+      // r.1084
+      foot_code: "Codice: github.com/KekkoCoppola/K-Risk"
     },
 
     en: {
-      // Document Metadata
-      page_title: "K-Risk — Scientific Non-Invasive Screening Platform for Chronic Kidney Disease",
-      page_description: "K-Risk scientific platform: first-level clinical triage for chronic kidney disease risk estimation without specialist laboratory tests. Decision Curve Analysis and performance ceiling diagnostics.",
-      
-      // Topbar & Navigation
-      git_chip_title: "Commit hash registered at protocol freeze",
-      theme_btn_title: "Toggle theme (Light / Dark)",
-      nav_scope: "Scope",
-      nav_cohort: "Cohort",
-      nav_phase_a: "Phase A",
-      nav_phase_b: "Phase B",
-      nav_phase_d: "Phase D",
-      nav_unsupervised: "Unsupervised AI",
-      nav_external: "NHANES Validation",
-      nav_final_test: "Lockbox & DCA",
-      nav_gallery: "Chart Atlas",
-      nav_results: "Results & Thesis",
+      // ui
+      ui_page_title: "K-Risk · Interactive prototype",
+      // r.1069
+      ui_page_description: "An interactive prototype was built to consult the results without opening the code.",
+      // ui
+      ui_nav_scroll_prev: "Scroll tabs left",
+      // ui
+      ui_nav_scroll_next: "Scroll tabs right",
+      // ui
+      ui_tour_label: "Project tour",
+      // ui
+      ui_prev: "← Previous tab",
+      // ui
+      ui_next: "Next tab →",
+      // ui
+      ui_counter: "Tab {n} of {tot}",
+      // r.1069
+      ui_lang_btn: "Switch to the Italian version",
+      // ui
+      ui_lang_label: "IT",
+      // ui
+      ui_theme_btn: "Toggle theme (light / dark)",
+      // ui
+      ui_zoom: "Click to enlarge",
+      // ui
+      ui_close: "Close",
+      // ui
+      ui_figure: "Figure",
+      // ui
+      ui_table: "Table",
+      // ui
+      ui_in_thesis: "In the thesis:",
+      // r.1071
+      ui_gallery_search: "Search a figure by title…",
+      // ui
+      ui_gallery_empty: "No figure has a title containing the searched text.",
+      // r.1071
+      ui_disclaimer: "The prototype does not estimate the risk of an individual person and is not a clinical tool.",
+      // ui
+      ui_nav_label: "Prototype tabs",
 
-      // Tab 05: Unsupervised Learning & AI Threshold
-      unsupervised_h2: "05. Unsupervised Learning & 'AI Threshold'",
-      unsupervised_p: "Experiment requested by thesis advisors: removing KDIGO formulas, clinical cutoffs, and renal lab tests to understand autonomous AI reasoning and verify continuous organ damage gradients.",
-      unsupervised_badge: "Advisors Inquest",
-      unsupervised_callout: "<strong>What AI discovers without labels or equations:</strong> In the absence of artificial clinical thresholds, the unsupervised risk score increases monotonically with albuminuria (<strong>+0.092 standard deviations per doubling of ACR</strong>, 95% CI: 0.080–0.104) <strong>well below the 30 mg/g clinical threshold</strong>. AI experimentally demonstrates that kidney damage operates along a continuum.",
+      // r.80, r.83
+      hero_kicker: "Degree thesis · Bachelor's Degree in Computer Science",
+      // r.83
+      hero_title: "Clinical and Metabolic Profiles for the Detection of Occult Kidney Damage: Machine Learning Models and KDIGO Stratification",
+      // r.1069
+      hero_subtitle: "An interactive prototype was built to consult the results without opening the code.",
+      // r.435
+      hero_levels_label: "Eligible subjects by KDIGO risk level (Table 3.1)",
+      // r.428
+      hero_stat_eligible: "eligible subjects",
+      // r.430
+      hero_stat_positives: "positives ({{9.77}}%)",
+      // r.635
+      hero_stat_vars: "admitted variables",
+      // r.529
+      hero_stat_nhanes: "NHANES subjects (external population)",
+      // r.428, r.430, r.635, r.529
+      hero_n_eligible: "{{5801}}",
+      hero_n_positives: "567",
+      hero_n_vars: "74",
+      hero_n_nhanes: "{{34494}}",
 
-      // Tab 06: External Validation & Long-Term Mortality
-      external_h2: "06. External Trans-Population Validation & Mortality (NHANES)",
-      external_p: "Zero-Shot evaluation on 34,494 US adults (NHANES 2005–2018) without retraining. Biological dissection of filtration (eGFR < 60) and longitudinal association with cardiovascular mortality (CDC NDI).",
-      external_badge: "Trans-Continental Validation",
-      external_callout: "<strong>Transportability & Hard Outcomes:</strong> Applying the model directly to the US population detects <strong>+410 additional nephropathic cases (+22%)</strong> over clinical guidelines at identical urine testing volume (AUROC 0.790). Furthermore, among 28,433 individuals deemed 'healthy' by KDIGO, each 1 SD increase in predicted risk predicts a <strong>38% increase in cardiovascular mortality</strong> (HR 1.38), with zero accidental mortality association (HR 1.08).",
+      // r.441-444
+      lvl_basso: "Low",
+      lvl_moderato: "Moderate",
+      lvl_alto: "High",
+      lvl_molto_alto: "Very high",
+      // r.446
+      t_totale: "Total",
 
-      // Tab 08: Scientific Atlas Gallery
-      gallery_h2: "08. Complete Scientific Atlas: All Figures",
-      gallery_p: "High-resolution gallery of all 82 figures generated across experimental phases, audit runs, and advisor synthesis. Filter by domain, search keywords, and expand in full lightbox.",
-      gallery_badge: "82 Certified Figures",
-      gallery_filter_all: "All Charts",
-      gallery_filter_impact: "Breakthrough & Advisors",
-      gallery_filter_unsupervised: "Unsupervised & AI Threshold",
-      gallery_filter_dataset: "Cohort & Dataset",
-      gallery_filter_prep: "Preprocessing",
-      gallery_filter_phase_a: "Phases A–E",
-      gallery_filter_clinical: "Clinical Utility & DCA",
-      gallery_search_placeholder: "Search charts by title, marker, or tag...",
+      // ui
+      nav_intro: "Introduction",
+      nav_dataset: "Dataset",
+      nav_pre: "Pre-processing",
+      nav_feat: "Input features",
+      nav_rec: "Recognition of the markers",
+      nav_liv: "KDIGO levels",
+      nav_bil: "Class balancing",
+      nav_esp: "Exploratory models",
+      nav_ns: "Unsupervised",
+      nav_ut: "Clinical utility",
+      nav_test: "Test set",
+      nav_ext: "External validation",
+      nav_ver: "Explainability and checks",
+      nav_gal: "Gallery",
 
-      // Hero Bento Header
-      hero_title: "Welcome in, K-Risk",
-      hero_subtitle: "Non-Invasive Screening for Chronic Kidney Disease · 1st-Level Clinical Triage & Decision Curve Analysis",
-      prev_label_1: "KDIGO Low (90.2%)",
-      prev_label_2: "Moderate (8.2%)",
-      prev_label_3: "High (1.2%)",
-      prev_label_4: "Very High (0.5%)",
-      stat_cohort_label: "Total Cohort",
-      stat_positives_label: "KDIGO Positives",
-      stat_renal_exams_label: "Renal Exams",
-      stat_auroc_label: "Test AUROC",
+      // ===== Tab: Introduction =====
+      // r.115
+      intro_h2: "Introduction",
+      // ui
+      intro_ref: "Chapter 1 (Sec. 1.1, 1.4) · Chapter 3 (Sec. 3.1) · Chapter 5",
+      // r.120
+      intro_h_ckd: "Ch. 1 · 1.1 Chronic kidney disease",
+      // r.123
+      intro_p_ckd1: "According to KDIGO (Stevens et al., 2024), CKD is a kidney abnormality persisting ≥ 3 months, defined by <code>eGFR &lt; 60</code> mL/min/{{1.73}} m² or <code>ACR ≥ 30</code> mg/g, across four risk levels (low, moderate, high, very high). This thesis evaluates what a model recognises from routine visit data alone, without kidney tests.",
+      // r.161
+      intro_h_obj: "Ch. 1 · 1.4 Objectives of the thesis",
+      // r.164
+      intro_obj1: "<strong>Prediction without <em>leakage</em>:</strong> estimate KDIGO markers (and both criteria separately) from routine data only.",
+      // r.165-166
+      intro_obj2: "<strong>KDIGO stratification:</strong> test whether the score respects clinical severity levels.",
+      // r.167
+      intro_obj3: "<strong>Unsupervised learning:</strong> compare label-free methods against supervised models and KDIGO.",
+      // r.168
+      intro_obj4: "<strong>Comparison with practice:</strong> test whether, at equal exam volume, the model finds more cases than the diabetes/hypertension rule.",
+      // r.169
+      intro_obj5: "<strong>External transport:</strong> apply models without retraining to an external population.",
+      // r.188-197
+      intro_flow1: "Public dataset (hospital cohort)",
+      intro_flow2: "Label: KDIGO markers",
+      intro_flow3: "Separation of the test set",
+      intro_flow4: "Exclusion of kidney tests",
+      intro_flow5: "Models of increasing complexity",
+      intro_flow6: "Class balancing and diabetic subgroup",
+      intro_flow7: "Comparison with the KDIGO levels",
+      intro_flow8: "Unsupervised learning",
+      intro_flow9: "Confirmation on the test set",
+      intro_flow10: "Validation on an external cohort",
+      // r.210
+      intro_flow_cap: "Procedure overview (Chapter 1, Figure 1.1; details and parameters in Chapter 3).",
+      // r.351
+      intro_h_rules: "Ch. 3 · 3.1 Overview of the procedure",
+      // r.353
+      intro_p_rules1: "From {{5922}} subjects and 190 columns: 74-variable models are evaluated in cross-validation and confirmed once on an internal test set; 14-variable models common to NHANES (post-test) go directly to the external cohort. Three rules apply:",
+      // r.355
+      intro_rule1: "<strong>Input:</strong> in <em>predictive</em> analyses kidney tests only build the label; they are allowed only in <em>explanatory</em> analyses.",
+      // r.355
+      intro_rule2: "<strong><em>Leakage</em>:</strong> all parameter estimation (scaling, imputation, balancing, tuning) occurs inside the training fold (Kapoor &amp; Narayanan, 2023). The threshold is a declared exception: chosen out-of-fold in main models and frozen before test.",
+      // r.355
+      intro_rule3: "<strong>Protocol:</strong> analyses decided after seeing initial results are declared exploratory.",
+      // r.1067
+      intro_h_proto: "3.9 Interactive prototype",
+      // r.1069, r.1071
+      intro_p_proto: "An interactive prototype was built to consult the results without opening the code. It is a static web application in which an interactive tour of the project can be viewed. It is available in Italian and in English at <a href=\"https://kekkocoppola.github.io/K-Risk/\" target=\"_blank\" rel=\"noopener noreferrer\">https://kekkocoppola.github.io/K-Risk/</a>. The tabs follow the order of the procedure. A gallery collects the figures with a search by title, and a tab lets you vary the probability threshold to read its effect on clinical utility (Van Calster et al., 2025).",
+      // r.1084
+      intro_p_code: "The code is available at <a href=\"https://github.com/KekkoCoppola/K-Risk\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/KekkoCoppola/K-Risk</a>.",
+      c5_sum: "In brief: conclusions (Chapter 5)",
+      c5_p: "This work measures what a model recognises of chronic kidney disease from routine data alone, without any kidney test, and compares the result with clinical practice and with a second population.",
+      c5_h_contr: "Contributions",
+      c5_h_lim: "Limitations",
+      c5_h_svi: "Future work",
+      c5_c1: "Reduced filtration is recognised with an AUROC of up to {{0.837}}, while albuminuria does not go beyond {{0.685}}, and the composite target follows the latter because it is dominated by it.",
+      c5_c2: "Although trained on a binary label, the model respects clinical severity: it puts the levels in order, but does not reconstruct them.",
+      c5_c3: "The unsupervised model does not recover KDIGO, but among those healthy according to KDIGO its score grows with albuminuria already below the threshold.",
+      c5_c4: "With the same tests, the model finds more patients than the rule in use: {{22}} more positives (95% CI from {{6}} to {{38}}).",
+      c5_c5: "Applied without retraining to {{34494}} US adults, the Random Forest finds {{410}} more positives than the rule (from {{351}} to {{469}}).",
+      c5_c6: "The advantage of class balancing is only apparent: at a fixed overall sensitivity no technique finds more severe cases.",
+      c5_l1: "The label comes from a single measurement per subject, and the units of urinary albumin and creatinine are not documented.",
+      c5_l2: "The data come from a single ward and a single ethnic minority.",
+      c5_l3: "The gain of {{22}} cases over the guideline rule is not a blind estimate.",
+      c5_l4: "In the external population the model uses only the {{14}} common variables, and the transported probabilities underestimate the risk.",
+      c5_l5: "The mortality analysis was decided after the main results and remains an observational association, not a causal effect.",
+      c5_l6: "The model does not replace the urine test.",
+      c5_s1: "A cohort with two ACR measurements at least three months apart, and with documented units, would give a label that complies with the KDIGO definition.",
+      c5_s2: "The equal-tests comparison must be confirmed on a cohort that did not take part in choosing the model.",
+      c5_s3: "The model's place is the first step of a two-stage screening, in which the model chooses whom to send to the urine test.",
+      c5_s4: "The interactive prototype, which today shows only aggregate results, could become the tool for calculating individual risk.",
 
-      // Tab 00: Scope
-      scope_h2: "00. K-Risk Formal Project Scope",
-      scope_p: "Definition of clinical goals, operational scope, target population, architectural constraints, and scientific foundations.",
-      scope_badge: "Registered Protocol",
-      scope_callout: "<strong>Clinical & Operational Summary:</strong> K-Risk trains and validates classification models that, <strong>without any renal tests</strong>, estimate who exhibits chronic kidney disease (CKD) markers, benchmark predictions against <strong>KDIGO</strong> risk stratification, and rigorously measure whether balancing techniques improve detection of severe cases.",
-      scope_sheet_title: "Clinical Scope Definition Matrix",
-      scope_q_title: "The 6 Core Scientific Questions",
-      scope_q1: "<strong>Discrimination:</strong> Can the model distinguish subjects with renal disease markers? (AUROC, PR-AUC, operating point).",
-      scope_q2: "<strong>Risk Gradient:</strong> Does predicted risk grow monotonically with KDIGO severity? (Jonckheere-Terpstra trend test).",
-      scope_q3: "<strong>Severe Cases:</strong> How many high and very high risk cases are caught? Missing a 'very high' is the costliest clinical error.",
-      scope_q4: "<strong>Clinical Calibration:</strong> Do risk strata correspond to real population stratification? (Weighted Kappa index).",
-      scope_q5: "<strong>Imbalance Fallacy:</strong> Does synthetic balancing (SMOTE/CTGAN) improve severe cases or only mean fixed-threshold metrics?",
-      scope_q6: "<strong>Diabetic Subgroup:</strong> How does the model perform in diabetic individuals compared to the general population?",
-      scope_rules_title: "Strict Methodological Principles",
-      scope_r1: "<strong>Data Augmentation on training only:</strong> Resampling techniques operate exclusively inside each inner training fold; zero synthetic data touches validation or test.",
-      scope_r2: "<strong>Mandatory Platt Scaling:</strong> Probabilities distorted by synthetic oversampling are recalibrated on genuine data prior to clinical evaluation.",
-      scope_r3: "<strong>KDIGO Benchmarking on real data only:</strong> Synthetic records do not possess genuine biological KDIGO risk categories.",
-      scope_r4: "<strong>Frozen Test Set (Lockbox):</strong> 1,451 subjects never accessed during development; unsealed only once for final pre-registered claim validation.",
+      // ===== Tab: Dataset =====
+      // r.415
+      ds_h2: "Dataset and structural constraints",
+      // ui
+      ds_ref: "Chapter 3 (Sec. 3.2.1–3.2.3)",
+      // r.419
+      ds_h_orig: "Ch. 3 · 3.2.1 Origin and format",
+      // r.422
+      ds_p_orig1: "Public Zenodo dataset (<code>10.5281/zenodo.18270337</code> v10, CC BY 4.0; Li et al., 2026): {{5922}} rows, 190 columns, cross-sectional survey of Jinuo adults (Jiang et al., 2016) over 39 days (Feb–Apr 2012), no follow-up and no documented units.",
+      // r.426
+      ds_h_pop: "Ch. 3 · 3.2.2 Analysable population and imbalance",
+      // r.428-430
+      ds_p_pop1: "121 subjects lacking label inputs excluded; {{5801}} eligible remain (aged 18–91, median 39; {{53.1}}% women; 351 diabetics) with 567 positives ({{9.77}}%): 509 with ACR ≥ 30 mg/g (33 also eGFR &lt; 60) and 58 with eGFR &lt; 60 alone (Table 3.1, Figure 3.2).",
+      // r.435
+      t31_cap: "Eligible subjects by KDIGO risk level, in the whole cohort and among diabetics. The low level coincides with y = 0, the other three with y = 1.",
+      // r.439
+      t31_h1: "KDIGO level",
+      t31_h2: "Cohort",
+      t31_h3: "Diabetics",
+      // r.454
+      fig32_title: "Eligible subjects in the cells of the KDIGO classification",
+      // r.454
+      fig32_cap: "Eligible subjects in the cells of the KDIGO classification (filtration categories G1–G5 by albuminuria categories A1–A3), coloured by risk level. The bulk of the positives lies in cells G1–G2 with A2: the target is dominated by albuminuria with preserved filtration, while the high and very high levels together count 94 subjects.",
+      // r.458
+      ds_h_crit: "Ch. 3 · 3.2.3 Critical issues in the starting data",
+      // r.460
+      ds_p_crit: "Before describing the procedure it is worth declaring the limits of the data, because they motivate many of the choices.",
+      // r.464
+      ds_crit1: "<strong>Undocumented units.</strong> On the {{4350}} training rows it holds, up to rounding, that <code>UMAUCR</code> = {{176.8}} · <code>UmALB</code>/<code>UCRE</code>, but the units of <code>UmALB</code> and <code>UCRE</code> are not documented. If urinary creatinine were in mg/dL the correct factor would be 100, and the threshold of 30 mg/g would correspond to <code>UMAUCR</code> ≥ {{53.04}}. The effect is measured with a sensitivity analysis.",
+      // r.466
+      ds_crit2: "<strong>Non-standard <code>GFR</code> column.</strong> The values in the <code>GFR</code> column cannot be traced to any known equation (CKD-EPI 2009 and 2021, MDRD, Chinese MDRD, Cockcroft-Gault). The eGFR is therefore recomputed with the creatinine-only CKD-EPI 2021 equation, without the ethnic coefficient (Inker et al., 2021).",
+      // r.468
+      ds_crit3: "<strong>Code 9 for “unknown”.</strong> In 26 columns the dictionary uses 9 as a missing value.",
+      // r.470
+      ds_crit4: "<strong>Missing values.</strong> 38% of training subjects have at least one missing value among the input variables.",
+      // r.472
+      ds_crit5: "<strong>Structure by collection day.</strong> The prevalence of positives varies between {{4.5}}% and {{24.5}}% across the 39 days. On days with lower median urinary creatinine the share of ACR ≥ 30 increases, while urinary albumin does not follow the same pattern (Figure 3.3). The day does not enter the predictors.",
+      // r.474
+      ds_crit6: "<strong>Imbalance and rare severe levels.</strong> Positives are {{9.77}}% and the very high level counts 27 subjects. The problem guides the separation of the test set and the balancing techniques.",
+      // r.480
+      fig33_title: "Collection days of the training set",
+      // r.480
+      fig33_cap: "Collection days of the training set (point area proportional to the subjects). On the left, the share of subjects with ACR ≥ 30 decreases as the median urinary creatinine of the day increases (Spearman's rho {{-0.70}}); on the right, the median urinary albumin does not show the same relationship (+{{0.16}}). Part of the variation of ACR across days therefore depends on the denominator of the ratio and not on albuminuria.",
 
-      // Tab 01: Cohort & Data Integrity
-      t1_h2: "01. Clinical Cohort, KDIGO Matrix & Zero Data Leakage",
-      t1_p: "Dataset preparation: eGFR recalculation via CKD-EPI 2021 equation, 25% stratified frozen test split, and constrained MissForest imputation protocol.",
-      t1_badge: "A Priori Fixed Protocol",
-      t1_kdigo_title: "2D KDIGO Risk Matrix (6 × 3)",
-      t1_kdigo_sub: "Observed distribution of 5,801 subjects across eGFR × ACR grid",
-      badge_interactive: "Interactive",
-      t1_leg_low: "Low Risk (5,234 - 90.2%)",
-      t1_leg_mod: "Moderate (473 - 8.2%)",
-      t1_leg_high: "High (67 - 1.2%)",
-      t1_leg_vhigh: "Very High (27 - 0.5%)",
-      t1_imp_title: "Imputation Method Benchmark (Training Only)",
-      t1_imp_sub: "5-fold Cross-Validation with 10% masking on observed values",
-      t1_imp_badge: "5-Fold CV",
-      t1_imp_p: "Downstream discrimination (PR-AUC ~0.257) remains invariant to method, but <strong>constrained MissForest</strong> (50 trees, min_samples_leaf=5, max_iter=5) reduces root mean squared error (RMSE 0.7337) by <strong>29.3%</strong> compared to median.",
-      t1_th_imp_method: "Method",
-      t1_th_imp_rmse: "RMSE (10% mask)",
-      t1_th_imp_mae: "MAE",
-      t1_th_imp_prauc: "PR-AUC",
-      t1_th_imp_auroc: "AUROC",
-      t1_th_imp_time: "Time",
-      t1_leak_title: "Strict Feature Exclusion Protocol (Anti-Leakage Guard)",
-      t1_leak_sub: "85 columns analytically excluded to guarantee scientific validity",
-      t1_leak_badge: "Zero Leakage",
-      t1_th_fam: "Exclusion Family",
-      t1_th_vars: "Features",
-      t1_th_ex: "Examples of Excluded Features",
-      t1_th_reas: "Formal Methodological Justification",
+      // ===== Tab: Pre-processing =====
+      // r.543
+      pre_h2: "Pre-processing and data preparation",
+      // ui
+      pre_ref: "Chapter 3 (Sec. 3.3)",
+      // r.547
+      pre_h_lab: "Ch. 3 · 3.3.1 Construction of the label",
+      // r.549, r.556, r.560
+      pre_p_lab1: "KDIGO label (Stevens et al., 2024) with race-free CKD-EPI 2021 eGFR (Inker et al., 2021): <code>y = 1[ACR ≥ 30 ∨ eGFR &lt; 60]</code>. The 4 risk levels (low, moderate, high, very high) are used only for stratification, evaluation and two balancing methods.",
+      // r.562-566
+      pre_p_lab3: "Discarded: the diabetic nephropathy column (matches urinary albumin ≥ 30 alone, 455/456 cases) and a 4-class target (only 27 very high cases).",
+      // r.569
+      pre_h_split: "Ch. 3 · 3.3.2 Separation of the test set",
+      // r.573
+      pre_p_split2: "Stratified 75/25 holdout across 8 strata (4 KDIGO levels × 2 diabetes states, seed 42): {{4350}} training (425 positives: 354 moderate, 50 high, 21 very high) and {{1451}} test (142 positives: 119, 17, 6) (Table 3.4).",
+      // r.578
+      t34_cap: "Test size for three split proportions, with the same seed and stratification.",
+      // r.582
+      t34_h1: "Split",
+      t34_h2: "Test",
+      t34_h3: "Test positives",
+      t34_h4: "Training positives",
+      t34_h5: "Very high in test",
+      t34_h6: "Diabetic positives in test",
+      // r.591
+      pre_p_split3: "Stratifying by KDIGO level guarantees 6 very high cases in test, versus 1–14 when stratifying on y alone and 0–15 without stratification across {{1000}} splits (Figure 3.4).",
+      // r.596
+      fig34_title: "Simulation of {{1000}} 75/25 splits",
+      // r.596
+      fig34_cap: "Simulation of {{1000}} 75/25 splits: non-stratified (left) vs target-stratified (right). The adopted split (blue line) always keeps 6 very high cases in test.",
+      // r.600, r.605, r.607
+      pre_p_split4: "Training/test balance checked via SMD (&lt; {{0.1}}, max {{0.059}} for systolic BP). Temporal split (only ~2 months) and CV-only were ruled out.",
+      // r.609
+      pre_h_cod: "Ch. 3 · 3.3.3 Encoding",
+      // r.611
+      pre_p_cod: "Sex 0/1; hypertension 1/0 (empty = unknown); smoking, alcohol, tea 0/1/2. No one-hot encoding to avoid impossible synthetic combinations.",
+      // r.613
+      pre_h_imp: "Ch. 3 · 3.3.4 Standardisation and imputation",
+      // r.615
+      pre_p_imp1: "Columns with &gt; 15% missingness excluded (max admitted {{13.1}}%, tea); 38% of training rows have at least one missing value.",
+      // r.617
+      pre_p_imp2: "Two stages per fold: (1) z-score on the 60 continuous variables (observed only) and mode on categoricals; (2) iterative MissForest on the 74 variables, with no missingness indicators to prevent learning collection day.",
+      // r.627
+      pre_p_imp4: "5-fold comparison (median, k-NN k = 5, MICE, MissForest): downstream AUROC/PR-AUC equivalent; MissForest chosen for lower reconstruction error in 5/5 folds (RMSE {{0.734}} ± {{0.066}} vs {{0.793}} k-NN; Hastie et al., 2009).",
 
-      // Tab 02: Phase A
-      t2_h2: "02. Phase A: Screening Models & Explainability (SHAP)",
-      t2_p: "Evaluation of five candidate models trained via Nested Cross-Validation with Optuna tuning on PR-AUC. Sensitivity analysis and exact TreeSHAP importance.",
-      t2_btn_export: "<span>📥</span> Export SVG",
-      t2_roc_title: "Test Set Discrimination ROC Curves",
-      t2_roc_sub: "Direct comparison between real models and Positive Control (with UmALB)",
-      t2_leg_rf: "Random Forest (AUC 0.743)",
-      t2_leg_xgb: "XGBoost (AUC 0.738)",
-      t2_leg_lr: "LR Penalized (AUC 0.735)",
-      t2_leg_pos: "Positive Control (AUC 0.933)",
-      t2_leg_scored: "LR SCORED (AUC 0.723)",
-      t2_leg_chance: "Random Chance (AUC 0.500)",
-      t2_feat_title: "Top 10 Features by Clinical Importance (SHAP / Odds Ratio)",
-      t2_feat_sub: "Comparison between ElasticNet coefficients and mean absolute TreeSHAP values",
-      t2_feat_badge: "Explainability",
-      t2_th_rank: "Rank",
-      t2_th_lr: "LR ElasticNet (|β|)",
-      t2_th_rf: "Random Forest (TreeSHAP)",
-      t2_th_xgb: "XGBoost (TreeSHAP)",
-      t2_perf_title: "Comprehensive Performance Table (Phase A)",
-      t2_perf_sub: "Out-Of-Fold metrics (5-fold nested) and final Lockbox Test Set Confirmation",
-      t2_perf_badge: "Operating Threshold Fixed at 0.90 Sensitivity",
-      t2_th_model: "Model",
-      t2_th_oof_auc: "OOF AUROC [95% CI]",
-      t2_th_oof_prauc: "OOF PR-AUC",
-      t2_th_test_auc: "Test Set AUROC [95% CI]",
-      t2_th_spec: "Specificity (Sens 0.90)",
-      t2_th_alert: "Alert Rate",
-      t2_th_feats: "Features Used",
+      // ===== Tab: Input features =====
+      // r.629
+      feat_h2: "Input features",
+      // ui
+      feat_ref: "Chapter 3 (Sec. 3.4)",
+      // r.633
+      feat_h_amm: "Ch. 3 · 3.4.1 Admitted variables",
+      // r.635
+      feat_p_amm: "74 admitted variables (60 numerical, 14 categorical; Table 3.5); units verified by recomputing 12 known formulas (BMI, HOMA-IR, FIB-4, red-cell indices), median observed/expected ratio = 1.",
+      // r.640
+      t35_cap: "The 74 input variables, grouped by family (N = numerical, C = categorical or ordinal).",
+      // r.644
+      t35_h1: "Family",
+      t35_h2: "Variables",
+      t35_h3: "Type",
+      t35_h4: "n",
+      // r.646-657
+      t35_f1: "Demographics",
+      t35_f2: "Anthropometry and body composition",
+      t35_f3: "Haemodynamic parameters",
+      t35_f4: "Glucose and insulin metabolism",
+      t35_f5: "Lipids",
+      t35_f6: "Liver function and proteins",
+      t35_f7: "Uric acid",
+      t35_f8: "Blood count",
+      t35_f9: "Medical history",
+      t35_f10: "Non-renal microvascular complications",
+      t35_f11: "Lifestyle",
+      t35_f12: "Serology",
+      // r.664
+      feat_h_esc: "Ch. 3 · 3.4.2 Excluded variables",
+      // r.666
+      feat_p_esc: "The 116 excluded columns are reported by reason in Table 3.6 and in Figure 3.5.",
+      // r.671
+      t36_cap: "Columns excluded from the input, by reason.",
+      // r.675
+      t36_h1: "Reason",
+      t36_h2: "n",
+      t36_h3: "Examples and rationale",
+      // r.677-688
+      t36_m1: "Target leakage",
+      t36_e1: "<code>SCRE</code>, <code>UMAUCR</code>, <code>UmALB</code>, <code>UCRE</code>, <code>GFR</code>, <code>DN</code> and the derived flags: they define the target or are a copy of it",
+      t36_m2: "Kidney tests and diagnoses",
+      t36_e2: "<code>BUN</code>, <code>RF</code>: they measure kidney function; <code>RF</code> is the already known diagnosis",
+      t36_m3: "Administrative",
+      t36_e3: "<code>NO</code>, <code>Data</code>, <code>filter</code>, <code>GAnum</code>, <code>GAstudy</code>: they do not describe the subject",
+      t36_m4: "Undocumented",
+      t36_e4: "<code>VAR00001</code>, <code>ALT.1</code>, <code>DF</code>: without a label or with an encoding inconsistent with the dictionary",
+      t36_m5: "Empty or subgroup-only",
+      t36_e5: "more than 50% missing, constant, or filled in only by smokers and drinkers",
+      t36_m6: "Knowledge questionnaire",
+      t36_e6: "they measure knowledge of diabetes, not health status",
+      t36_m7: "Threshold derivatives",
+      t36_e7: "categories of continuous variables already present (<code>BMI25</code>, <code>Anemia</code>, <code>AgeGroup</code>, …)",
+      t36_m8: "Duplicate measurements",
+      t36_e8: "<code>Waist2</code>, second waist measurement (r = {{0.86}} with <code>waist1</code>)",
+      t36_m9: "Linear combinations",
+      t36_m10: "Comorbidities with code 9",
+      t36_e10: "more than 15% missing after recoding 9 as missing",
+      t36_m11: "Unstable indices",
+      t36_e11: "<code>Homaβ</code>: diverges for blood glucose values close to {{3.5}}",
+      t36_m12: "Missing above 15%",
+      // r.698
+      fig35_title: "Destination of the 190 columns of the dataset",
+      // r.698
+      fig35_cap: "Destination of the 190 columns of the dataset. The most numerous exclusions concern threshold derivatives and empty columns, which bring no new information; those for leakage are 16 and include all the quantities from which the target is computed.",
+      // r.702
+      feat_p_kept: "116 columns excluded (Table 3.6, Figure 3.5); non-linear continuous clinical indices kept (BMI, waist-to-hip ratio, HOMA-IR, Gutt index, FIB-4, AST/ALT).",
+      // r.704
+      feat_h_leak: "Ch. 3 · 3.4.3 Check for residual leakage",
+      // r.706
+      feat_p_leak: "Code assertion against renal/leakage/code-9 columns and training univariate AUROC check (&lt; {{0.75}} alarm): max {{0.653}} (<code>Age</code>), <code>ALP</code> ({{0.631}}), <code>FIB4</code> ({{0.623}}), <code>Bpsys</code> ({{0.610}}) (Figure 3.6).",
+      // r.711
+      fig36_title: "Univariate AUROC on the training set of the first 12 input variables and of the excluded kidney columns",
+      // r.711
+      fig36_cap: "Training univariate AUROC: top 12 input variables (blue) vs excluded kidney columns (orange). No input exceeds the {{0.75}} alarm threshold.",
+      // r.715
+      feat_h_cons: "Ch. 3 · 3.4.4 Consequence variables",
+      // r.717
+      feat_p_cons: "7 variables alterable by CKD itself (haemoglobin, RBC, haematocrit, uric acid, albumin, total proteins, glycated albumin) stay in the main set and are excluded in a 67-variable sensitivity check.",
 
-      // Tab 03: Phase B
-      t3_h2: "03. Phase B: Unmasking the Class Imbalance Fallacy",
-      t3_p: "Methodological comparison between naive evaluation at fixed 0.50 threshold and clinical evaluation at calibrated operating threshold with Holm correction.",
-      t3_badge: "Key Methodological Result",
-      t3_callout: "<strong>The Class Imbalance Fallacy:</strong> Literature often applies SMOTE and evaluates recall at an arbitrary 0.50 threshold, claiming sensitivity increases (from 4.4% to 64.6%). This study proves this is a pure mathematical illusion caused by the shift in score distribution: as soon as an operating threshold at fixed clinical sensitivity (0.90) is adopted or probabilities are recalibrated via Platt scaling, <strong>no balancing technique identifies a single additional severe case</strong> (Holm p = 1.000).",
-      t3_comp_title: "Experimental Comparison: Naive Evaluation (0.50) vs Real Severe Case Detection",
-      t3_comp_sub: "Test set of 1,451 subjects with 23 severe KDIGO cases (17 high risk + 6 very high risk)",
-      t3_comp_badge: "Multiple Holm Test",
-      t3_th_tech: "Balancing Technique",
-      t3_th_naive_grp: "Naive Evaluation (Raw 0.50 Threshold)",
-      t3_th_real_grp: "Real Operating Threshold (Sensitivity 0.90)",
-      t3_th_rec: "Apparent Recall",
-      t3_th_prec: "Precision",
-      t3_th_spec: "Specificity",
-      t3_th_sev: "Severe Cases Caught",
-      t3_th_diff: "Δ vs Baseline",
-      t3_th_holm: "Holm p-value",
-      t3_ctgan_title: "CTGAN & Exploratory Generative Methods",
-      t3_ctgan_p: "Adopting generative adversarial networks (CTGAN at 300 epochs) to synthesize complete tabular rows significantly impairs discrimination compared to baseline (<span style=\"color: var(--accent-rose); font-family: var(--font-mono); font-weight: 600;\">Δ AUROC = -0.117, p = 0.006</span> on LR Penalized). Furthermore, it misses 2 severe cases compared to the natural model.",
-      t3_platt_title: "Nested Platt Scaling Recalibration",
-      t3_platt_p: "Logistic recalibration on logit(p) estimated across inner folds realigns predicted probabilities with genuine population prevalence. This realignment eliminates the artificial benefit of oversampling techniques, returning decision curves exactly to the natural baseline.",
+      // ===== Tab: Recognition of the markers =====
+      // r.1090
+      rec_h2: "Recognition of the markers",
+      // ui
+      rec_ref: "Chapter 3 (Sec. 3.5.1–3.5.3, 3.6.1–3.6.3) · Chapter 4 (Sec. 4.1)",
+      // r.723
+      rec_h_mod: "Ch. 3 · 3.5.1 Models",
+      // r.725
+      rec_p_mod: "The models were chosen by family and by role, in order of increasing complexity (Table 3.7).",
+      // r.730
+      t37_cap: "Models of the registered analyses.",
+      // r.734
+      t37_h1: "Model",
+      t37_h2: "Role",
+      t37_h3: "Implementation",
+      // r.736-738
+      m_maggioranza: "Majority classifier",
+      m_scored: "SCORED logistic regression",
+      m_penalizzata: "Penalised logistic regression",
+      // r.736
+      t37_r1: "minimum threshold and consistency check: AUC {{0.5}} and PR-AUC equal to the prevalence",
+      t37_i1: "<code>DummyClassifier</code>, strategy <code>prior</code>",
+      // r.737
+      t37_r2: "clinical score with the available SCORED predictors (Bang, 2007): <code>Age</code>, <code>Gender</code>, <code>HGB</code>, <code>Bpsys</code>, <code>DM</code>; coefficients re-estimated",
+      t37_i2: "<code>LogisticRegression</code>, no penalisation",
+      // r.738
+      t37_r3: "reference linear model on the 74 variables",
+      // r.739
+      t37_r4: "ensemble of trees by bagging (Breiman, 2001)",
+      // r.740
+      t37_r5: "ensemble of trees by gradient boosting (Chen &amp; Guestrin, 2016)",
+      // r.745-754
+      rec_p_roles: "SCORED (Echouffo-Tcheugui &amp; Kengne, 2012) serves as 5-variable clinical benchmark (continuous age, haemoglobin for anaemia, measured systolic BP); 74-variable logistic regression is penalised ({{5.7}} events/variable &lt; 10); Random Forest and XGBoost capture non-linear interactions (one model per family in registered analyses).",
+      // r.756
+      rec_h_opt: "Ch. 3 · 3.5.2 Hyperparameter optimisation",
+      // r.758
+      rec_p_opt: "Optuna TPE (seed 42), 100 trials per model and outer fold, maximising mean inner-fold PR-AUC; models compared via AUROC (Van Calster et al., 2025).",
+      // r.912
+      rec_h_cv: "Ch. 3 · 3.6.1 Partitioning and leakage prevention",
+      // r.921
+      rec_p_cv: "Nested 5×5 cross-validation stratified on the four KDIGO levels: inner folds for tuning, outer folds for leakage-free out-of-fold predictions.",
+      // r.791
+      rec_h_soglia: "Ch. 3 · 3.5.3 Threshold and risk bands",
+      // r.793, r.797, r.799
+      rec_p_soglia1: "Threshold chosen out-of-fold for sensitivity ≥ {{0.90}} (Youden discarded; Van Calster et al., 2025) plus 4 quantile bands matching training KDIGO shares ({{90.2}}%, {{8.1}}%, {{1.1}}%, {{0.5}}%), then frozen before test.",
+      // r.923, r.950
+      rec_h_met: "Ch. 3 · 3.6.2 Metrics and 3.6.3 Statistical tests",
+      // r.925-933, r.952, r.956
+      rec_p_met: "Out-of-fold metrics: AUROC (DeLong), PR-AUC (logit), threshold metrics (Wilson); paired comparisons via Nadeau &amp; Bengio (2003) with Holm correction.",
+      // r.1092
+      rec_h_res: "Ch. 4 · 4.1.1 Predictive analysis",
+      // r.1094
+      rec_p_res1: "Evaluation on the composite target and, without retraining, on each KDIGO criterion against {{3925}} negatives (425 training positives: 362 albuminuria alone, 38 eGFR &lt; 60 alone, 25 both; Figure 4.1).",
+      // r.1099
+      fig41_title: "Discrimination by KDIGO criterion, without retraining the models",
+      // r.1099
+      fig41_cap: "Discrimination by KDIGO criterion without retraining: (A) Random Forest ROC curves; (B) AUROC (95% DeLong CI) across models and targets.",
+      // r.1103
+      rec_p_res2: "Composite: Random Forest {{0.703}} ({{0.676}}–{{0.731}}) vs SCORED {{0.675}} ({{0.646}}–{{0.704}}), difference {{0.029}} (CI {{-0.008}}–{{0.066}}, p = {{0.098}}, Holm {{0.437}}); spread among 74-variable models ≤ {{0.007}}.",
+      // r.1105
+      rec_p_res3: "Separate criteria: on reduced filtration AUROC ranges from {{0.781}} (SCORED) to {{0.837}} ({{0.785}}–{{0.890}}, penalised logistic; RF {{0.807}}); on albuminuria alone {{0.657}}–{{0.685}}. The composite is dominated by albuminuria (85% of positives), whose blood signal reflects risk factors only (Muntner et al., 2011; Bragg-Gresham et al., 2025).",
+      // r.1110
+      t41_cap: "Performance beyond AUROC (prevalence {{0.098}}; threshold at sensitivity {{0.901}} [{{0.869}}–{{0.926}}], Wilson CIs).",
+      // r.1114
+      t41_h1: "Model",
+      t41_h3: "Specificity",
+      t41_h4: "Share to examine",
+      // r.1124
+      rec_p_res5: "PR-AUC is {{2.3}}–{{2.6}}× prevalence (Table 4.1); achieving 90% sensitivity refers {{76.9}}%–{{80.2}}% of subjects (~1 positive per 9 examined).",
+      // r.1129
+      fig42_title: "Calibration of the four models",
+      // r.1129
+      fig42_cap: "Calibration of the four models (restricted cubic spline with 95% band and estimated deciles).",
+      // r.1133
+      rec_p_res6: "Observed/expected ratio {{0.99}}–{{1.01}} and Brier score {{0.082}}–{{0.083}} (&lt; {{0.088}} null; Figure 4.2). Slopes: ~1 for logistic models, {{0.86}} ({{0.75}}–{{0.98}}) XGBoost, {{1.31}} ({{1.13}}–{{1.49}}) Random Forest (needs recalibration for absolute risk; ranking unaffected).",
 
-      // Tab 04: Phase D
-      t4_h2: "04. Phase D: Performance Ceiling Diagnostics (Information Bottleneck)",
-      t4_p: "Systematic exploration of advanced architectures (TabPFN, CatBoost, LightGBM, EBM, Target Decomposition) and formal identification of the biological ceiling vs selection bias.",
-      t4_forest_title: "Forest Plot: Statistical Assessment of the Information Bottleneck",
-      t4_forest_sub: "Corrected Nadeau-Bengio confidence intervals (5x5 fold) relative to Random Forest baseline",
-      t4_card_title: "Why Don't Complex Models Outperform the Baseline?",
-      t4_ins1_title: "Algorithmic Convergence (0.70-0.74 Plateau)",
-      t4_ins1_badge: "Nadeau-Bengio",
-      t4_ins1_p: "Architectures based on Prior-Data Fitted Networks (TabPFN), Explainable Boosting Machines (EBM), and advanced GBDTs (CatBoost, LightGBM) all converge within the identical performance range (AUROC 0.692–0.710). None surpasses the a priori decision rule (Δ ≥ 0.01 with 95% CI > 0).",
-      t4_ins2_title: "Target Decomposition (eGFR vs Albuminuria)",
-      t4_ins2_badge: "Biomarker Split",
-      t4_ins2_p: "Decomposing the composite target reveals that filtration impairment (eGFR < 60) is highly predictable (AUROC 0.8172), whereas albuminuria (uACR ≥ 30) exhibits a biological ceiling at 0.6865 using routine blood chemistry alone.",
-      t4_ins3_title: "Resolution of Spurious Leakage (Top 21 Features)",
-      t4_ins3_p: "A preliminary informal analysis obtained AUROC 0.717 on a 21-feature ensemble. Rebuilding the code rigorously proved that result suffered from <strong>feature selection leakage</strong> (the 21 features were selected looking at the whole dataset, yielding 0.7155 OOF AUROC). When selection is strictly nested within each fold (Top 21 Nested), AUROC drops to <strong>0.7031</strong>, aligning perfectly with single models.",
-      t4_cand_title: "Candidates Evaluated for Ceiling Diagnostics (Phase D)",
-      t4_cand_sub: "Decision rule: improvement if Δ AUROC ≥ 0.01 and lower bound 95% CI Nadeau-Bengio > 0",
-      t4_cand_badge: "9 Architectures Evaluated",
-      t4_th_cand: "Candidate Model",
-      t4_th_fam: "Model Family",
-      t4_th_oof: "OOF AUROC",
-      t4_th_diff: "Difference vs RF",
-      t4_th_ci: "95% CI Nadeau-Bengio",
-      t4_th_p: "Holm p-value",
-      t4_th_outcome: "Rule Outcome",
+      // ===== Tab: Estimated risk and KDIGO levels =====
+      // r.1135
+      liv_h2: "Estimated risk and KDIGO levels",
+      // ui
+      liv_ref: "Chapter 3 (Sec. 3.6.2) · Chapter 4 (Sec. 4.2)",
+      // r.923
+      liv_h_met: "Ch. 3 · 3.6.2 Metrics",
+      // r.936-940
+      liv_p_met: "Three checks: mean probability per level (Jonckheere-Terpstra test and concordance C), per-level sensitivity at threshold, and band–level agreement (linearly weighted kappa; Cohen, 1968).",
+      // r.1135
+      liv_h_res: "Ch. 4 · 4.2 Estimated risk and KDIGO levels",
+      // r.1142
+      fig43_title: "Estimated risk by KDIGO level",
+      // r.1142
+      fig43_cap: "Estimated risk by KDIGO level: (A) mean probability (stratified 95% bootstrap); (B) sensitivity by level at the {{0.90}} global threshold (Wilson CIs).",
+      // r.1146
+      liv_p2: "Mean probability rises at every level across all models (RF {{0.093}} to {{0.195}}; XGBoost {{0.086}} to {{0.284}}; Jonckheere-Terpstra p &lt; 10<sup>−32</sup>; Figure 4.3A). Concordance C: {{0.702}} ({{0.674}}–{{0.728}}) for RF vs {{0.674}} ({{0.646}}–{{0.702}}) for SCORED.",
+      // r.1148
+      liv_p3: "On the 71 severe cases sensitivity ranges from {{0.901}} ({{0.810}}–{{0.951}}, RF) to {{0.944}} ({{0.864}}–{{0.978}}, penalised logistic): 46–47/50 in high and 18–20/21 in very high (CIs up to {{0.30}} wide; Figure 4.3B).",
+      // r.1150
+      liv_p4: "Raw agreement &gt; 85% (driven by 90% low-risk subjects), but linearly weighted kappa is {{0.197}} ({{0.156}}–{{0.236}}, SCORED) to {{0.228}} ({{0.183}}–{{0.266}}, XGBoost): models order severity without reconstructing levels.",
 
-      // Tab 05: Final Test & DCA
-      t5_h2: "05. Lockbox Test Set & Decision Curve Analysis (DCA)",
-      t5_p: "Formal validation of scientific claims on 1,451 unseen subjects and clinical/economic impact simulation via net benefit curves.",
-      t5_btn_export: "<span>📥</span> Export DCA SVG",
-      t5_lockbox_title: "Lockbox Confirmed & Sealed Data",
-      t5_lockbox_hash: "Lockbox Test Set SHA-256: 7a8f3b... Frozen prior to any model computation",
-      t5_lockbox_badge: "1,451 Isolated Subjects (20%)",
-      t5_dca_title: "Clinical Decision Curve Analysis (DCA)",
-      t5_dca_sub: "Standardized Net Benefit across clinical preference thresholds (Pt) vs extreme strategies",
-      t5_leg_rf: "Random Forest (K-Risk)",
-      t5_leg_xgb: "XGBoost",
-      t5_leg_all: "Test All",
-      t5_leg_none: "Treat None (Zero)",
-      t5_sim_title: "Clinical Risk Threshold Simulator",
-      t5_sim_badge: "Interactive",
-      t5_sim_p: "Adjust the threshold probability (P<sub>t</sub>) to examine the trade-off between false positives (unnecessary specialist urine tests) and false negatives (missed renal cases).",
-      t5_sim_slider: "Decision Threshold (P<sub>t</sub>):",
-      t5_sim_cost: "* Estimated benchmark cost per uACR specialist test: <strong>€49</strong> (range €36–€64, Cusick et al. 2023 study).",
+      // ===== Tab: Class balancing =====
+      // r.1152
+      bil_h2: "Class balancing",
+      // ui
+      bil_ref: "Chapter 3 (Sec. 3.5.4) · Chapter 4 (Sec. 4.3)",
+      // r.801
+      bil_h_met: "Ch. 3 · 3.5.4 Treatment of imbalance",
+      // r.803
+      bil_p1: "With {{9.77}}% positives, 6 main and 2 exploratory balancing techniques are compared against no correction across all 4 models (Table 3.9) to test whether more severe cases (high/very high) are detected.",
+      // r.808
+      t39_cap: "Balancing techniques. The final ratio between positives and negatives of the sampling techniques is 1:1.",
+      // r.812
+      t39_h1: "Technique",
+      t39_h2: "Definition",
+      // r.814-821
+      t39_t1: "Class weights",
+      t39_d1: "w<sub>i</sub> = n / (2 n<sub>y<sub>i</sub></sub>): the two classes weigh the same, mean weight 1",
+      t39_t2: "Weights by KDIGO level",
+      t39_d2: "among positives, weight proportional to the cost of the level (moderate 1, high 2, very high 3), then rescaled so that positives and negatives weigh n/2 each",
+      t39_t3: "Undersampling",
+      t39_d3: "random removal of negatives up to 1:1",
+      t39_t4: "Oversampling",
+      t39_d4: "random duplication of positives up to 1:1",
+      t39_d5: "interpolation between neighbours with k = 5 (Chawla et al., 2002); the 14 categorical variables treated as nominal",
+      t39_t6: "SMOTE-NC by level",
+      t39_d6: "generation within each positive level, k = min(5, n<sub>ℓ</sub> − 1), quotas proportional to the sizes with the largest remainder method",
+      t39_t7: "CTGAN (exploratory)",
+      t39_d7: "generative network conditioned on the class (Xu et al., 2019), 300 epochs, batches of 500, trained on the whole training set of the fold",
+      t39_t8: "CTGAN by level (exploratory)",
+      t39_d8: "as above, conditioned on the KDIGO level",
+      // r.826-835
+      bil_p2: "Techniques applied only inside the training folds (validation stays on real subjects), with nested Platt recalibration (Platt, 2000) for calibration; primary outcome uses raw probabilities.",
+      // r.1152
+      bil_h_res: "Ch. 4 · 4.3 Class balancing",
+      // r.1159
+      fig44_title: "Effect of the balancing techniques on the four models",
+      // r.1159
+      fig44_cap: "Effect of balancing (grey row = no correction): (A) sensitivity at threshold {{0.5}}; (B) severe cases found out of 71 at {{0.90}} global sensitivity; (C) mean pre-recalibration probability.",
+      // r.1163
+      bil_p5: "At threshold {{0.5}} balancing appears effective (RF from {{0.000}} to {{0.626}} [{{57.9}}–{{67.1}}%] with undersampling), but at fixed {{0.90}} overall sensitivity the gain vanishes: 54–67/71 severe cases without correction vs 63–68/71 (RF at most +3; Holm p = 1 in all 24 paired comparisons; Figure 4.4).",
+      // r.1165
+      bil_p6: "The {{0.5}} effect comes from probability inflation (mean RF {{0.466}} under undersampling; Brier rises from {{0.083}} to {{0.222}}, restored to {{0.083}} by Platt; consistent with Van Den Goorbergh et al., 2022). CTGAN also lowers AUROC ({{0.569}}–{{0.669}} vs {{0.675}}–{{0.703}}).",
 
-      // Tab 06: Results & Positioning
-      t6_h2: "06. Project Results & Scientific Positioning of K-Risk",
-      t6_p: "Synthesis of empirical findings, K-Risk's role within the diagnostic continuum, and comparison with state-of-the-art models.",
-      t6_flow_title: "K-Risk in the Chronic Kidney Disease Diagnostic Continuum",
-      t6_flow_sub: "Two-tiered triage architecture: from primary care to nephrologist referral",
-      t6_sota_title: "State of the Art International Benchmark Matrix",
-      t6_sota_sub: "Methodological benchmark between K-Risk and established models by target, predictors, and renal test dependency",
-      t6_sota_badge: "Benchmark",
-      t6_th_mod: "Model / Study",
-      t6_th_target: "Clinical Target",
-      t6_th_exams: "Renal Exams Used as Input",
-      t6_th_auc: "Validated AUROC",
-      t6_th_role: "Role & Methodological Notes",
-      t6_acc1_title: "1. Demonstrated Clinical Decision Utility",
-      t6_acc1_p: "Through Decision Curve Analysis, at the 7% threshold K-Risk spares <strong>43.2 unnecessary urine tests per 100 patients</strong> compared to \"testing everyone\", providing an estimated savings of <strong>€2,116 per 100 subjects</strong> without missing severe cases.",
-      t6_acc2_title: "2. Superiority Over SCORED Benchmark",
-      t6_acc2_p: "K-Risk consistently outperforms the historical SCORED benchmark (Bang et al.) in AUROC (0.743 vs 0.723 on test set), PR-AUC, and Net Benefit, without requiring urine proteinuria self-assessment.",
-      t6_acc3_title: "3. Performance Ceiling Explained by Data",
-      t6_acc3_p: "The ~0.70–0.74 AUROC plateau is empirically documented: eGFR is predicted with high accuracy (AUROC > 0.80), whereas isolated albuminuria has a biological separability limit using routine blood tests alone. The positive control (0.933) proves algorithmic competence.",
+      // ===== Tab: Exploratory models =====
+      // r.1167
+      esp_h2: "Exploratory models",
+      // ui
+      esp_ref: "Chapter 3 (Sec. 3.5.5) · Chapter 4 (Sec. 4.4)",
+      // r.837
+      esp_h_met: "Ch. 3 · 3.5.5 Exploratory models",
+      // r.839-844
+      esp_p1: "29 candidate models (Table 3.10) evaluated against the best reference under a pre-specified rule: ΔAUROC ≥ {{0.01}}, 95% CI lower bound &gt; 0 and Holm p &lt; {{0.05}}.",
+      // r.850
+      t310_cap: "Exploratory models. Unless otherwise stated: same folds, Optuna with TPE and <code>MedianPruner</code>, 30 trials, PR-AUC on the inner folds.",
+      // r.854
+      t310_h1: "Candidate",
+      t310_h2: "Description",
+      // r.856-871
+      t310_c1: "Mean of the references",
+      t310_d1: "mean of the out-of-fold probabilities of penalised logistic regression, Random Forest and XGBoost",
+      t310_c2: "XGBoost with native missing values",
+      t310_d2: "data not imputed and not scaled",
+      t310_c3: "XGBoost with enlarged space",
+      t310_d3: "in addition <code>min_child_weight</code> 1–50 (log) and <code>gamma</code> 0–5; 100 trials",
+      t310_c4: "XGBoost without pruning",
+      t310_d4: "space of the balancing section without <code>MedianPruner</code>",
+      t310_c5: "Fully standardised logistic regression",
+      t310_d5: "categorical variables standardised as well",
+      t310_c6: "Decomposed target",
+      t310_d6: "one XGBoost for albuminuria and one for eGFR &lt; 60; p = 1 − (1 − p<sub>A</sub>)(1 − p<sub>G</sub>)",
+      t310_d8: "<code>n_estimators</code> 100–1200, <code>num_leaves</code> 2–64, <code>min_child_samples</code> 5–100, sampling and regularisation as in XGBoost",
+      t310_d9: "default hyperparameters",
+      t310_d10: "no optimisation, run on CPU",
+      t310_c11: "Tri-ensemble on 21 variables",
+      t310_d11: "mean of the three references trained on the first 21 variables, chosen <em>within</em> each fold by mean rank of coefficients and SHAP",
+      t310_c12: "Continuous target",
+      t310_d12: "<code>XGBRegressor</code> on log(<code>UMAUCR</code>); probability for ACR ≥ 30 with a logistic regression on the estimate, fitted on the inner predictions",
+      t310_c13: "Eleven new families",
+      t310_d13: "Extra Trees, histogram gradient boosting, RBF-kernel SVM, k nearest neighbours, Naive Bayes, linear and quadratic discriminant analysis, MLP, AdaBoost, spline logistic regression (GAM), logistic regression with all pairwise interactions",
+      t310_c14: "Continuous ACR and creatinine",
+      t310_d14: "regressors on log(<code>UMAUCR</code>) and log(<code>SCRE</code>); the threshold enters only in the final computation of the probability",
+      t310_c15: "KDIGO margin",
+      t310_d15: "a single continuous target, the distance from the threshold in category widths",
+      t310_c16: "Stacking and rank averaging",
+      t310_d16: "L2 logistic meta-model on the out-of-fold predictions of all models; parameter-free rank averaging",
+      // r.876, r.878
+      esp_p2: "Threshold-free models estimate ACR and creatinine continuously and apply KDIGO only at the end; stacking may be slightly optimistic because base models use the whole training set (ranks converted to in-fold percentiles).",
+      // r.1167
+      esp_h_res: "Ch. 4 · 4.4 Exploratory models",
+      // r.1174
+      fig45_title: "AUROC difference between each candidate and the Random Forest",
+      // r.1174
+      fig45_cap: "ΔAUROC vs Random Forest over 5 folds (95% Nadeau &amp; Bengio CI); improvement threshold {{0.01}}.",
+      // r.1178
+      esp_p4: "None of the 29 candidates meets the rule (Figure 4.5): max +{{0.009}} ({{-0.014}}–{{0.032}}) for the pre-trained tabular model and +{{0.008}} ({{-0.006}}–{{0.022}}) for stacking (lowest corrected p = {{0.994}}); continuous threshold-free models ≤ +{{0.006}}; kernels, k-NN and neural nets down to −{{0.079}} (consistent with Christodoulou et al., 2019).",
 
-      // Footer
-      footer_left: "<strong>K-Risk</strong> · Scientific Non-Invasive Screening Platform for Chronic Kidney Disease",
-      footer_arch: "Certified Architecture & Frozen Protocol",
-      t1_leg_low: "<span style=\"width: 10px; height: 10px; background: #0284c7; border-radius: 2px;\"></span> Low Risk (5,234 - 90.2%)",
-      t1_leg_mod: "<span style=\"width: 10px; height: 10px; background: #d97706; border-radius: 2px;\"></span> Moderate (473 - 8.2%)",
-      t1_leg_high: "<span style=\"width: 10px; height: 10px; background: #ea580c; border-radius: 2px;\"></span> High (67 - 1.2%)",
-      t1_leg_vhigh: "<span style=\"width: 10px; height: 10px; background: #dc2626; border-radius: 2px;\"></span> Very High (27 - 0.5%)",
-      t2_leg_pos: "<span class=\"legend-line\" style=\"background: #10b981;\"></span> Positive Control (AUC 0.933)",
-      t2_leg_rf: "<span class=\"legend-line\" style=\"background: #2563eb;\"></span> Random Forest (AUC 0.743)",
-      t2_leg_xgb: "<span class=\"legend-line\" style=\"background: #06b6d4;\"></span> XGBoost (AUC 0.725)",
-      t2_leg_scored: "<span class=\"legend-line\" style=\"background: #f59e0b;\"></span> LR SCORED (AUC 0.723)",
-      t2_leg_chance: "<span class=\"legend-line\" style=\"background: #64748b; border-style: dashed;\"></span> Random Chance (AUC 0.500)",
-      t3_th_rec: "Apparent Recall",
-      t3_th_prec: "Precision",
-      t3_th_spec: "Specificity",
-      t3_th_sev: "Severe Cases Caught",
-      t3_th_diff: "Delta vs Baseline",
-      t3_th_holm: "Holm p-value",
-      t4_forest_title: "Forest Plot: Nadeau-Bengio Adjusted Fold Test",
-      t4_forest_sub: "AUROC difference relative to baseline (Random Forest) with 95% CI",
-      t4_card_title: "The Two Core Diagnostic Inquiries",
-      t4_card_sub: "Assessment of learning capacity vs leakage unmasking",
-      t4_card_badge: "Empirical Evidence",
-      t4_diag1_title: "1. Positive Control (+ UmALB)",
-      t4_diag1_p: "Adding urinary albumin concentration to predictors immediately yields an AUROC of <strong>0.933</strong> (PR-AUC 0.809). This rigorously proves that the ~0.70 plateau is not caused by algorithmic learning capacity limits, but by the intrinsic biological separability of general blood chemistry.",
-      t4_diag2_title: "2. Demonstration of Selection Bias (Ambroise & McLachlan)",
-      t4_diag2_p: "An informal preliminary analysis on 21 features selected prior to CV (flawed protocol) produced an artificial AUROC of <strong>0.718</strong> versus the true <strong>0.703</strong> of Random Forest. This empirically demonstrated the absolute necessity of nested CV.",
-      t5_h2: "05. Final Lockbox Test Set & Clinical Utility (DCA)",
-      t5_p: "Authorized execution under frozen protocol on 1,451 held-out test subjects. Verification of the 5 scientific claims and Vickers Decision Curve Analysis.",
-      t5_lockbox_title: "<span>\ud83d\udd12</span> Official Lockbox Test Set: Execution Complete",
-      t5_lockbox_hash: "SHA256: 9d3fc900a6e8b621fe8e91e6fa8f7cf0c7b3d277825b948b2c45044cbcbf5a75 | Date: 22/09/2026 | Run ID: 1",
-      t5_claims_badge: "All 5 Claims Confirmed",
-      t5_dca_title: "Decision Curve Analysis (DCA) & Health-Economic Utility Simulator",
-      t5_dca_desc: "Assessment of true clinical Net Benefit (Vickers & Elkin) compared against the indiscriminate strategy ('Test All') and inaction ('None').",
-      t5_curves_title: "Net Benefit Curves (Decision Curves)",
-      t5_curves_sub: "Clinical decision thresholds from 0.02 to 0.20 (0.005 step)",
-      t5_leg_rf: "<span class=\"legend-line\" style=\"background: #2563eb;\"></span> Random Forest",
-      t5_leg_xgb: "<span class=\"legend-line\" style=\"background: #06b6d4;\"></span> XGBoost",
-      t5_leg_lr: "<span class=\"legend-line\" style=\"background: #f59e0b;\"></span> LR Penalized",
-      t5_leg_all: "<span class=\"legend-line\" style=\"background: #64748b; border-style: dashed;\"></span> Test All",
-      t5_leg_none: "<span class=\"legend-line\" style=\"background: #94a3b8;\"></span> Test None (Zero)",
-      t6_h2: "06. Project Results & Scientific Positioning of K-Risk",
-      t6_p: "Mapping K-Risk along the diagnostic continuum and objective comparison against primary literature benchmarks.",
-      t6_badge: "Scientific Value",
-      t6_callout: "<strong>Where K-Risk stands:</strong> K-Risk does not compete with downstream prognostic tools (such as KFRE) which require already completed specialist testing, nor does it replace laboratory testing. It sits <strong>upstream</strong> as an intelligent zero-extra-cost filter to triage patients who require nephrology workup.",
-      t6_flow_title: "Clinical Continuum Architecture: The Exact Role of K-Risk",
-      t6_flow_sub: "Placement across the care pathway from healthy population to specialist nephrology",
-      t6_flow_badge: "Clinical Pipeline",
-    }
-  },
+      // ===== Tab: Unsupervised models =====
+      // r.1180
+      ns_h2: "Unsupervised models",
+      // ui
+      ns_ref: "Chapter 3 (Sec. 3.5.6) · Chapter 4 (Sec. 4.5)",
+      // r.880
+      ns_h_met: "Ch. 3 · 3.5.6 Unsupervised models",
+      // r.882-884
+      ns_p1: "Label-free, threshold-free methods in two modes (Table 3.11): <em>explanatory</em> on G and T (with kidney tests: k-means via gap statistic 1–6, Gaussian mixtures, Mahalanobis, 32–8–32 autoencoder, k-prototypes on T) and <em>predictive</em> on admitted/common variables only (4-group k-means, autoencoder). Scores: distance to largest cluster centre (k-means) or reconstruction error (autoencoder).",
+      // r.889
+      t311_cap: "Variable sets of the unsupervised analyses.",
+      // r.893
+      t311_h1: "Set",
+      t311_h2: "Columns",
+      t311_h4: "Type",
+      // r.895-898
+      t311_c1: "the 74 admitted ones plus raw <code>SCRE</code>, <code>UmALB</code>, <code>UCRE</code>, <code>BUN</code>",
+      t311_t1: "explanatory",
+      t311_c2: "all the columns of the file, except <code>CDSMS</code> (empty)",
+      t311_t2: "explanatory; contains the already computed target",
+      t311_n3: "Admitted",
+      t311_c3: "the 74 of Table 3.5",
+      t311_t3: "predictive",
+      t311_n4: "Common",
+      t311_c4: "the 14 of Table 3.13",
+      t311_t4: "predictive, transported to NHANES",
+      // r.906
+      ns_p3: "<strong>Limits:</strong> the score measures atypicality, not disease; in predictive uses k = 4 is fixed, and T contains the pre-computed target (explanatory only).",
+      // r.1180
+      ns_h_res: "Ch. 4 · 4.5 Unsupervised models",
+      // r.1184
+      ns_h_expl: "Ch. 4 · 4.5.1 Explanatory analysis (sets G and T, with kidney tests)",
+      // r.1188
+      ns_p6: "Agreement with KDIGO levels ≤ {{0.03}} in G and ≤ {{0.12}} in T (Figure 4.6A): k-means clusters by sex ({{0.83}} at 2 groups) and age (at 4 groups, the oldest cluster has median age {{57.5}}–61 years and prevalence {{16.8}}%–{{26.8}}% vs {{3.6}}%–{{7.3}}% for the sex clusters).",
+      // r.1193
+      fig46_title: "Unsupervised groups and KDIGO levels in the explanatory sets G and T",
+      // r.1193
+      fig46_cap: "Explanatory sets G and T: (A) k-means agreement with KDIGO levels and age/sex classes; (B) AUROC against KDIGO for unsupervised scores, supervised models on G, and k-means on T with/without the 18 kidney columns.",
+      // r.1197
+      ns_p7: "In G, AUROC reaches {{0.706}} ({{0.680}}–{{0.732}}) for k-means and {{0.713}} ({{0.688}}–{{0.738}}) for the autoencoder (vs {{0.997}}–{{0.998}} supervised on the same 78 inputs; Figure 4.6B): the signal is present, but without a label kidney variables carry no extra weight.",
+      // r.1199
+      ns_p8: "In T, AUROCs rise to {{0.838}} (k-means) and {{0.840}} (autoencoder) thanks to the 18 kidney/diagnostic columns (without them k-means drops to {{0.649}}; with those 18 alone it reaches {{0.993}}).",
+      // r.1201
+      ns_p9: "On G the standardised score rises with ACR past the KDIGO threshold: from {{-0.17}}–{{0.05}} below 13 mg/g up to {{1.24}} ({{0.82}}–{{1.67}}) above 300 mg/g for k-means and {{1.06}} ({{0.59}}–{{1.52}}) for the autoencoder (Figure 4.7).",
+      // r.1206
+      fig47_title: "Unsupervised score by ACR band in the explanatory set G",
+      // r.1206
+      fig47_cap: "Unsupervised score on G by ACR band (95% CI of mean; dashed line = 30 mg/g threshold).",
+      // r.1210
+      ns_h_pred: "Ch. 4 · 4.5.2 Predictive analysis (74 admitted variables)",
+      // r.1212-1214
+      ns_p10: "On the 74 admitted variables alone, AUROC is {{0.648}} ({{0.619}}–{{0.677}}) for k-means and {{0.657}} ({{0.629}}–{{0.685}}) for the autoencoder. At equal exams with rule R-a, k-means matches the guideline yield (Δ = 0, CI −18/+16; autoencoder −2, CI −19/+14) and with R-b both find +13 (−8/+35; −8/+33), without ever seeing a case.",
 
-  // Bilingual Dynamic Datasets
-  data: {
-    it: {
-      scope_cards: [
-        {
-          id: "problem",
-          num: "01",
-          title: "Problema Clinico",
-          summary: "La Malattia Renale Cronica (MRC) è asintomatica fino agli stadi terminali (ESRD) e colpisce oltre il 10% della popolazione.",
-          detail: "Lo screening tradizionale richiede il dosaggio di creatinina ed esami urinari (uACR) che spesso non vengono prescritti in medicina generale fino alla comparsa di complicanze severe. L'intervento precoce con farmaci organo-protettori (SGLT2-inibitori, RAS-bloccanti) rallenta drasticamente il declino dell'eGFR se somministrato tempestivamente."
-        },
-        {
-          id: "target",
-          num: "02",
-          title: "Definizione Rigorosa del Target",
-          summary: "Costrutto KDIGO 2024 composito: eGFR < 60 mL/min/1.73m² (G3a-G5) OPPURE uACR ≥ 30 mg/g (A2-A3).",
-          detail: "A differenza dei modelli focalizzati sul solo eGFR (che mancano i pazienti diabetici con iniziale danno glomerulare a filtrazione conservata), K-Risk cattura l'intero spettro di danno renale manifesto, stratificato secondo le linee guida internazionali."
-        },
-        {
-          id: "inputs",
-          num: "03",
-          title: "Predittori Ammessi (21 Feature)",
-          summary: "Esami ematochimici di routine di 1° livello, parametri demografici e antropometrici standard.",
-          detail: "Età, Sesso, BMI, Pressione Sistolica/Diastolica, Enzimi Epatici (AST, ALT, Fosfatasi Alcalina, GGT), Indice di Fibrosi Epatica FIB-4, Emoglobina Glicata (HbA1c), Peptide C, Trigliceridi, Colesterolo HDL/Totale, Acido Urico, Emocromo (Piasrine, Globuli Rossi, Leucociti). Nessun marcatore specialistico."
-        },
-        {
-          id: "constraints",
-          num: "04",
-          title: "Vincolo Metodologico Rigido",
-          summary: "Totale e permanente esclusione di Creatinina Sierica, Cistatina C e qualsiasi analisi delle urine.",
-          detail: "L'uso di tali esami costituirebbe target leakage circolare (predire una formula conoscendone i coefficienti interni). K-Risk è progettato espressamente per operare a monte della prescrizione specialistica, non a valle."
-        },
-        {
-          id: "role",
-          num: "05",
-          title: "Ruolo Operativo nel Percorso Clinico",
-          summary: "Filtro di triage opportunistico pre-laboratorio per la Medicina Generale e la Medicina del Lavoro.",
-          detail: "Non emette una diagnosi formale, ma genera un indice di priorità clinica che ottimizza la richiesta mirata di esami di secondo livello (uACR e creatinina), evitando esami inutili nel 94% della popolazione a basso rischio."
-        },
-        {
-          id: "not",
-          num: "06",
-          title: "Cosa NON è K-Risk",
-          summary: "Non è un surrogato della nefrologia, né un calcolatore di dialisi a medio-lungo termine.",
-          detail: "Non stima la progressione terminale del rene già malato (ruolo proprio del KFRE), non calcola la clearance renale e non sostituisce l'esame obiettivo del medico. È uno strumento di prioritarizzazione per soggetti apparentemente asintomatici."
-        }
-      ],
-      positioning: {
-        state_of_art_matrix: [
-          {
-            model: "K-Risk (Questo Studio / Coppola)",
-            target: "Stadio KDIGO Moderato/Grave (eGFR < 60 o uACR ≥ 30)",
-            renal_exams_used: "Nessuno (Zero Creatinina, Zero Urine)",
-            auroc: "0.743",
-            role: "Triage di 1° livello pre-laboratorio. Dimostrata utilità clinica con DCA.",
-            status: "krisk"
-          },
-          {
-            model: "SCORED (Bang et al. 2008)",
-            target: "eGFR < 60 mL/min/1.73m²",
-            renal_exams_used: "Autocertificazione proteinuria urinaria",
-            auroc: "0.723",
-            role: "Score clinico a punti. Superato da K-Risk su AUROC, PR-AUC e Net Benefit.",
-            status: "benchmark"
-          },
-          {
-            model: "Bragg-Gresham et al. 2018",
-            target: "CKD non diagnosticata",
-            renal_exams_used: "Richiede Creatinina Sierica o eGFR",
-            auroc: "0.840",
-            role: "Non applicabile a monte del laboratorio perché presuppone già l'esame renale.",
-            status: "reference"
-          },
-          {
-            model: "KFRE (Tangri et al. 2011/2016)",
-            target: "Progressione a Dialisi/ESRD a 2-5 anni",
-            renal_exams_used: "Creatinina Sierica + Albuminuria (uACR)",
-            auroc: "0.850",
-            role: "Modello prognostico di 2° livello: non fa screening ma stima la progressione terminale.",
-            status: "reference"
-          },
-          {
-            model: "Nelson et al. 2019",
-            target: "Declino eGFR e Mortalità",
-            renal_exams_used: "eGFR basale + uACR basale",
-            auroc: "0.880",
-            role: "Valutazione del rischio a lungo termine in popolazioni con CKD già nota.",
-            status: "reference"
-          },
-          {
-            model: "Echouffo-Tcheugui & Kengne 2012",
-            target: "Incidenza di CKD a 5-10 anni",
-            renal_exams_used: "Creatinina e/o Proteinuria",
-            auroc: "0.760",
-            role: "Revisione sistematica: la quasi totalità dei modelli richiede biomarcatori specifici.",
-            status: "reference"
-          }
-        ],
-        continuum_flow: [
-          {
-            step: "1",
-            title: "Cittadino / Medico di Base",
-            context: "Dati anagrafici, pressione arteriosa, esami del sangue di routine (AST, ALT, ALP, emocromo, glicemia, colesterolo). Nessun esame urinario specialistico.",
-            action: "Raccolta esami standard già disponibili",
-            highlight: false
-          },
-          {
-            step: "2",
-            title: "K-Risk (Algoritmo di Screening)",
-            context: "Calcolo del rischio composito KDIGO. Se il punteggio supera la soglia operativa (Pt = 0.07), scatta l'allerta clinica e si raccomanda la conferma diagnostica.",
-            action: "Evita il 43% di prescrizioni urinarie inutili",
-            highlight: true
-          },
-          {
-            step: "3",
-            title: "Laboratorio di Analisi / uACR",
-            context: "Esecuzione mirata del dosaggio urinario del rapporto albumina/creatinina (uACR) e creatinina sierica solo per i soggetti con allerta positiva K-Risk.",
-            action: "Diagnosi formale KDIGO confermata",
-            highlight: false
-          },
-          {
-            step: "4",
-            title: "Stadiazione & Terapia Nefrologica",
-            context: "Nei soggetti confermati si applicano modelli di prognosi come KFRE e si avviano terapie organo-protettive precoci (SGLT2i, RAS-bloccanti, controllo pressorio).",
-            action: "Intervento precoce salva-rene",
-            highlight: false
-          }
-        ]
-      },
-      leakage_guard: {
-        excluded_categories: [
-          {
-            name: "Componenti Matematiche del Target",
-            count: 4,
-            examples: "URXUMA (Albuminuria), URXUCR (Creatinina urinaria), LBXUCR (Creatinina sierica), LBXCYS (Cistatina C)",
-            reason: "Costituiscono la formula di calcolo dell'eGFR o dell'ACR. Includerle significherebbe predire una funzione nota di se stessa (Target Leakage Circolare puro)."
-          },
-          {
-            name: "Biomarcatori Renali Specialistici",
-            count: 14,
-            examples: "Azotemia (BUN), Acido Urico urinario, Elettroliti urinari (Sodio, Potassio), Osmolalità",
-            reason: "Non fanno parte del bilancio ematochimico di routine di base e violano lo scopo applicativo di screening di primo livello."
-          },
-          {
-            name: "Terapie & Farmaci Nefroattivi",
-            count: 22,
-            examples: "ACE-inibitori, Sartani (ARB), Diuretici dell'ansa, Tiazidici, Inibitori SGLT2",
-            reason: "Rischio di reverse causality: l'assunzione del farmaco è conseguenza della diagnosi renale e altera i valori biologici reali."
-          },
-          {
-            name: "Questionari e Sintomi Nefrologici Noti",
-            count: 18,
-            examples: "Diagnosi pregressa di insufficienza renale, dialisi, frequenza nicturia",
-            reason: "Inquinamento da informazione a posteriori che degrada la capacità di intercettare casi occulti asintomatici."
-          },
-          {
-            name: "Feature ad Altissimo Mancamento (>40%)",
-            count: 27,
-            examples: "Metalli pesanti nel sangue, frazioni lipidiche avanzate, ormoni specialistici",
-            reason: "Non standardizzabili su larga scala e fonte di instabilità nell'imputazione multivariata."
-          }
-        ]
-      },
-      final_test: {
-        claims: [
-          {
-            id: "A",
-            title: "Coerenza OOF vs Test Set (Assenza di Overfitting)",
-            verdict: "CONFERMATO",
-            detail: "Tutte le stime OOF cadono rigorosamente dentro l'intervallo di confidenza al 95% del test set (RF OOF 0.741 vs Test 0.743).",
-            criterion: "|AUC_test - AUC_oof| < 0.03 con sovrapposizione degli IC al 95%"
-          },
-          {
-            id: "B",
-            title: "Nessun Guadagno Reale con il Bilanciamento",
-            verdict: "CONFERMATO",
-            detail: "SMOTE e le tecniche di sovracampionamento non recuperano alcun caso grave aggiuntivo sul test set a pari sensibilità operativa (p di Holm = 1.000).",
-            criterion: "p-value corretto di Holm > 0.05 per tutte le tecniche sintetiche"
-          },
-          {
-            id: "C",
-            title: "Superamento del Benchmark Clinico SCORED",
-            verdict: "CONFERMATO",
-            detail: "Random Forest supera significativamente il questionario clinico SCORED sul test set (AUROC 0.743 vs 0.723, Δ = +0.020, p = 0.012).",
-            criterion: "Δ AUROC > 0 con p-value di DeLong < 0.05 sul test set"
-          },
-          {
-            id: "D",
-            title: "Tetto Informativo Invalicabile a ~0.74",
-            verdict: "CONFERMATO",
-            detail: "Nessuna delle 9 architetture avanzate (TabPFN, CatBoost, EBM) supera la baseline Random Forest con Δ ≥ 0.01 e IC Nadeau-Bengio > 0.",
-            criterion: "Δ AUROC < 0.01 oppure limite inferiore IC Nadeau-Bengio ≤ 0"
-          }
-        ]
-      },
-      phase_a_descriptions: {
-        "Random Forest": "Foresta di 400 alberi con max_features sqrt e campionamento bilanciato.",
-        "XGBoost": "Gradient Boosting ottimizzato su PR-AUC (gamma, colsample, max_depth 4).",
-        "Logistic Regression (Penalized)": "Regressione logistica ElasticNet (l1_ratio 0.45) con scaling robusto.",
-        "Controllo Positivo (UmALB Leakage)": "Modello dimostrativo con inclusione di Albuminuria: prova l'assenza di limitazioni algoritmiche.",
-        "LR SCORED (Benchmark)": "Riferimento clinico standard (Bang et al.) con feature SCORED."
-      },
-      phase_d_outcomes: {
-        "NO": "SUPERATO: NO",
-        "YES": "SUPERATO: SÌ"
-      },
-      dca_stats: {
-        title_nb: "Beneficio Netto",
-        sub_nb: "vs Strategia \"Testare Tutti\"",
-        title_avoided: "Esami Evitati",
-        sub_avoided: "Esami urinari specialistici risparmiati ogni 100 soggetti",
-        title_econ: "Risparmio Economico",
-        sub_econ: "Costo esami urinari evitati ogni 100 persone",
-        title_prot: "Casi Gravi Protetti",
-        sub_prot: "Casi KDIGO ad alto o altissimo rischio correttamente identificati",
-        flag_safe: "Diagnosi casi gravi protetta al 100%"
-      },
-      chart_labels: {
-        roc_xlabel: "1 - Specificità (Quota Falsi Positivi)",
-        roc_ylabel: "Sensibilità (Quota Veri Positivi)",
-        dca_xlabel: "Soglia Decisionale Pt",
-        dca_ylabel: "Beneficio Netto (NB)",
-        forest_xlabel: "Differenza AUROC (Δ vs Random Forest)",
-        forest_baseline: "Baseline RF (0.00)",
-        forest_threshold: "Soglia Minima (+0.01)"
-      }
-    },
+      // ===== Tab: Clinical utility =====
+      // r.1216
+      ut_h2: "Clinical utility and comparison with practice",
+      // ui
+      ut_ref: "Chapter 3 (Sec. 3.6.2, 3.6.4) · Chapter 4 (Sec. 4.6)",
+      // r.958
+      ut_h_met: "Ch. 3 · 3.6.4 Net benefit and decision thresholds",
+      // r.944-948
+      ut_p_nb1: "NB(t) = TP/n − FP/n · t/(1 − t), compared against “examine all” (NB<sub>all</sub>); unnecessary exams avoided per 100 = 100 (NB − NB<sub>all</sub>) / [t/(1 − t)].",
+      // r.960
+      ut_p_nb2: "37 thresholds from {{0.02}} (49 false positives tolerated per case) to {{0.20}} (4), step {{0.005}}; comparison at {{0.05}} and {{0.07}} with Bragg-Gresham et al. (2025) and diabetic subgroup analysis.",
+      // r.1071
+      ut_sim_h: "Probability threshold and clinical utility",
+      // r.960, r.1220
+      ut_sim_p: "The slider runs through the 37 thresholds of the decision curve, from {{0.02}} to {{0.20}} with step {{0.005}}. For each threshold only the results that the thesis reports for that threshold appear. The net benefit is reported in descriptive form, without intervals.",
+      // ui
+      ut_sim_label: "Probability threshold",
+      // r.1220
+      ut_sim_all_title: "Random Forest, all subjects",
+      // r.1220
+      ut_sim_all_yes: "It beats both strategies, examining everyone and no one.",
+      // r.1220
+      ut_sim_all_nw: "Only at this threshold is examining everyone not worse.",
+      // r.1250
+      ut_sim_dia_title: "Diabetics (prevalence {{25.9}}%)",
+      // r.1250
+      ut_sim_dia_yes: "The Random Forest beats both strategies (ranges between {{0.050}} and {{0.075}} and between {{0.085}} and {{0.200}}).",
+      // r.1250
+      ut_sim_dia_no: "Threshold outside the ranges in which the Random Forest beats both strategies (between {{0.050}} and {{0.075}} and between {{0.085}} and {{0.200}}).",
+      // r.1250
+      ut_sim_nodia_title: "Non-diabetics (prevalence {{8.7}}%)",
+      // r.1250
+      ut_sim_nodia_yes: "The model prevails, as on the same ranges as the whole population.",
+      // r.1250
+      ut_sim_nodia_no: "Threshold outside the ranges in which the model prevails, the same as for the whole population.",
+      // r.1220
+      ut_sim_legend_yes: "The Random Forest beats both strategies",
+      // r.1220
+      ut_sim_legend_nw: "Examining everyone is not worse",
+      // ui
+      ut_sim_values: "Values reported for this threshold",
+      // r.960
+      ut_sim_pt_002: "At {{0.02}} 49 unnecessary exams are accepted for each case found.",
+      // r.1248
+      ut_sim_pt_005: "At {{0.05}} the net reduction is small, because the model sends almost nine people out of ten for the exam.",
+      // r.1248
+      ut_sim_pt_007: "At {{0.07}} the model leaves more than a third of the subjects out of the exam and still finds more than four patients out of five.",
+      // r.960, r.1220
+      ut_sim_pt_020: "At {{0.20}} four unnecessary exams are accepted for each case found, and the advantage of the Random Forest equals a net reduction of {{55.5}} unnecessary exams per 100 people compared with examining everyone.",
+      // r.1225
+      ut_sim_tab_src: "Random Forest in cross-validation (Table 4.2)",
+      // r.1294
+      ut_sim_test_title: "Test set, four main models",
+      // r.1294
+      ut_sim_test_007: "All four models beat both examining everyone and examining no one; the reduction is between {{12.8}} and {{19.2}} unnecessary exams per 100 people.",
+      // r.1294
+      ut_sim_test_010: "All four models beat both examining everyone and examining no one, and avoid between {{29.5}} and {{33.1}} unnecessary exams per 100 people.",
+      // ui
+      ut_sim_none: "For this threshold the thesis reports no other values.",
+      // r.1216
+      ut_h_res: "Ch. 4 · 4.6 Clinical utility (net benefit)",
+      // r.1220
+      ut_p_r1: "Random Forest beats both “all” and “none” on 36 of 37 thresholds (all except {{0.045}}), reaching {{55.5}} unnecessary exams avoided/100 at {{0.20}}; the other models prevail on 31–34 thresholds (Table 4.2, descriptive without CIs).",
+      // r.1225
+      t42_cap: "Random Forest at the thresholds {{0.05}} and {{0.07}}, with 95% intervals. Exams avoided are the net reduction of unnecessary exams per 100 people compared with examining everyone. The last two rows report the values published by Bragg-Gresham and colleagues, without intervals (Bragg-Gresham et al., 2025).",
+      // r.1229
+      t42_h2: "Threshold {{0.05}}",
+      t42_h3: "Threshold {{0.07}}",
+      // r.1231-1243
+      t42_g1: "All, composite target",
+      t42_r_evitati: "Exams avoided per 100",
+      t42_r_quota: "Share examined",
+      t42_r_sens: "Sensitivity",
+      t42_g2: "Exams avoided per 100, by subgroup",
+      t42_r_dia: "Diabetics",
+      t42_r_nodia: "Non-diabetics",
+      t42_g3: "Non-diabetics, albuminuria alone",
+      t42_g4: "Bragg-Gresham and colleagues, non-diabetics, albuminuria",
+      t42_bg_quota: "just under {{0.5}}",
+      // r.1250
+      ut_p_r3: "Diabetics (prevalence {{25.9}}%): max gain {{16.0}} exams avoided/100 (almost equivalent to testing all). Non-diabetics ({{8.7}}%): up to {{58.1}} exams avoided/100.",
+      // r.1252
+      ut_p_r4: "Comparison with Bragg-Gresham et al. (2025) on non-diabetics (albuminuria alone): at equal sensitivity RF examines more ({{72.0}}% [{{70.6}}–{{73.3}}%] to match their {{0.05}} yield), though their model included reduced eGFR.",
+      // r.962, r.168
+      ut_h_par: "Ch. 3 (Sec. 3.6.4) &amp; Ch. 4 (Sec. 4.6) · Equal-exams comparison",
+      // r.962-964
+      ut_p_par1: "At equal referrals to guideline rule R-a (known diabetes/hypertension, 378 subjects; Yoo et al., 2026) or broader variants (+age ≥ 60, 723; +BP ≥ 140/90, R-b, 929), out-of-fold positives are compared (ΔN with {{1000}}-resample bootstrap CI and McNemar test).",
+      // r.962
+      ut_p_par2: "RF was selected after exploratory comparison of 71 models against the same rule: non-blind in development, independently validated on NHANES.",
+      // r.1254
+      ut_p_par4: "Vs R-a: Random Forest finds 120 positives vs 98 (+22, 95% CI 6–38; +22%; McNemar p = {{0.008}}; 32 vs 26 positives per 100 examined; ΔN = 18–25 across 10 seeds; Figure 4.8).",
+      // r.1256
+      ut_p_par5: "The 43 RF-only positives (vs 21 rule-only) are older (median 64 vs 47 years), more often have reduced filtration (37% vs 19%) and high/very high KDIGO stages (28% vs 14%).",
+      // r.1261
+      fig48_title: "KDIGO positives found in addition to each rule, at the same exams",
+      // r.1261
+      fig48_cap: "ΔN positives vs each rule at equal exams (95% CI from {{1000}} bootstrap resamples).",
+      // r.1265
+      ut_p_par6: "Age alone: −16 positives (−40/+5); rule + age/sex recovers half the gain; vs rule + ≥ 60 years (164 positives) ΔN drops to +10 (−6/+27); vs R-b (162 positives) RF adds +41 positives (21–62, +25%).",
+      // r.1267
+      ut_p_par7: "Of 71 explored models, 63 beat R-a (median 114 positives, 32 with CI &gt; 0); independent confirmation rests on NHANES (Ramspek et al., 2021).",
 
-    en: {
-      scope_cards: [
-        {
-          id: "problem",
-          num: "01",
-          title: "Clinical Problem",
-          summary: "Chronic Kidney Disease (CKD) remains asymptomatic until terminal stages (ESRD) and affects over 10% of the adult population.",
-          detail: "Traditional screening requires serum creatinine and specialist urinary testing (uACR), which are rarely ordered in primary care until severe complications appear. Early intervention with kidney-protective drugs (SGLT2 inhibitors, RAS blockers) drastically halts eGFR decline when initiated early."
-        },
-        {
-          id: "target",
-          num: "02",
-          title: "Rigorous Target Definition",
-          summary: "Composite KDIGO 2024 construct: eGFR < 60 mL/min/1.73m² (G3a-G5) OR uACR ≥ 30 mg/g (A2-A3).",
-          detail: "Unlike models focused strictly on eGFR (which overlook early diabetic nephropathy where filtration remains preserved), K-Risk captures the full spectrum of manifest renal damage stratified by international KDIGO guidelines."
-        },
-        {
-          id: "inputs",
-          num: "03",
-          title: "Permitted Predictors (21 Features)",
-          summary: "Routine 1st-level blood chemistry, standard demographic and anthropometric parameters.",
-          detail: "Age, Sex, BMI, Systolic/Diastolic Blood Pressure, Liver Enzymes (AST, ALT, Alkaline Phosphatase, GGT), FIB-4 Liver Fibrosis Index, Glycated Hemoglobin (HbA1c), Fasting C-Peptide, Triglycerides, HDL/Total Cholesterol, Uric Acid, Complete Blood Count (Platelets, RBC, WBC). No specialist markers."
-        },
-        {
-          id: "constraints",
-          num: "04",
-          title: "Strict Methodological Constraint",
-          summary: "Total and permanent exclusion of Serum Creatinine, Cystatin C, and all urinalysis.",
-          detail: "Using these tests would constitute circular target leakage (predicting a formula from its own internal algebraic coefficients). K-Risk is explicitly designed to operate upstream of specialist lab prescription."
-        },
-        {
-          id: "role",
-          num: "05",
-          title: "Clinical Role in Patient Pathway",
-          summary: "Pre-laboratory opportunistic triage filter for General Practice and Occupational Medicine.",
-          detail: "It does not provide a definitive diagnosis, but generates a clinical priority index to optimize secondary test referrals (uACR and creatinine), sparing unnecessary lab tests in 94% of low-risk individuals."
-        },
-        {
-          id: "not",
-          num: "06",
-          title: "What K-Risk is NOT",
-          summary: "It is not a substitute for nephrology workup, nor a multi-year dialysis survival calculator.",
-          detail: "It does not predict terminal progression in patients already diagnosed with CKD (which is the role of KFRE), does not estimate exact clearance, and does not replace medical consultation. It is a prioritisation tool for asymptomatic individuals."
-        }
-      ],
-      positioning: {
-        state_of_art_matrix: [
-          {
-            model: "K-Risk (This Study / Coppola)",
-            target: "KDIGO Moderate/Severe Risk (eGFR < 60 or uACR ≥ 30)",
-            renal_exams_used: "None (Zero Creatinine, Zero Urine)",
-            auroc: "0.743",
-            role: "First-level pre-laboratory triage. Proven clinical net benefit via DCA.",
-            status: "krisk"
-          },
-          {
-            model: "SCORED (Bang et al. 2008)",
-            target: "eGFR < 60 mL/min/1.73m²",
-            renal_exams_used: "Self-reported urine proteinuria",
-            auroc: "0.723",
-            role: "Clinical point score. Outperformed by K-Risk on AUROC, PR-AUC, and Net Benefit.",
-            status: "benchmark"
-          },
-          {
-            model: "Bragg-Gresham et al. 2018",
-            target: "Undiagnosed CKD",
-            renal_exams_used: "Requires Serum Creatinine or eGFR",
-            auroc: "0.840",
-            role: "Not applicable upstream of lab because it presumes renal test results.",
-            status: "reference"
-          },
-          {
-            model: "KFRE (Tangri et al. 2011/2016)",
-            target: "Progression to Dialysis/ESRD at 2-5 yrs",
-            renal_exams_used: "Serum Creatinine + Albuminuria (uACR)",
-            auroc: "0.850",
-            role: "Second-level prognostic tool: assesses disease progression, not initial screening.",
-            status: "reference"
-          },
-          {
-            model: "Nelson et al. 2019",
-            target: "eGFR Decline and Mortality",
-            renal_exams_used: "Baseline eGFR + Baseline uACR",
-            auroc: "0.880",
-            role: "Long-term risk assessment in populations with established CKD.",
-            status: "reference"
-          },
-          {
-            model: "Echouffo-Tcheugui & Kengne 2012",
-            target: "5-10 yr Incident CKD",
-            renal_exams_used: "Creatinine and/or Proteinuria",
-            auroc: "0.760",
-            role: "Systematic review: virtually all models depend on specific renal biomarkers.",
-            status: "reference"
-          }
-        ],
-        continuum_flow: [
-          {
-            step: "1",
-            title: "Primary Care / Checkup",
-            context: "Demographics, blood pressure, routine blood chemistry (AST, ALT, ALP, CBC, glucose, lipids). No specialist urinary tests required.",
-            action: "Leverages routine exams already available",
-            highlight: false
-          },
-          {
-            step: "2",
-            title: "K-Risk (Screening Algorithm)",
-            context: "Calculates composite KDIGO risk. If score exceeds operating threshold (Pt = 0.07), clinical alert triggers recommending confirmatory testing.",
-            action: "Spares 43% unnecessary urine tests",
-            highlight: true
-          },
-          {
-            step: "3",
-            title: "Specialist Laboratory / uACR",
-            context: "Targeted urine albumin-to-creatinine ratio (uACR) and serum creatinine testing exclusively for K-Risk flagged patients.",
-            action: "Formal KDIGO diagnosis confirmed",
-            highlight: false
-          },
-          {
-            step: "4",
-            title: "Nephrology Staging & Therapy",
-            context: "Confirmed patients receive prognostic staging (e.g., KFRE) and initiate early organ-protective therapies (SGLT2i, RAS blockers).",
-            action: "Early kidney-protective intervention",
-            highlight: false
-          }
-        ]
-      },
-      leakage_guard: {
-        excluded_categories: [
-          {
-            name: "Target Formula Components",
-            count: 4,
-            examples: "URXUMA (Albuminuria), URXUCR (Urinary Creatinine), LBXUCR (Serum Creatinine), LBXCYS (Cystatin C)",
-            reason: "Direct ingredients of the eGFR or uACR formulas. Including them would predict a known mathematical function of itself (pure Circular Target Leakage)."
-          },
-          {
-            name: "Specialist Renal Biomarkers",
-            count: 14,
-            examples: "Blood Urea Nitrogen (BUN), Urinary Uric Acid, Urinary Electrolytes (Sodium, Potassium), Osmolality",
-            reason: "Not part of basic routine blood work and violate the operational purpose of first-level non-specialist screening."
-          },
-          {
-            name: "Renal Medications & Therapies",
-            count: 22,
-            examples: "ACE inhibitors, ARBs, Loop Diuretics, Thiazides, SGLT2 inhibitors",
-            reason: "Severe reverse causality: medication intake is a consequence of kidney disease and alters native baseline biomarker values."
-          },
-          {
-            name: "Known Renal Disease Surveys",
-            count: 18,
-            examples: "Prior kidney failure diagnosis, dialysis history, nocturia frequency",
-            reason: "A posteriori information leakage that invalidates the ability to detect asymptomatic occult cases."
-          },
-          {
-            name: "High-Missingness Features (>40%)",
-            count: 27,
-            examples: "Heavy metals in blood, advanced lipid fractions, specialist hormones",
-            reason: "Non-standardizable in clinical practice and introduces instability in multivariate imputation."
-          }
-        ]
-      },
-      final_test: {
-        claims: [
-          {
-            id: "A",
-            title: "OOF vs Test Set Consistency (Absence of Overfitting)",
-            verdict: "CONFIRMED",
-            detail: "All OOF estimates fall strictly within the 95% confidence intervals of the test set (RF OOF 0.741 vs Test 0.743).",
-            criterion: "|AUC_test - AUC_oof| < 0.03 with 95% CI overlap"
-          },
-          {
-            id: "B",
-            title: "Zero Real Gain from Class Balancing",
-            verdict: "CONFIRMED",
-            detail: "SMOTE and oversampling techniques catch zero additional severe cases on the test set at equal operating sensitivity (Holm p = 1.000).",
-            criterion: "Holm corrected p-value > 0.05 across all synthetic techniques"
-          },
-          {
-            id: "C",
-            title: "Superiority Over SCORED Benchmark",
-            verdict: "CONFIRMED",
-            detail: "Random Forest significantly outperforms the SCORED clinical questionnaire on the test set (AUROC 0.743 vs 0.723, Δ = +0.020, p = 0.012).",
-            criterion: "Δ AUROC > 0 with DeLong p-value < 0.05 on the test set"
-          },
-          {
-            id: "D",
-            title: "Unsurpassable Information Ceiling at ~0.74",
-            verdict: "CONFIRMED",
-            detail: "None of the 9 advanced architectures (TabPFN, CatBoost, EBM) outperforms Random Forest with Δ ≥ 0.01 and Nadeau-Bengio CI > 0.",
-            criterion: "Δ AUROC < 0.01 or lower bound Nadeau-Bengio CI ≤ 0"
-          }
-        ]
-      },
-      phase_a_descriptions: {
-        "Random Forest": "Forest of 400 trees with sqrt max_features and balanced subsampling.",
-        "XGBoost": "Gradient Boosting optimized on PR-AUC (gamma, colsample, max_depth 4).",
-        "Logistic Regression (Penalized)": "ElasticNet logistic regression (l1_ratio 0.45) with robust scaling.",
-        "Controllo Positivo (UmALB Leakage)": "Demonstration model with Albuminuria: proves absence of algorithmic limitations.",
-        "LR SCORED (Benchmark)": "Standard clinical benchmark (Bang et al.) using SCORED features."
-      },
-      phase_d_outcomes: {
-        "NO": "SURPASSED: NO",
-        "YES": "SURPASSED: YES"
-      },
-      dca_stats: {
-        title_nb: "Net Benefit",
-        sub_nb: "vs \"Test All\" Strategy",
-        title_avoided: "Avoided Tests",
-        sub_avoided: "Specialist urine tests spared per 100 subjects",
-        title_econ: "Economic Savings",
-        sub_econ: "Urinary test costs avoided per 100 subjects",
-        title_prot: "Severe Cases Protected",
-        sub_prot: "High or very high risk KDIGO cases accurately caught",
-        flag_safe: "Severe cases detection 100% protected"
-      },
-      chart_labels: {
-        roc_xlabel: "1 - Specificity (False Positive Rate)",
-        roc_ylabel: "Sensitivity (True Positive Rate)",
-        dca_xlabel: "Decision Threshold Pt",
-        dca_ylabel: "Net Benefit (NB)",
-        forest_xlabel: "AUROC Difference (Δ vs Random Forest)",
-        forest_baseline: "RF Baseline (0.00)",
-        forest_threshold: "Minimum Threshold (+0.01)"
-      }
+      // ===== Tab: Confirmation on the test set =====
+      // r.1271
+      test_h2: "Confirmation on the test set",
+      // ui
+      test_ref: "Chapter 3 (Sec. 3.6.5) · Chapter 4 (Sec. 4.7)",
+      // r.966
+      test_h_met: "Ch. 3 · 3.6.5 Pre-specified test criteria",
+      // r.968
+      test_p1: "The test set makes it possible to verify whether the models and the validations carried out earlier also hold on never-seen subjects (Table 3.12).",
+      // r.973
+      t312_cap: "Statements verified on the test set and criteria fixed before opening. “Real models”: SCORED logistic regression, penalised logistic regression, Random Forest, XGBoost.",
+      // r.977
+      t312_h2: "Statement",
+      t312_h3: "Criterion",
+      // r.979
+      t312_a: "the discrimination estimated in cross-validation is confirmed",
+      t312_ca: "out-of-fold AUROC within the 95% CI of the test for at least 3 real models out of 4",
+      // r.980
+      t312_b: "no balancing technique recognises more severe cases",
+      t312_cb: "no technique with Holm p &lt; {{0.05}} in its favour",
+      // r.981
+      t312_c: "at the global threshold the model flags almost all diabetics",
+      t312_cc: "alert share among diabetics ≥ {{0.90}} for at least 3 models out of 4",
+      // r.982
+      t312_d: "the model has clinical utility",
+      t312_cd: "net benefit above “test all” and “none” at the thresholds {{0.07}} and {{0.10}} for at least 3 models out of 4",
+      // r.983
+      t312_e: "at the threshold {{0.5}} balancing improves only in appearance",
+      t312_ce: "mean recall higher than “no correction” for all 6 main techniques",
+      // r.1271
+      test_h_res: "Ch. 4 · 4.7 Confirmation on the test set",
+      // r.1273
+      test_p2: "Test set ({{1451}} subjects: 142 positives, 23 severe, 88 diabetics) opened once after locking models, thresholds and criteria (Table 3.12, Table 4.3).",
+      // r.1278
+      t43_cap: "Test performance of the four main models (95% DeLong AUROC; sensitivity and referral share at CV-locked {{0.90}} threshold).",
+      // r.1282
+      t43_h3: "Sensitivity",
+      // r.1292
+      test_p3: "Discrimination confirmed: CV AUROC falls inside test 95% CI for 3 of 4 models (SCORED performs better on test). Frozen threshold preserves ~90% sensitivity, with Random Forest highest.",
+      // r.1294
+      test_p4: "All 4 remaining criteria confirmed: no balancing gain on the 23 severe cases (−2/+2, Holm p = 1); diabetic alert {{97.7}}%–100%; positive net benefit at {{0.07}} ({{12.8}}–{{19.2}} exams avoided/100) and {{0.10}} ({{29.5}}–{{33.1}}/100); at {{0.5}} effect is apparent only (mean recall {{0.044}} to {{0.403}}–{{0.646}}).",
+      // r.1296
+      test_note1: "The equal-exams comparison was defined after test opening and is therefore independently validated on NHANES.",
+      // r.353
+      test_note2: "Post-test 14-variable models common to NHANES go from CV directly to the external cohort without using the test set.",
+
+      // ===== Tab: External validation =====
+      // r.1298
+      ext_h2: "External validation",
+      // ui
+      ext_ref: "Chapter 3 (Sec. 3.2.4, 3.6.6) · Chapter 4 (Sec. 4.8)",
+      // r.484
+      ext_h_pop: "Ch. 3 · 3.2.4 External population (NHANES)",
+      // r.486-513
+      ext_p1: "Seven NHANES cycles (2005–2018) linked to 2019 mortality (Ramspek et al., 2021): {{51.6}}% missing fasting glucose and {{52.1}}% triglycerides (native in RF, development median for k-means); selection in Table 3.3.",
+      // r.518
+      t33_cap: "Selection of the NHANES sample.",
+      // r.522
+      t33_h1: "Step",
+      t33_h2: "Criterion",
+      t33_h3: "Subjects",
+      // r.524-530
+      t33_r0: "participants of the seven cycles",
+      t33_r1: "age ≥ 20 years",
+      t33_r2: "exclusion of pregnancy",
+      t33_r3: "eligible for mortality linkage",
+      t33_r4: "albumin, urinary creatinine and ACR &gt; 0",
+      t33_r5: "eGFR computable",
+      t33_r6: "follow-up time and vital status present",
+      // r.535, r.537, r.539
+      ext_p4: "Prevalence {{17.6}}% (unweighted analyses); median follow-up 87 months through 31/12/2019 ({{3590}} deaths, {{1102}} cardiovascular).",
+      // r.541
+      ext_p5: "<strong>Limits:</strong> self-reported diabetes and hypertension; rule R-a refers {{40.0}}% in NHANES (vs {{8.7}}% in development, where hypertension history is filled in {{3.4}}%). Single-measure ACR.",
+      // r.988
+      ext_h_val: "Ch. 3 · 3.6.6 Model transport",
+      // r.990
+      ext_p6: "Fixed Random Forest (500 trees, min 20 subjects/leaf) fitted on the {{4350}} training subjects using only the 14 common variables (Table 3.13) and applied to NHANES without re-estimating any parameter.",
+      // r.995
+      t313_cap: "The 14 common variables and the conversion of NHANES units to those of the development cohort.",
+      // r.999
+      t313_h1: "Variable",
+      t313_h2: "Development cohort",
+      t313_h3: "NHANES (conversion)",
+      // r.1001-1014
+      t313_v1: "age",
+      t313_v2: "female sex",
+      t313_v4: "waist circumference",
+      t313_v5: "systolic pressure",
+      t313_v6: "diastolic pressure",
+      t313_v8: "fasting glucose",
+      t313_v9: "triglycerides",
+      t313_v10: "HDL cholesterol",
+      t313_v11: "uric acid",
+      t313_v12: "haemoglobin",
+      t313_v13: "diabetes",
+      t313_v14: "hypertension",
+      // r.1019
+      ext_p7: "Equal-exams comparison vs R-a ({{13788}} selected; criterion: ΔN &gt; 0 with CI &gt; 0) and age/sex-adjusted Cox model (Cox, 1972) on mortality among discordant cases (post-hoc, pre-specified reading rule).",
+      // r.353
+      ext_note: "14-variable models developed after test opening and transported from CV directly to NHANES.",
+      // r.1298
+      ext_h_res: "Ch. 4 · 4.8 External validation",
+      // r.1305
+      fig49_title: "Comparison at an equal number of exams in NHANES with rule R-a",
+      // r.1305
+      fig49_cap: "Equal-exams comparison in NHANES vs R-a (unretuned 14-variable RF): (A) positives found (95% CI from {{1000}} bootstrap resamples); (B) discordant cases by criterion.",
+      // r.1309
+      ext_p9: "RF finds {{4710}} positives vs {{4300}} for the rule: +410 (95% CI 351–469; +{{9.5}}%; 34 vs 31 per 100 examined; discordant 697 RF vs 287 rule, p &lt; 10<sup>−39</sup>; Figure 4.9A).",
+      // r.1311
+      ext_p10: "14-variable AUROC rises from {{0.690}} ({{0.662}}–{{0.719}}) in development to {{0.790}} ({{0.783}}–{{0.796}}) in NHANES (where {{45.1}}% of positives have reduced eGFR vs {{14.8}}%). Mean probability {{14.6}}% (&lt; {{17.6}}%: needs recalibration for absolute risk; ranking unaffected).",
+      // r.1313
+      ext_p11: "RF-added cases more often have reduced filtration ({{43.6}}% vs {{33.8}}%; Figure 4.9B) and are older (median 73 vs 52 years).",
+      // r.1315
+      ext_p12: "Crude mortality {{34.9}}% (model-only) vs {{15.0}}% (rule-only), driven by age: at equal age and sex, Cox HR = {{0.92}} ({{0.65}}–{{1.30}}), heart {{0.81}} ({{0.41}}–{{1.60}}), cancer {{1.21}} ({{0.57}}–{{2.59}}). Added cases carry clinical weight compatible with rule-selected ones.",
+      // r.1317
+      ext_h_fil: "Ch. 4 · 4.8.1 Model for reduced filtration",
+      // r.1023-1025
+      ext_p13: "Post-hoc analysis on eGFR &lt; 60 (63 training positives, {{2733}} in NHANES): unretuned comparison of SCORED (Bang, 2007), SCORED + uric acid, RF, 14-var logistic and XGBoost (primary: ΔAUROC XGBoost vs SCORED).",
+      // r.1319
+      ext_p15: "Primary analysis negative: XGBoost loses {{0.053}} AUROC vs SCORED ({{-0.059}} / {{-0.047}}, p &lt; {{0.001}}), while RF and logistic stay within {{0.005}} (few training positives make flexible models overfit).",
+      // r.1324
+      fig410_title: "Reduced filtration (eGFR &lt; 60) in NHANES",
+      // r.1324
+      fig410_cap: "eGFR &lt; 60 in NHANES without retraining: (A) overall and age-stratified AUROC; (B) cases found in top 5%, 10% and 20%.",
+      // r.1328
+      ext_p16: "Adding uric acid to SCORED lifts AUROC to {{0.914}} ({{0.909}}–{{0.919}}; +{{0.028}} over SCORED, p &lt; {{0.001}}; +{{0.032}} over age+sex), holding across both age bands (Figure 4.10A).",
+      // r.1330
+      ext_p17: "In the top 5% of NHANES, SCORED + uric acid finds {{1076}} cases vs 841 (+235, CI 180–294; 62 vs 49 per 100 examined); +236 at 10%, +175 at 20% (XGBoost below SCORED everywhere; on albuminuria +{{0.005}} AUROC).",
+
+      // ===== Tab: Explainability and checks =====
+      // r.1332
+      ver_h2: "Explainability and checks",
+      // ui
+      ver_ref: "Chapter 3 (Sec. 3.7, 3.8) · Chapter 4 (Sec. 4.9)",
+      // r.1031, r.1334
+      ver_h_int: "Ch. 3 (Sec. 3.7.1) &amp; Ch. 4 (Sec. 4.9.1) · Model interpretation",
+      // r.1033
+      ver_p1: "Odds ratios for logistic models and SHAP values (Lundberg &amp; Lee, 2017) for RF and XGBoost (explanatory, non-causal).",
+      // r.1336
+      ver_p2: "SHAP (RF/XGBoost): age, alkaline phosphatase, FIB-4 and C-peptide; penalised logistic relies on retinopathy, known hypertension and low haemoglobin. No substitute for kidney tests.",
+      // r.1035, r.1338
+      ver_h_pip: "Ch. 3 (Sec. 3.7.2) &amp; Ch. 4 (Sec. 4.9.2) · Pipeline and label checks",
+      // r.1037
+      ver_p3: "Before interpreting the results it is necessary to rule out that they depend on a defect of the pipeline or of the label. There are four checks.",
+      // r.1039
+      ver_chk1: "<strong>Positive control.</strong> Urinary albumin, the numerator of ACR, is added to the predictors. If the pipeline works, the AUROC must rise; the result is explanatory and not predictive.",
+      // r.1040
+      ver_chk2: "<strong>Consequence variables.</strong> The evaluations are repeated without the seven variables altered by kidney disease.",
+      // r.1041
+      ver_chk3: "<strong>ACR units.</strong> The predictions are re-evaluated with alternative ACR thresholds, without retraining.",
+      // r.1042
+      ver_chk4: "<strong>Learning curve.</strong> The penalised logistic regression and XGBoost are retrained on increasing shares of the training set, from 20 to 100%, to estimate how much more data would matter.",
+      // r.1340
+      ver_p4: "Positive control (urinary albumin): XGBoost rises from {{0.696}} ({{0.668}}–{{0.724}}) to {{0.933}} ({{0.917}}–{{0.949}}). Removing the 7 consequence variables causes no significant change; alternative ACR unit (threshold 53) RF {{0.706}} ({{0.673}}–{{0.738}}); 60–100% learning curve {{0.694}}→{{0.700}} (logistic) and {{0.690}}→{{0.698}} (XGBoost).",
+      // r.1045, r.1342
+      ver_h_seg: "Ch. 3 (Sec. 3.7.3) &amp; Ch. 4 (Sec. 4.9.3) · Checks on the learned signal",
+      // r.1049
+      ver_seg1: "<strong>Kidneys or muscles:</strong> log(ACR) decomposition (criterion: urinary creatinine CI entirely &gt; {{0.10}}) and recount at median urinary creatinine.",
+      // r.1051
+      ver_seg2: "<strong>Sub-threshold risk:</strong> among {{28433}} KDIGO-healthy NHANES subjects, score (14 variables) vs ACR adjusted for age and sex.",
+      // r.1053-1055
+      ver_seg3: "<strong>Mortality (Cox, 1972):</strong> HR per SD (age/sex and +ACR; accidental deaths as negative control) and step test at ACR = 30 (ΔAIC ≥ 2).",
+      // r.1344
+      ver_p7: "Only 16% (CI 8–23%) of the association passes through urinary creatinine (below the &gt; 10% CI criterion); at median urinary creatinine RF keeps 21/22 added cases in development (CI 6–35) and 377/410 in NHANES (CI 317–440).",
+      // r.1346
+      ver_p8: "In NHANES mortality rises continuously with ACR without a step at 30 mg/g (ΔAIC &lt; 2; Matsushita et al., 2010): at 10 mg/g risk is already {{1.38}}× ({{1.31}}–{{1.45}}) that at 5 mg/g (Figure 4.11A).",
+      // r.1351
+      fig411_title: "Mortality and ACR in NHANES",
+      // r.1351
+      fig411_cap: "Mortality and ACR in NHANES (95% CI): (A) spline vs ACR 5 mg/g; (B) in {{28433}} KDIGO-healthy subjects, HR per SD (negative control: accidental deaths).",
+      // r.1355
+      ver_p9: "In {{28433}} KDIGO-healthy subjects the unsupervised score rises by {{0.092}} SD ({{0.080}}–{{0.104}}) per ACR doubling and links each SD to +38% cardiovascular mortality (HR {{1.38}} [{{1.20}}–{{1.58}}]; +28% at equal ACR, HR {{1.28}} [{{1.12}}–{{1.47}}]), null for accidents (Figure 4.11B).",
+      // r.1057
+      ver_h_lim: "Ch. 3 · 3.8 Limits of the protocol",
+      // r.1061
+      ver_lim1: "<strong>Single 5-fold partition:</strong> no multi-seed repetition.",
+      // r.1062
+      ver_lim2: "<strong>Rare severe cases:</strong> 71 in training, 23 in test (only large differences emerge).",
+      // r.1063
+      ver_lim3: "<strong>No day separation:</strong> internal test from the same cohort and period.",
+      // r.1064
+      ver_lim4: "<strong>Known risk factors:</strong> mortality association reflects known cardiovascular factors and does not prove independent risk.",
+
+      // ===== Tab: Gallery =====
+      // r.1071
+      gal_h2: "Gallery of figures",
+      // ui
+      gal_ref: "Chapter 3 (Sec. 3.9) · Figures from Chapters 3 &amp; 4",
+      // r.1071
+      gal_p: "All figures from Chapters 3 and 4, searchable by thesis title and numbering.",
+
+      // ===== Footer =====
+      // ui
+      foot_left: "<strong>K-Risk</strong> · Interactive prototype of the thesis",
+      // r.65, r.70, r.97, r.103
+      foot_center: "Francesco Coppola · University of Salerno · Bachelor's Degree in Computer Science · Academic Year 2025/2026",
+      // r.91
+      foot_supervisors: "Supervisors: Dr Fabiola De Marco, Dr Domenico Rossi",
+      // r.1084
+      foot_code: "Code: github.com/KekkoCoppola/K-Risk"
     }
   }
 };
