@@ -5,7 +5,7 @@ Per ogni modello e fold esterno k:
   2. riaddestramento sul training esterno di k e previsioni sul fold esterno k (out-of-fold)
 Modello finale: iperparametri scelti con Optuna usando i fold esterni come CV dell'intero
 training, riaddestramento sull'intero training (il test si valuta una volta sola, alla fine).
-Set no_consequence: stessi iperparametri del set main, fold per fold (opzione A, Notepad).
+Set no_consequence: stessi iperparametri del set main, fold per fold (opzione A).
 Ogni risultato è salvato appena pronto: l'esecuzione si può interrompere e riprendere.
 Nessun bilanciamento e nessun peso di classe (Fase B). Il test set non viene letto.
 """
@@ -33,7 +33,7 @@ OUTPUT = resolve(SETTINGS["output"])
 MODELS_DIR = resolve(SETTINGS["models_dir"])
 N_TRIALS = SETTINGS["n_trials"]
 TUNING_SET = SETTINGS["tuning_set"]
-# analisi di sensibilità decise dopo i risultati (Notepad): nome -> modello e intervalli modificati
+# analisi di sensibilità decise dopo i risultati: nome -> modello e intervalli modificati
 SENSITIVITY = SETTINGS.get("sensitivity", {})
 FOLDS = [*range(OUTER), None]
 

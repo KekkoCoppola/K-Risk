@@ -134,7 +134,7 @@ def one_se_choice(table, metric="PR-AUC"):
 
 
 def two_stage_choice(table):
-    """Regola in due fasi (introdotta dopo aver visto i risultati, vedi Notepad):
+    """Regola in due fasi (introdotta dopo aver visto i risultati):
     1. metodi con PR-AUC entro 1 errore standard dal migliore (prestazioni a valle)
     2. fra questi, il più semplice con RMSE entro 1 errore standard dal migliore
        (ricostruzione dei valori, rilevante per SMOTE e CTGAN)

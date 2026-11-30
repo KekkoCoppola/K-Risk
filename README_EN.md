@@ -241,7 +241,7 @@ flowchart TD
     TrainSet --> NHANES["External validation on NHANES (34,494 adults), without retraining"]
 ```
 
-In Phase B the balancing techniques are applied only to the training fold, followed by a nested Platt recalibration. The file `analytics/test/RUN.json` records the opening of the test set and the SHA-256 fingerprint of the files used.
+In Phase B the balancing techniques are applied only to the training fold, followed by a nested Platt recalibration. The file `analytics/test/RUN.json` records the opening of the test set and the SHA-256 fingerprint of the test file.
 
 ### Categories of excluded columns (116 of 190)
 1. **Target leakage (16):** `SCRE`, `UMAUCR`, `UmALB`, `UCRE`, `GFR`, `DN` and 10 derived classifications, such as `highCr` and `HighUmALB`: they define the target or copy it.
@@ -345,12 +345,11 @@ Severe cases are counted at the threshold fixed in cross-validation for a sensit
 
 To understand whether an AUROC around 0.70 is a limit of the models or of the data, two experiments were run:
 
-1. **11 candidate models** against the Random Forest: TabPFN (AUROC 0.710), CatBoost (0.695), LightGBM (0.701), Explainable Boosting Machine (0.692), tri-ensemble (0.703), model average (0.708) and others. The rule fixed beforehand required at least +0.01 AUROC, a lower CI bound above 0 and a Holm p-value below 0.05: no candidate meets it (Holm p ≥ 0.994).
+1. **12 candidate models** against the Random Forest, including a continuous ACR target: TabPFN (AUROC 0.710), CatBoost (0.695), LightGBM (0.701), Explainable Boosting Machine (0.692), tri-ensemble (0.703), model average (0.708) and others. The rule fixed beforehand required at least +0.01 AUROC, a lower CI bound above 0 and a Holm p-value below 0.05: no candidate meets it (Holm p ≥ 0.994).
 2. **Positive control with urinary albumin (`UmALB`)**, explanatory: with urinary albumin among the predictors, the XGBoost AUROC goes from 0.696 (0.668–0.724) to **0.933** (0.917–0.949). The pipeline picks up the signal when it is there, so the limit comes from the information missing from blood tests. This model is a diagnostic and does not estimate predictive ability.
 
 <p align="center">
-  <img src="analytics/presentation/06_sangue_vs_urina_controllo_positivo.png" width="52%" alt="Positive control: blood versus urine" />
-  <img src="analytics/phase_d/01_candidates.png" width="44%" alt="Comparison of candidate models" />
+  <img src="docs/analytics/capitolo4/fig4_6_esplorativi.png" width="70%" alt="AUROC difference from the Random Forest for the exploratory models of Phases D and E" />
 </p>
 
 ---

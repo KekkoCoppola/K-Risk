@@ -18,7 +18,7 @@ def train():
 
 
 def test_outer_folds_unchanged(train):
-    # gli stessi fold usati nel confronto delle imputazioni (Passi 4-10 del Notepad)
+    # gli stessi fold usati nel confronto delle imputazioni
     cv = StratifiedKFold(OUTER, shuffle=True, random_state=CONFIG["seed"])
     expected = list(cv.split(train, kdigo_level(train)))
     for (tr, va), (tr_exp, va_exp) in zip(outer_folds(train), expected):

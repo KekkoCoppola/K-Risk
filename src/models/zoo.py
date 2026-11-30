@@ -1,6 +1,6 @@
 """I cinque modelli della Fase A (gli stessi in Fase B) e i loro spazi di ricerca.
 
-Motivazioni e fonti nel Notepad, sezione "Fase A — modelli e protocollo". Nessun peso di
+Protocollo: blocco phase_a di configs/config.yaml. Nessun peso di
 classe: è una tecnica di bilanciamento, appartiene alla Fase B.
 """
 import numpy as np

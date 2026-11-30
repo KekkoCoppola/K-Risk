@@ -10,7 +10,7 @@ Nessun riaddestramento: si filtrano i soggetti diabetici nelle previsioni gia' s
 - nessun test formale: con 68 positivi e 16 casi gravi la potenza e' nulla, quindi solo stime con
   intervalli (Riley et al. 2024: servono almeno 100 eventi; TRIPOD+AI item 23a)
 Legge solo train.csv e le previsioni out-of-fold: il test set non viene letto.
-Protocollo: Notepad, "Fase C - protocollo fissato prima dei risultati".
+Protocollo: blocco phase_c di configs/config.yaml.
 """
 import numpy as np
 import pandas as pd

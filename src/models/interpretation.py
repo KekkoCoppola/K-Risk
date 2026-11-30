@@ -3,7 +3,7 @@
 - logistiche: odds ratio per 1 deviazione standard (numeriche, standardizzate nel preprocessing) o
   per unità (categoriche); la logistica SCORED, non penalizzata, con intervallo di Wald al 95%
 - Random Forest e XGBoost: valori SHAP esatti (TreeSHAP) su tutti i soggetti del training
-Scelte fissate prima del calcolo: Notepad, "Interpretazione: scelte fissate prima del calcolo".
+Scelte fissate prima del calcolo.
 Legge i modelli finali e il training imputato (fold "full"): il test set non viene letto.
 Descrive che cosa ha imparato il modello, non relazioni causali.
 """

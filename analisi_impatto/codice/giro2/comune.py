@@ -1,4 +1,4 @@
-"""Funzioni comuni del giro 2 (fattibilità delle idee, agente auditor-dati).
+"""Funzioni comuni del giro 2 (fattibilità delle idee).
 
 Regole:
 - legge solo data/processed/train.csv e i record delle previsioni in analytics/ (esclusa

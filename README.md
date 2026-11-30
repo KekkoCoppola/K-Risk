@@ -241,7 +241,7 @@ flowchart TD
     TrainSet --> NHANES["Validazione esterna su NHANES (34.494 adulti), senza riaddestramento"]
 ```
 
-Nella Fase B le tecniche di bilanciamento si applicano solo al fold di addestramento, seguite da una ricalibrazione di Platt annidata. Il file `analytics/test/RUN.json` registra l'apertura del test e l'impronta SHA-256 dei file usati.
+Nella Fase B le tecniche di bilanciamento si applicano solo al fold di addestramento, seguite da una ricalibrazione di Platt annidata. Il file `analytics/test/RUN.json` registra l'apertura del test e l'impronta SHA-256 del file di test.
 
 ### Categorie di colonne escluse (116 su 190)
 1. **Leakage del target (16):** `SCRE`, `UMAUCR`, `UmALB`, `UCRE`, `GFR`, `DN` e 10 classificazioni derivate, come `highCr` e `HighUmALB`: definiscono il target o ne sono una copia.
@@ -345,12 +345,11 @@ I casi gravi sono contati alla soglia fissata in validazione incrociata per una 
 
 Per capire se un'AUROC attorno a 0,70 sia un limite dei modelli o dei dati, sono stati condotti due esperimenti:
 
-1. **11 modelli candidati** contro la Random Forest: TabPFN (AUROC 0,710), CatBoost (0,695), LightGBM (0,701), Explainable Boosting Machine (0,692), tri-ensemble (0,703), media dei modelli (0,708) e altri. La regola fissata prima richiedeva almeno +0,01 di AUROC, limite inferiore dell'IC sopra 0 e p di Holm sotto 0,05: nessun candidato la soddisfa (p di Holm ≥ 0,994).
+1. **12 modelli candidati** contro la Random Forest, fra cui un bersaglio continuo sull'ACR: TabPFN (AUROC 0,710), CatBoost (0,695), LightGBM (0,701), Explainable Boosting Machine (0,692), tri-ensemble (0,703), media dei modelli (0,708) e altri. La regola fissata prima richiedeva almeno +0,01 di AUROC, limite inferiore dell'IC sopra 0 e p di Holm sotto 0,05: nessun candidato la soddisfa (p di Holm ≥ 0,994).
 2. **Controllo positivo con l'albumina urinaria (`UmALB`)**, esplicativo: con l'albumina urinaria fra i predittori, l'AUROC di XGBoost passa da 0,696 (0,668–0,724) a **0,933** (0,917–0,949). La pipeline riconosce il segnale quando c'è, quindi il limite viene dall'informazione assente negli esami del sangue. Questo modello è una diagnostica e non stima una capacità predittiva.
 
 <p align="center">
-  <img src="analytics/presentation/06_sangue_vs_urina_controllo_positivo.png" width="52%" alt="Controllo positivo: sangue contro urina" />
-  <img src="analytics/phase_d/01_candidates.png" width="44%" alt="Confronto dei modelli candidati" />
+  <img src="docs/analytics/capitolo4/fig4_6_esplorativi.png" width="70%" alt="Differenza di AUROC dalla Random Forest dei modelli esplorativi delle Fasi D ed E" />
 </p>
 
 ---

@@ -12,7 +12,7 @@ columns:
   gender: Gender
   creatinine: SCRE   # µmol/l
   # mg/g secondo la definizione del target del dataset; unità di UmALB e UCRE non documentate e
-  # UMAUCR = 176,8 x UmALB / UCRE su ogni riga del training (audit del 23/09/2026, vedi Notepad)
+  # UMAUCR = 176,8 x UmALB / UCRE su ogni riga del training (verificato il 23/09/2026)
   acr: UMAUCR
 
 # marcatori di malattia renale cronica secondo KDIGO:
@@ -50,7 +50,7 @@ analytics:
   simulation_runs: 1000
 
 # selezione delle feature: ogni colonna del dataset sta in esattamente un gruppo
-# (escluso per un motivo, oppure numerica / categorica in input). Motivi in Notepad.md
+# (escluso per un motivo, oppure numerica / categorica in input).
 features:
   exclude:
     # il target è calcolato da queste colonne (o ne è una copia)
@@ -101,8 +101,8 @@ features:
 # confronto dei metodi di imputazione (solo training, cross-validation)
 imputation:
   output: analytics/preprocessing
-  # metodo adottato per tutti i set e per entrambe le fasi (A e B); motivazione nel Notepad,
-  # passi 8-10: regola in due fasi al margine, decide il confronto appaiato sui fold
+  # metodo adottato per tutti i set e per entrambe le fasi (A e B); motivazione:
+  # regola in due fasi al margine, decide il confronto appaiato sui fold
   method: MissForest
   cv_folds: 5
   mask_fraction: 0.1
@@ -120,8 +120,8 @@ cv:
   # fold imputati salvati una volta sola (non versionati)
   imputed: data/processed/imputed
 
-# fase A: protocollo fissato il 19/09/2026, prima di vedere i risultati (Notepad, sezione
-# "Fase A — modelli e protocollo"). Gli stessi modelli si usano in fase B
+# fase A: protocollo fissato il 19/09/2026, prima di vedere i risultati.
+# Gli stessi modelli si usano in fase B
 phase_a:
   output: analytics/phase_a
   # modelli finali: models/phase_a_<modello>_<set>.joblib (non versionati)
@@ -155,7 +155,7 @@ phase_a:
       colsample_bytree: {type: float, low: 0.5, high: 1.0}
       reg_alpha: {type: float, low: 0.0, high: 5.0}
       reg_lambda: {type: float, low: 0.0, high: 5.0}
-  # analisi di sensibilità decise DOPO i risultati (dichiarate nel Notepad): stesso protocollo, un
+  # analisi di sensibilità decise DOPO i risultati (dichiarate come tali): stesso protocollo, un
   # solo modello con lo spazio modificato; risultati in analytics/phase_a/sensitivity/<nome>/, i
   # risultati primari restano quelli con gli spazi sopra
   sensitivity:
@@ -166,8 +166,8 @@ phase_a:
       space:
         max_depth: {type: int, low: 1, high: 12}
 
-# valutazione della fase A sulle previsioni out-of-fold del training (domande 1-4 dello Scope).
-# fissata il 19/09/2026 prima di calcolare qualsiasi metrica (Notepad, "Valutazione: scelte fissate prima dei risultati")
+# valutazione della fase A sulle previsioni out-of-fold del training (domande 1-4).
+# fissata il 19/09/2026 prima di calcolare qualsiasi metrica
 evaluation:
   output: analytics/phase_a/evaluation
   # soglia di classificazione: "sensitivity" (sensibilità fissata sui positivi) oppure "youden"
@@ -183,7 +183,7 @@ evaluation:
   bootstrap: 2000
 
 # fase B: tecniche di bilanciamento, protocollo fissato il 19/09/2026 prima di qualsiasi
-# addestramento (Notepad, "Fase B — protocollo fissato prima dei risultati"). Stessi modelli e fold
+# addestramento. Stessi modelli e fold
 # della fase A; bilanciamento solo sulla parte di training di ogni fold, validazione sempre reale
 phase_b:
   output: analytics/phase_b
@@ -232,7 +232,7 @@ phase_b:
     naive_threshold: 0.5
 
 # fase C: sottogruppo diabetico (domanda 6). Protocollo fissato il 20/09/2026 prima di qualsiasi
-# calcolo sul sottogruppo (Notepad, "Fase C - protocollo fissato prima dei risultati").
+# calcolo sul sottogruppo.
 # Nessun riaddestramento: filtra le previsioni out-of-fold della fase B. Soglia e fasce restano
 # quelle globali; il confronto fra sottogruppi usa solo l'AUROC (Matos et al. 2026).
 phase_c:
@@ -324,7 +324,7 @@ phase_d:
   # fold interni contro ACR >= 30), stessa componente eGFR < 60 (record di target_decomposition/egfr,
   # riusati senza ricalcolo), stessa combinazione p = 1 - (1 - p_A)(1 - p_G).
   # NB, dichiarato: durante l'audit del 23/09/2026 un'esplorazione NON registrata (4 varianti, seed
-  # 42/43/44, ACR continuo come bersaglio ausiliario) aveva dato +0,010/+0,020 (Notepad, audit del
+  # 42/43/44, ACR continuo come bersaglio ausiliario) aveva dato +0,010/+0,020 (audit del
   # tetto dei dati). Non ha lasciato codice né tabelle: questa analisi la sostituisce con una versione
   # registrata e riproducibile, ma non è "cieca" rispetto a quell'ordine di grandezza.
   continuous_target:
@@ -407,7 +407,7 @@ phase_d:
       reg_lambda: {type: float, low: 0.0, high: 5.0}
 
 # qualità e utilità clinica: analisi POST-HOC, decise il 22/09/2026 dopo aver visto i risultati delle
-# fasi A-D, da riportare come esplorative (Notepad, "Qualità e utilità clinica — protocollo post-hoc").
+# fasi A-D, da riportare come esplorative.
 # Previsioni out-of-fold della Fase B, braccio "nessuna correzione" (per XGBoost l'analisi depth_1_12,
 # come in Fase C); test set mai letto. Tutto qui è fissato prima di qualsiasi calcolo del blocco
 quality:
@@ -434,7 +434,7 @@ quality:
   calibration: {knots: [0.05, 0.35, 0.65, 0.95], bins: 10}
 
 # conferma finale sul test set: protocollo fissato il 22/09/2026 prima di scrivere il codice e prima
-# di leggere il test (Notepad, "Conferma finale sul test set — protocollo"). Si esegue UNA volta
+# di leggere il test. Si esegue UNA volta
 final_test:
   output: analytics/test
   # il codice legge data/processed/test.csv solo se authorized è true. Si cambia a mano, in un commit
