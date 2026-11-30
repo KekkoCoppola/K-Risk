@@ -148,8 +148,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding-bottom: 1.6rem;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -157,6 +157,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   background: transparent;
   border: none;
   padding: 0;
@@ -170,8 +171,8 @@ body {
 }
 
 .brand-logo {
-  width: 110px;
-  height: 110px;
+  width: 92px;
+  height: 92px;
   object-fit: contain;
   display: block;
   transition: filter var(--transition-fast), transform var(--transition-fast);
@@ -187,18 +188,86 @@ body:not(.light-mode) .brand-logo {
   filter: invert(1);
 }
 
+/* Scrollable Pill Navigation Shell */
+.pill-nav-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.nav-scroll-btn {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+body:not(.light-mode) .nav-scroll-btn {
+  background: rgba(26, 29, 36, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.nav-scroll-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.nav-scroll-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+.nav-scroll-btn[hidden] {
+  display: none !important;
+}
+
 /* Pill Navigation Bar with Step Numbers Above */
 .pill-nav-bar {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: flex-end;
   gap: 0.45rem;
   background: transparent;
-  padding: 2px 4px;
+  padding: 4px 10px 6px;
   border: none;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none; /* Firefox: elimina lo slider */
   -ms-overflow-style: none; /* IE/Edge: elimina lo slider */
+}
+
+.pill-nav-shell.can-scroll-left .pill-nav-bar {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+}
+
+.pill-nav-shell.can-scroll-right .pill-nav-bar {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
+
+.pill-nav-shell.can-scroll-left.can-scroll-right .pill-nav-bar {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
 }
 
 .pill-nav-bar::-webkit-scrollbar {
@@ -302,7 +371,8 @@ body:not(.light-mode) .pill-nav-item.active {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  flex: 0 0 auto;
+  gap: 0.6rem;
 }
 
 .meta-pill-chip {
@@ -1356,66 +1426,56 @@ body:not(.light-mode) .footer-credit-chip:hover {
   }
 }
 
-/* Tablet & Mobile Layout: Centered Brand Logo & Adaptive Pill Navbar */
+/* Tablet & Mobile Layout: Compact 2-Row Responsive Topbar */
 @media (max-width: 992px) {
   .neo-topbar {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.2rem;
-    padding-bottom: 1.4rem;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+    padding-bottom: 1.2rem;
   }
 
-  /* 1. Logo Centrale */
   .brand-block {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
+    width: auto;
+    flex: 0 0 auto;
     order: 1;
   }
 
   .brand-logo {
-    width: 100px;
-    height: 100px;
+    width: 76px;
+    height: 76px;
   }
 
-  /* 2. Azioni (Git chip, Lang toggle, Theme toggle) centrati sotto il logo */
   .topbar-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
     gap: 8px;
-    width: 100%;
+    width: auto;
+    flex: 0 0 auto;
     order: 2;
   }
 
-  /* 3. Navbar adattiva con touch scroll orizzontale */
+  .pill-nav-shell {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
   .pill-nav-bar {
     width: 100%;
     max-width: 100%;
-    order: 3;
-    display: flex;
-    align-items: flex-end;
-    gap: 0.5rem;
-    padding: 6px 8px 10px 8px;
-    margin: 0 auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+    padding: 4px 8px 6px;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .pill-nav-bar::-webkit-scrollbar {
-    display: none;
   }
 
   .nav-step-col {
     flex: 0 0 auto;
-    scroll-snap-align: center;
     gap: 4px;
   }
 
@@ -1424,20 +1484,8 @@ body:not(.light-mode) .footer-credit-chip:hover {
   }
 
   .pill-nav-item {
-    padding: 7px 14px;
+    padding: 7px 13px;
     font-size: 0.8rem;
-  }
-}
-
-@media (min-width: 680px) and (max-width: 992px) {
-  .pill-nav-bar {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 679px) {
-  .pill-nav-bar {
-    justify-content: flex-start;
   }
 }
 
@@ -1547,8 +1595,15 @@ body:not(.light-mode) .footer-credit-chip:hover {
   }
 
   .brand-logo {
-    width: 85px;
-    height: 85px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .nav-scroll-btn {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 5px;
   }
 
   .hero-bento-header h1 {
@@ -1614,28 +1669,6 @@ body:not(.light-mode) .footer-credit-chip:hover {
 /* ==========================================================================
    Guided Tour & High-Performance Evaluation Dashboard Styles
    ========================================================================== */
-.tour-header-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-full);
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-  transition: all var(--transition-fast);
-}
-
-.tour-header-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-}
-
 .tour-interactive-card {
   border: 2px solid rgba(16, 185, 129, 0.25);
   background: var(--card-bg);
@@ -2161,3 +2194,78 @@ body:not(.light-mode) .footer-credit-chip:hover {
 }
 
 
+
+/* ==========================================================================
+   v4 — Prototipo allineato alla tesi: testi, tabelle, figure, soglia, tour
+   ========================================================================== */
+.hero-kicker { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.4rem; }
+.hero-title-group h1 { font-size: clamp(1.25rem, 2.4vw, 1.9rem); line-height: 1.25; }
+.levels-caption { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+.hero-note { margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); border-left: 3px solid var(--accent-yellow); padding: 0.35rem 0.7rem; background: var(--card-bg-subtle); border-radius: var(--radius-sm); }
+.tab-idx { font-family: var(--font-mono); color: var(--text-secondary); margin-right: 0.35rem; }
+.tab-ref {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--card-bg-subtle);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.tab-body { display: flex; flex-direction: column; gap: 1rem; max-width: 980px; }
+.block-h { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin-top: 0.8rem; }
+.prose { font-size: 0.9rem; line-height: 1.7; color: var(--text-primary); }
+.prose.muted { color: var(--text-secondary); }
+.prose-list { padding-left: 1.3rem; font-size: 0.9rem; line-height: 1.7; color: var(--text-primary); display: flex; flex-direction: column; gap: 0.35rem; }
+.prose a, .callout a { color: var(--accent-blue); text-decoration: underline; word-break: break-all; }
+.prose code, .prose-list code, .data-table code, .fig-caption code, .table-caption code { font-family: var(--font-mono); font-size: 0.85em; background: var(--card-bg-subtle); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 0 0.25em; }
+.thesis-table, .thesis-figure { padding: 1rem 1.1rem; margin: 0; }
+.table-caption, .fig-caption { font-size: 0.82rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 0.6rem; }
+.fig-caption { margin: 0.7rem 0 0; }
+.data-table tr.group-row td { font-style: italic; font-weight: 600; background: var(--card-bg-subtle); }
+.data-table tr.total-row td { font-weight: 700; border-top: 1px solid var(--border-medium); }
+.thesis-figure .tour-chart-img { width: 100%; height: auto; display: block; }
+.flow-list { list-style: none; counter-reset: flow; padding: 0; margin: 0 auto; max-width: 560px; display: flex; flex-direction: column; gap: 0.5rem; }
+.flow-list li { counter-increment: flow; position: relative; text-align: center; font-weight: 600; font-size: 0.88rem; padding: 0.55rem 0.8rem; border: 1.5px solid var(--accent-blue); border-radius: 8px; background: var(--card-bg-subtle); color: var(--text-primary); }
+.flow-list li + li::before { content: "↓"; position: absolute; top: -0.95rem; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary); }
+.sim-card { padding: 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.thr-strip { display: grid; grid-template-columns: repeat(37, 1fr); gap: 2px; margin-top: 0.8rem; }
+.thr-cell { height: 18px; border: 0; padding: 0; border-radius: 3px; cursor: pointer; opacity: 0.75; }
+.thr-cell.yes { background: var(--accent-emerald); }
+.thr-cell.nw { background: var(--accent-rose); }
+.thr-cell.active { opacity: 1; outline: 2px solid var(--text-primary); outline-offset: 1px; }
+.thr-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.5rem; }
+.thr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; vertical-align: middle; }
+.thr-dot.yes { background: var(--accent-emerald); }
+.thr-dot.nw { background: var(--accent-rose); }
+.sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+.sim-item { border: 1px solid var(--border-subtle); border-left: 3px solid var(--border-medium); border-radius: var(--radius-sm); padding: 0.7rem 0.8rem; background: var(--card-bg-subtle); }
+.sim-item.ok { border-left-color: var(--accent-emerald); }
+.sim-item.warn { border-left-color: var(--accent-rose); }
+.sim-item-title { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.3rem; }
+.sim-item-body { font-size: 0.86rem; line-height: 1.55; color: var(--text-primary); }
+.sim-values { margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.tour-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); }
+.tour-bar-center { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.tour-bar-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.tour-nav-next { background: var(--accent-charcoal); color: var(--card-bg); border-color: var(--accent-charcoal); }
+.gallery-empty { grid-column: 1 / -1; padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+.footer-center { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; text-align: center; }
+.footer-meta { font-size: 0.75rem; color: var(--text-secondary); }
+@media (max-width: 768px) {
+  .sim-grid { grid-template-columns: 1fr; }
+  .thr-cell { height: 14px; }
+  .tour-bar { justify-content: center; }
+}
+
+/* Capitolo 5 in breve: riquadro richiudibile, chiuso di default */
+.c5-box { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.6rem 1.1rem; margin: 0 0 1.6rem; font-size: 0.9rem; }
+.c5-box > summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; }
+.c5-box[open] > summary { margin-bottom: 0.6rem; }
+.c5-box .block-h { font-size: 0.95rem; margin-top: 0.8rem; }

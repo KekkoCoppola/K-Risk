@@ -172,11 +172,11 @@ Da questi limiti discende l'obiettivo del lavoro. Con questo lavoro di tesi si v
 \section{Approccio metodologico}
 Per raggiungere gli obiettivi prefissati è stata costruita una procedura che parte dai dati grezzi e arriva alla valutazione finale, schematizzata nella figura~\ref{fig:schema_metodologico}.
 
-I dati provengono da un dataset pubblico~\cite{li_bimodal_2026} raccolto nel reparto di Diabetologia ed Endocrinologia di un ospedale di Shanghai sulla minoranza Jinuo~\cite{jiang_jinuo_2016}. Per ogni persona l'etichetta è costruita dagli esami renali secondo KDIGO~\cite{stevens_kdigo_2024}, con la velocità di filtrazione glomerulare ricalcolata con un'equazione validata~\cite{inker_new_2021}. Dopo questo passaggio, gli esami renali vengono esclusi dall'input. Prima di qualsiasi stima che impari dai dati, una parte dei soggetti viene messa da parte come insieme di test: resta chiusa per tutto lo sviluppo e viene letta una sola volta, alla fine, per confermare le conclusioni.
+I dati provengono da un dataset pubblico~\cite{li_bimodal_2026}: un'indagine di popolazione sugli adulti di etnia Jinuo, condotta dal reparto di Diabetologia ed Endocrinologia di un ospedale di Shanghai~\cite{jiang_jinuo_2016}. Per ogni persona l'etichetta è costruita dagli esami renali secondo KDIGO~\cite{stevens_kdigo_2024}, con la velocità di filtrazione glomerulare ricalcolata con un'equazione validata~\cite{inker_new_2021}. Dopo questo passaggio, gli esami renali vengono esclusi dall'input. Prima di qualsiasi stima che impari dai dati, una parte dei soggetti viene messa da parte come insieme di test: resta chiusa durante lo sviluppo dei modelli principali e viene letta una sola volta, per confermarne le prestazioni.
 
 Sui dati restanti il lavoro si divide in tre fasi. Si confrontano anzitutto modelli supervisionati di complessità crescente, dalla regressione logistica agli alberi decisionali~\cite{breiman_random_2001,chen_xgboost_2016}, in validazione incrociata annidata. Lo stesso confronto è ripetuto sui due criteri della regola KDIGO presi uno alla volta. Poi le persone vengono ordinate per rischio stimato e si contano i casi trovati a parità di esami prescritti. In seguito si addestrano i modelli non supervisionati, con e senza le variabili renali, e il loro punteggio viene messo a confronto con la definizione KDIGO.
 
-Infine, una volta stimati i modelli, vengono applicati così come sono a un'indagine nazionale statunitense~\cite{nhanes_cdc}. Nessun parametro viene ristimato. Poiché di questa popolazione è nota anche la mortalità negli anni successivi sono state effettuate ulteriori analisi per stimare se il punteggio non supervisionato abbia un significato clinico.
+Infine, una volta stimati i modelli, vengono applicati così come sono a un'indagine nazionale statunitense~\cite{nhanes_cdc_data}. Nessun parametro viene ristimato. Poiché di questa popolazione è nota anche la mortalità negli anni successivi sono state effettuate ulteriori analisi per stimare se il punteggio non supervisionato abbia un significato clinico.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -190,10 +190,11 @@ Infine, una volta stimati i modelli, vengono applicati così come sono a un'inda
 	\node [block, below=of n2] (n3) {Separazione dell'insieme di test};
 	\node [block, below=of n3] (n4) {Esclusione degli esami renali};
 	\node [block, below=of n4] (n5) {Modelli di complessità crescente};
-	\node [block, below=of n5] (n6) {Bilanciamento delle classi e sottogruppo diabetico};
-	\node [block, below=of n6] (n7) {Confronto con i livelli KDIGO};
+	\node [block, below=of n5] (n6) {Confronto con i livelli KDIGO};
+	\node [block, below=of n6] (n7) {Bilanciamento delle classi e sottogruppo diabetico};
 	\node [block, below=of n7] (n8) {Apprendimento non supervisionato};
-	\node [block, below=of n8] (n9) {Conferma sull'insieme di test};
+	\node [block, below=of n8] (n8b) {Confronto con la regola clinica a parità di esami};
+	\node [block, below=of n8b] (n9) {Conferma sull'insieme di test (modelli principali)};;
 	\node [block, below=of n9] (n10) {Validazione su coorte esterna};
 	
 	\path [line] (n1) -- (n2);
@@ -203,7 +204,8 @@ Infine, una volta stimati i modelli, vengono applicati così come sono a un'inda
 	\path [line] (n5) -- (n6);
 	\path [line] (n6) -- (n7);
 	\path [line] (n7) -- (n8);
-	\path [line] (n8) -- (n9);
+	\path [line] (n8) -- (n8b);
+	\path [line] (n8b) -- (n9);
 	\path [line] (n9) -- (n10);
 	
 \end{tikzpicture}
@@ -214,19 +216,19 @@ Infine, una volta stimati i modelli, vengono applicati così come sono a un'inda
 \section{Risultati ottenuti}
 I risultati sono riportati per esteso nel capitolo 4. Qui se ne dà una sintesi.
 
-Senza alcun esame renale, il modello con le prestazioni più alte, il Random Forest, distingue le persone con marcatori di malattia renale con un'area sotto la curva ROC (AUROC) di 0,703 in validazione incrociata. Sull'insieme di test, mai usato durante lo sviluppo, l'AUROC è di 0,743. Una trentina di modelli diversi non va oltre. La ragione sta nei due criteri. Dal sangue la filtrazione ridotta si riconosce bene, con un'AUROC di 0,846, mentre l'albuminuria, che riguarda nove casi positivi su dieci, si ferma a 0,690. Il risultato è in linea con i modelli pubblicati per un \textit{target} simile~\cite{yoo_merwacs_2026,muntner_development_2011}. Undici strategie di bilanciamento dati aggiuntive, compresi modelli più recenti, non migliorano il risultato in modo apprezzabile, e nemmeno l'addestramento del modello sul valore continuo dell'albuminuria invece che sulla sola soglia diagnostica.
+Senza alcun esame renale, il modello con le prestazioni più alte, il Random Forest, distingue le persone con marcatori di malattia renale con un'area sotto la curva ROC (AUROC) di 0,703 in validazione incrociata. Sull'insieme di test, mai usato durante lo sviluppo, l'AUROC è di 0,743. Una trentina di modelli diversi non va oltre. La ragione sta nei due criteri. Dal sangue la filtrazione ridotta si riconosce bene, con un'AUROC fino a 0,837, mentre l'albuminuria, che riguarda nove casi positivi su dieci, non va oltre 0,685. Il risultato è in linea con i modelli pubblicati per un \textit{target} simile~\cite{yoo_merwacs_2026,muntner_development_2011}. Né i modelli più recenti né la stima di ACR ed eGFR come valori continui, al posto della soglia, migliorano il risultato in modo apprezzabile.
 
 Sul piano metodologico, la tesi mette alla prova una pratica sempre più usata, la correzione dello sbilanciamento delle classi~\cite{van_den_goorbergh_harm_2022}. A parità di prestazioni, nessuna tecnica fa riconoscere più casi gravi. 
 
 Il rischio stimato rispetta la gravità clinica. In tutti i modelli la probabilità media cresce a ogni livello KDIGO, e fra il 67\% e il 70\% delle coppie di persone di livello diverso è ordinato come nella stratificazione clinica. Con una soglia fissata per trovare il 90\% dei casi, i modelli riconoscono fra 46 e 47 dei 50 casi di rischio alto e fra 18 e 20 dei 21 casi di rischio molto alto.
 
-A parità di persone inviate ad esame, il modello trova 120 casi. Il criterio basato su diabete e ipertensione ne trova 98, cioè 22 in meno (intervallo di confidenza al 95\% della differenza da 6 a 38). Lo stesso modello è stato poi applicato, senza riaddestramento, a 34.494 adulti statunitensi. Ne individua 4.710 contro 4.300, con una differenza di 410 casi (da 351 a 469).
+A parità di persone inviate ad esame, il modello trova 120 casi. Il criterio basato su diabete e ipertensione ne trova 98, cioè 22 in meno (intervallo di confidenza al 95\% della differenza da 6 a 38). Una Random Forest stimata sulle sole 14 variabili comuni alle due popolazioni è stata poi applicata, senza riaddestramento, a 34.494 adulti statunitensi. Agli stessi esami della regola individua 4.710 casi contro 4.300, con una differenza di 410 (da 351 a 469).
 
-Quanto al modello non supervisionato, ritrova la regola KDIGO solo se le variabili renali sono fra i dati, e in quel caso l'AUROC è 0,99. Senza esami renali scende a 0,65. È quanto ottiene la sola età. Il suo punteggio, però, cresce con l'albuminuria già al di sotto della soglia e non mostra alcun salto in corrispondenza di essa. Fra 28.433 persone statunitensi sane secondo KDIGO, una deviazione standard in più nel punteggio corrisponde a un rischio di morte cardiovascolare 1,38 volte maggiore (da 1,20 a 1,58). Con le morti per incidente, usate come controllo, l'associazione non c'è.
+Quanto al modello non supervisionato, ottiene un'AUROC di 0,99 solo sulle 18 colonne renali e diagnostiche (0,84 sull'insieme completo con la diagnosi); con gli esami renali ma senza diagnosi si ferma a 0,706, senza esami renali a 0,65. Il punteggio cresce con l'albuminuria già sotto la soglia KDIGO, e in NHANES la mortalità cresce in modo continuo senza alcun salto a 30~mg/g. Fra 28.433 persone statunitensi sane secondo KDIGO, una deviazione standard in più nel punteggio corrisponde a un rischio di morte cardiovascolare 1,38 volte maggiore (da 1,20 a 1,58). Con le morti per incidente, usate come controllo, l'associazione non c'è.
 
 Per la filtrazione ridotta i modelli hanno indicato una variabile rilevante, l'acido urico. Aggiunto a un punteggio semplice di cinque variabili, come quello utilizzato da SCORED~\cite{bang_screening_2007}, porta l'AUROC sulla popolazione statunitense da 0,886 a 0,914. Il modello più complesso, trasportato allo stesso modo, si ferma a 0,832.
 
-Tutte le conclusioni sono state sottoposte all'insieme di test, aperto una sola volta alla fine.
+L'insieme di test, aperto una sola volta, conferma le prestazioni dei modelli principali. Le analisi venute dopo, come il confronto con la regola, non lo usano, e la loro verifica indipendente è affidata a NHANES.
 
 \section{Struttura della tesi}
 Il resto dell'elaborato è organizzato in quattro capitoli.
@@ -235,7 +237,7 @@ Il resto dell'elaborato è organizzato in quattro capitoli.
  
 \textbf{Capitolo 3, Metodologia.} Il dataset e la costruzione dell'etichetta, la selezione delle variabili e il trattamento dei valori mancanti, i modelli e il protocollo di validazione, le tecniche di bilanciamento, le analisi esplorative, i modelli non supervisionati, la conferma sull'insieme di test, la validazione esterna e il prototipo interattivo.
 
-\textbf{Capitolo 4, Risultati ottenuti.} I risultati sui marcatori KDIGO e sui due criteri separati, il confronto con la pratica, il confronto fra modello non supervisionato e KDIGO, la verifica sulla seconda popolazione e il confronto con lo stato dell'arte.
+\textbf{Capitolo 4, Risultati ottenuti.} I risultati sui marcatori KDIGO e sui due criteri separati, il confronto con la pratica, il confronto fra modello non supervisionato e KDIGO e la verifica sulla seconda popolazione.
 
 \textbf{Capitolo 5, Conclusioni e sviluppi futuri.} I contributi, i limiti del lavoro e le possibili estensioni.
 
@@ -299,7 +301,7 @@ Un primo gruppo di modelli stima la filtrazione ridotta con dati raccolti in una
 
 Senza un esame delle urine, l'albuminuria è più difficile da stimare. Nel 2011 Muntner e colleghi hanno costruito su 19.697 adulti dello studio REGARDS, con almeno 45 anni, uno strumento di autovalutazione con otto domande~\cite{muntner_development_2011}. La statistica C era 0,709 nello sviluppo e 0,714 nella validazione esterna su NHANES~\cite{muntner_development_2011}. Bragg-Gresham e colleghi hanno lavorato su 44.322 adulti senza diabete nelle NHANES dal 1999 al 2020, con una regressione logistica pesata secondo il disegno dell'indagine~\cite{bragg-gresham_using_2025}. Nella validazione il loro modello raggiunge una statistica C di 0,734~\cite{bragg-gresham_using_2025}. Aggiungere eGFR, acido urico, colesterolo HDL, obesità e terapie la porta soltanto a 0,742~\cite{bragg-gresham_using_2025}.
 
-\paragraph{Approcci basati su machine learning (MERWACS)} MERWACS, di Yoo e colleghi, affronta lo stesso problema con il machine learning~\cite{yoo_merwacs_2026}. Su adulti delle NHANES con almeno 50 anni stima un esito composito, cioè un ACR di almeno 30~mg/g oppure un eGFR inferiore al 2,5° percentile per età e sesso, a partire da 12 parametri non invasivi~\cite{yoo_merwacs_2026}. Gli autori hanno confrontato random forest, reti neurali e XGBoost, e hanno scelto quest'ultimo~\cite{yoo_merwacs_2026}. L'AUROC va da 0,68 a 0,70 sull'insieme di test interno e da 0,71 a 0,73 sull'indagine coreana KNHANES, usata come validazione esterna~\cite{yoo_merwacs_2026}. Una regressione logistica di confronto ottiene valori quasi identici, fra 0,675 e 0,692 internamente e fra 0,712 e 0,725 esternamente~\cite{yoo_merwacs_2026}. Con l'analisi delle curve di decisione MERWACS offre però un beneficio netto più alto di tre strategie semplici, fra cui lo screening di chi riferisce diabete o ipertensione~\cite{yoo_merwacs_2026}. In quindici anni, con popolazioni e tecniche diverse, la discriminazione di questi modelli per l'albuminuria resta compresa fra 0,68 e 0,76~\cite{muntner_development_2011,bragg-gresham_using_2025,yoo_merwacs_2026}.
+\paragraph{Approcci basati su machine learning (MERWACS)} MERWACS, di Yoo e colleghi, affronta lo stesso problema con il machine learning~\cite{yoo_merwacs_2026}. Su adulti delle NHANES con almeno 50 anni stima un esito composito, cioè un ACR di almeno 30~mg/g oppure un eGFR inferiore al 2,5° percentile per età e sesso, a partire da 12 parametri non invasivi~\cite{yoo_merwacs_2026}. Gli autori hanno confrontato random forest, reti neurali e XGBoost, e hanno scelto quest'ultimo~\cite{yoo_merwacs_2026}. L'AUROC va da 0,68 a 0,70 sull'insieme di test interno e da 0,71 a 0,73 sull'indagine coreana KNHANES, usata come validazione esterna~\cite{yoo_merwacs_2026}. Una regressione logistica di confronto ottiene valori quasi identici, fra 0,675 e 0,692 internamente e fra 0,712 e 0,725 esternamente~\cite{yoo_merwacs_2026}. Con l'analisi delle curve di decisione MERWACS offre però un beneficio netto più alto di tre strategie semplici, fra cui lo screening di chi riferisce diabete o ipertensione~\cite{yoo_merwacs_2026}. In quindici anni, con popolazioni e tecniche diverse, la discriminazione di questi modelli per l'albuminuria resta compresa fra 0,68 e 0,74~\cite{muntner_development_2011,bragg-gresham_using_2025,yoo_merwacs_2026}.
 
 \subsection{Modelli con predittori diagnostici e problemi metodologici}
 
@@ -332,7 +334,7 @@ Fra le caratteristiche, però, c'erano anche i marcatori della funzione renale~\
 
 \section{Valutare un modello clinico}
 
-Le prestazioni riportate negli studi precedenti valgono quanto il modo in cui sono state misurate. Kapoor e Narayanan hanno cercato in 17 discipline gli errori di \emph{leakage}, cioè il passaggio di informazione dai dati di verifica a quelli di addestramento, e li hanno trovati in 329 articoli~\cite{kapoor_leakage_2023}. Fra gli otto tipi che descrivono ci sono la preelaborazione e la selezione delle variabili eseguite sull'intero dataset prima della divisione~\cite{kapoor_leakage_2023}. Un sovracampionamento applicato prima di separare i dati, per esempio, lascia nell'insieme di verifica (\textit{Test Set}) esempi sintetici generati da quelli di addestramento~\cite{kapoor_leakage_2023}. 
+Le prestazioni riportate negli studi precedenti valgono quanto il modo in cui sono state misurate. Kapoor e Narayanan hanno raccolto 22 studi che, in 17 discipline, documentano errori di \emph{leakage}, cioè il passaggio di informazione dai dati di verifica a quelli di addestramento: nel complesso gli errori riguardano 294 articoli~\cite{kapoor_leakage_2023}. Fra gli otto tipi che descrivono ci sono la preelaborazione e la selezione delle variabili eseguite sull'intero dataset prima della divisione~\cite{kapoor_leakage_2023}. Un sovracampionamento applicato prima di separare i dati, per esempio, lascia nell'insieme di verifica (\textit{Test Set}) esempi sintetici generati da quelli di addestramento~\cite{kapoor_leakage_2023}. 
 
 Anche un modello misurato correttamente può essere giudicato con le metriche sbagliate. Van Calster e colleghi, per l'iniziativa STRATOS, hanno esaminato 32 misure di prestazione divise in cinque ambiti, cioè discriminazione, calibrazione, prestazione complessiva, classificazione e utilità clinica~\cite{van_calster_evaluation_2025}. Secondo gli autori l'AUROC, da sola, non basta a dire se un modello sia buon o utile~\cite{van_calster_evaluation_2025}. Il punteggio F1, molto diffuso, non è una misura propria e non tiene conto dei costi degli errori~\cite{van_calster_evaluation_2025}. La dichiarazione TRIPOD+AI di Collins e colleghi raccoglie queste esigenze in una lista di 27 punti per riportare i modelli di previsione, valida sia per la regressione sia per il machine learning~\cite{collins_tripodai_2024}.
 
@@ -342,7 +344,7 @@ L'ultima verifica riguarda persone diverse da quelle usate per costruire il mode
 
 Le sezioni precedenti compongono un quadro coerente. Senza un esame delle urine la discriminazione dell'albuminuria resta fra 0,68 e 0,76, mentre i valori vicini al 100\% compaiono solo quando gli esami renali entrano fra gli input~\cite{muntner_development_2011,bragg-gresham_using_2025,yoo_merwacs_2026,qin_machine_2020}. Un algoritmo più flessibile non sposta questo limite~\cite{christodoulou_systematic_2019}. Il riequilibrio delle classi non lo sposta neppure, e in più peggiora la calibrazione~\cite{van_den_goorbergh_harm_2022}. La valutazione raramente arriva all'utilità clinica e a una popolazione esterna~\cite{haris_prediction_2024,ramspek_external_2021}. Il non supervisionato, infine, è stato applicato a pazienti già diagnosticati o al solo diabete~\cite{zheng_subtyping_2021,ahlqvist_novel_2018}.
 
-Rispetto ai punteggi per l'albuminuria~\cite{muntner_development_2011,bragg-gresham_using_2025,yoo_merwacs_2026}, questo lavoro verifica se quel limite resista a modelli di complessità crescente, su una coorte ospedaliera di Shanghai~\cite{li_bimodal_2026}. A differenza degli studi sul dataset UCI~\cite{qin_machine_2020,chittora_prediction_2021}, gli esami renali servono soltanto a costruire l'etichetta, e i due criteri KDIGO sono valutati anche separatamente. Il riequilibrio delle classi è giudicato sui casi gravi riconosciuti. Il confronto con la pratica avviene a parità di esami prescritti, e i modelli sono poi applicati senza riaddestramento all'indagine NHANES~\cite{nhanes_cdc}. Rispetto ai lavori non supervisionati~\cite{zheng_subtyping_2021,ahlqvist_novel_2018}, il punteggio nasce senza etichetta dai soli dati di routine, e solo dopo viene confrontato con la definizione KDIGO. Il Capitolo 4 riprende questi lavori e li confronta punto per punto con i risultati ottenuti.
+Rispetto ai punteggi per l'albuminuria~\cite{muntner_development_2011,bragg-gresham_using_2025,yoo_merwacs_2026}, questo lavoro verifica se quel limite resista a modelli di complessità crescente, su un'indagine di popolazione fra gli adulti di etnia Jinuo, condotta da un ospedale di Shanghai~\cite{li_bimodal_2026,jiang_jinuo_2016}. A differenza degli studi sul dataset UCI~\cite{qin_machine_2020,chittora_prediction_2021}, gli esami renali servono soltanto a costruire l'etichetta, e i due criteri KDIGO sono valutati anche separatamente. Il riequilibrio delle classi è giudicato sui casi gravi riconosciuti. Il confronto con la pratica avviene a parità di esami prescritti, e i modelli sono poi applicati senza riaddestramento all'indagine NHANES~\cite{nhanes_cdc_data}. Rispetto ai lavori non supervisionati~\cite{zheng_subtyping_2021,ahlqvist_novel_2018}, il punteggio nasce senza etichetta dai soli dati di routine, e solo dopo viene confrontato con la definizione KDIGO. Il Capitolo 4 riprende questi lavori e li confronta punto per punto con i risultati ottenuti.
 
 \chapter{Metodologia}
 
@@ -483,7 +485,7 @@ Prima di descrivere la procedura conviene dichiarare i limiti dei dati, perché 
 	
 \subsection{Popolazione esterna}
 
-La coorte di sviluppo non consente due verifiche: osservare se il comportamento dei modelli si ripete in una popolazione diversa e collegare il punteggio a un esito successivo alla misura. Per entrambe si usa la \textit{National Health and Nutrition Examination Survey} (NHANES)~\cite{nhanes_cdc,nhanes_cdc_data}, un'indagine trasversale ripetuta che raccoglie esami di laboratorio, misure antropometriche, pressione arteriosa e anamnesi, e i cui partecipanti adulti sono collegati ai registri di morte. Area geografica, struttura d'età e procedure di laboratorio differiscono da quelle della coorte di sviluppo, e questa distanza la rende adatta come banco di prova esterno~\cite{ramspek_external_2021}.
+La coorte di sviluppo non consente due verifiche: osservare se il comportamento dei modelli si ripete in una popolazione diversa e collegare il punteggio a un esito successivo alla misura. Per entrambe si usa la \textit{National Health and Nutrition Examination Survey} (NHANES)~\cite{nhanes_cdc_data}, un'indagine trasversale ripetuta che raccoglie esami di laboratorio, misure antropometriche, pressione arteriosa e anamnesi, e i cui partecipanti adulti sono collegati ai registri di morte. Area geografica, struttura d'età e procedure di laboratorio differiscono da quelle della coorte di sviluppo, e questa distanza la rende adatta come banco di prova esterno~\cite{ramspek_external_2021}.
 
 \paragraph{Cicli e file.} Si usano sette cicli biennali consecutivi, dal 2005--2006 (suffisso \texttt{D}) al 2017--2018 (suffisso \texttt{J}). Per ogni ciclo si leggono i dodici file in formato SAS transport della Tabella~\ref{tab:nhanes-file} e il file pubblico di mortalità collegata, aggiornamento 2019, a larghezza fissa: 91 file in tutto. I record si uniscono tramite l'identificativo \texttt{SEQN} a partire dal file demografico. Chi non ha uno degli esami predittori resta nel campione con il valore mancante. Glicemia a digiuno e trigliceridi sono misurati solo nel sottocampione a digiuno e mancano nel 51,6\% e nel 52,1\% dei soggetti. La Random Forest tratta i mancanti in modo nativo; per $k$-means sono sostituiti con la mediana della coorte di sviluppo.
 
@@ -941,7 +943,7 @@ Queste metriche rispondono alla domanda se il modello riconosca i marcatori di m
 \end{itemize}
 Per kappa, probabilità medie e concordanza gli intervalli vengono da 2.000 campioni bootstrap percentile stratificati sul livello KDIGO. Solo dentro questo calcolo le fasce sono ristimate in ogni campione, per includere la loro variabilità negli intervalli.
 
-La calibrazione è descritta da intercetta, pendenza, Brier score e rapporto fra osservati e attesi~\cite{van_calster_evaluation_2025}, con una curva flessibile ottenuta da una regressione logistica su una spline cubica ristretta del logit della probabilità (4 nodi ai quantili 5, 35, 65 e 95\%) e da punti ai decili. L'utilità clinica è misurata con il net benefit:
+La calibrazione è descritta da intercetta, pendenza, Brier score e rapporto fra osservati e attesi~\cite{van_calster_evaluation_2025}, con una curva flessibile ottenuta da una regressione logistica su una spline cubica ristretta del logit della probabilità (4 nodi ai quantili 5, 35, 65 e 95\%) e da punti ai decili. L'utilità clinica è misurata con il \texttt{net benefit}:
 \begin{equation}
 	\mathrm{NB}(t) = \frac{\mathrm{VP}}{n} - \frac{\mathrm{FP}}{n}\cdot\frac{t}{1-t}, \qquad \mathrm{NB}_{\text{tutti}}(t) = \pi - (1-\pi)\,\frac{t}{1-t},
 \end{equation}
@@ -957,7 +959,7 @@ dove $\bar d$ e $s_d^2$ sono media e varianza delle differenze fra i fold, $k = 
 
 \subsection{Utilità clinica e confronto con la pratica}
 
-La curva di decisione è calcolata per soglie da 0,02 a 0,20 con passo 0,005, un intervallo fissato prima dei calcoli. A 0,02 si accettano 49 esami inutili per ogni caso trovato, a 0,20 quattro. Le soglie 0,05 e 0,07 sono riportate a parte, perché Bragg-Gresham e colleghi le usano per la stessa decisione~\cite{bragg-gresham_using_2025}. Il net benefit è calcolato anche separatamente fra diabetici e non diabetici.
+La curva di decisione è calcolata per soglie da 0,02 a 0,20 con passo 0,005, un intervallo fissato prima dei calcoli. A 0,02 si accettano 49 esami inutili per ogni caso trovato, a 0,20 quattro. Le soglie 0,05 e 0,07 sono riportate a parte, perché Bragg-Gresham e colleghi le usano per la stessa decisione~\cite{bragg-gresham_using_2025}. Il \texttt{net benefit} è calcolato anche separatamente fra diabetici e non diabetici.
 
 Il secondo confronto riproduce la pratica clinica a parità di esami. Una regola stabilisce quanti soggetti mandare all'esame. Il modello esamina lo stesso numero di soggetti, scelti fra quelli con il punteggio più alto, e si contano i positivi KDIGO trovati da ciascuno. La regola principale, R-a, seleziona chi ha diabete o ipertensione noti: nel training sono 378 soggetti. È la strategia indicata dalle linee guida~\cite{stevens_kdigo_2024,american_diabetes_association_professional_practice_committee_11_2024}, ed è la stessa che Yoo e colleghi hanno usato come confronto per MERWACS~\cite{yoo_merwacs_2026}. La Random Forest è stata scelta come modello del confronto dopo un'esplorazione, sugli stessi soggetti, di 71 modelli già salvati contro la stessa regola: nella coorte di sviluppo la stima non è quindi cieca, e la verifica indipendente è quella su NHANES. Due regole più larghe aggiungono la pressione misurata $\geq 140/90$ (R-b, 929 soggetti) oppure l'età $\geq 60$ anni (723 soggetti). Come ulteriori termini di paragone si usano la sola età, con i più anziani esaminati per primi, e una logistica con età, sesso, diabete e ipertensione.
 
@@ -979,7 +981,7 @@ L'insieme di test ci permette di verificare se i modelli e le validazioni fatte 
 		A & la discriminazione stimata in validazione incrociata si conferma & AUROC out-of-fold dentro l'IC 95\% del test per almeno 3 modelli reali su 4 \\
 		B & nessuna tecnica di bilanciamento riconosce più casi gravi & nessuna tecnica con p di Holm $< 0{,}05$ a favore \\
 		C & alla soglia globale il modello segnala quasi tutti i diabetici & quota di allerta fra i diabetici $\geq 0{,}90$ per almeno 3 modelli su 4 \\
-		D & il modello ha utilità clinica & net benefit sopra \enquote{testare tutti} e \enquote{nessuno} alle soglie 0,07 e 0,10 per almeno 3 modelli su 4 \\
+		D & il modello ha utilità clinica & \texttt{net benefit} sopra \enquote{testare tutti} e \enquote{nessuno} alle soglie 0,07 e 0,10 per almeno 3 modelli su 4 \\
 		E & alla soglia 0,5 il bilanciamento migliora solo in apparenza & recall medio più alto di \enquote{nessuna correzione} per tutte le 6 tecniche principali \\
 		\bottomrule
 	\end{tabularx}
@@ -1064,6 +1066,19 @@ Alcuni limiti del protocollo vanno tenuti presenti nella lettura dei risultati.
 	\item \textbf{Fattori di rischio noti.} Il punteggio usato per la mortalità combina fattori di rischio cardiovascolare noti; l'associazione, aggiustata per età, sesso e ACR, non dimostra un rischio indipendente da questi fattori.
 \end{itemize}
 
+\section{Prototipo interattivo}
+
+Per consultare i risultati senza aprire il codice è stato realizzato un prototipo interattivo. Si tratta di un'applicazione web statica in cui è possibile visualizzare un tour interattivo del progetto. È disponibile in italiano e in inglese all'indirizzo \url{https://kekkocoppola.github.io/K-Risk/}.
+
+Le schede seguono l'ordine della procedura. Una galleria raccoglie i grafici con una ricerca per titolo, e una scheda permette di variare la soglia di probabilità per leggerne l'effetto sull'utilità clinica~\cite{van_calster_evaluation_2025}. Il prototipo non stima il rischio di una singola persona e non è uno strumento clinico.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{../analytics/prototipo/fig3_prototipo.png}
+	\caption{Schermata del prototipo interattivo.}
+	\label{fig:prototipo}
+\end{figure}
+
 \section{Riproducibilità}
 
 Ogni fase della procedura è deterministica o legata a un generatore pseudo-casuale con seme fisso, 42, usato per split, fold, ottimizzazione, modelli e imputazione. Parametri e protocolli sono raccolti in un unico file di configurazione, e le versioni delle librerie sono bloccate. L'ambiente di riferimento è Python 3.12.10 su Windows 11, e l'intera procedura gira su CPU. Due passaggi sono non deterministici: la generazione con CTGAN, i cui dati sintetici sono salvati con la loro impronta, e la Random Forest in parallelo, che sul test set gira con un solo processo.
@@ -1072,7 +1087,7 @@ Il codice è accompagnato da test automatici. Verificano, fra l'altro, che nessu
 
 \chapter{Risultati ottenuti}
 
-Questo capitolo riporta gli esiti della procedura descritta nel capitolo precedente. Ogni sezione dichiara il tipo di analisi. Quelle predittive non usano esami renali in input mentre quelle esplicative li ammettono per verificare come ragiona il modello rispetto alla definizione clinica. La distanza fra i due tipi di risultato misura quanto della prestazione dipenda dagli esami che definiscono la malattia.
+Questo capitolo riporta gli esiti della procedura descritta nel capitolo precedente. Salvo diversa indicazione, le sezioni riportano analisi predittive (senza esami renali fra gli input); le analisi esplicative che li ammettono per studiare il comportamento rispetto alla definizione clinica sono dichiarate esplicitamente. La distanza fra i due tipi di risultato misura quanto della prestazione dipenda dagli esami che definiscono la malattia.
 
 \section{Riconoscimento dei marcatori}
 
@@ -1087,7 +1102,7 @@ I quattro modelli principali sono stati valutati sul bersaglio composito e poi, 
 	\label{fig:criteri}
 \end{figure}
 
-Sul composito la Random Forest raggiunge un'AUROC di 0,703 (IC 95\% 0,676--0,731), contro 0,675 (0,646--0,704) della logistica SCORED a cinque variabli. Il guadagno è 0,029 (da $-$0,008 a 0,066) ha p pari a 0,098 al test di Nadeau e Bengio e a 0,437 dopo la correzione di Holm~\cite{nadeau_inference_2003}. Fra i tre modelli sulle 74 variabili le differenze non superano 0,007. 
+Sul composito la Random Forest raggiunge un'AUROC di 0,703 (IC 95\% 0,676--0,731), contro 0,675 (0,646--0,704) della logistica SCORED a cinque variabli. Sulla media dei cinque fold il guadagno è di 0,029 (da $-$0,008 a 0,066), con p pari a 0,098 al test di Nadeau e Bengio e a 0,437 dopo la correzione di Holm~\cite{nadeau_inference_2003}. Fra i tre modelli sulle 74 variabili le differenze non superano 0,007. 
 
 Il risultato più netto emerge separando i due criteri. Sulla filtrazione ridotta l'AUROC va da 0,781 di SCORED a 0,837 (0,785--0,890) della logistica penalizzata, con 0,807 per la Random Forest. Sulla sola albuminuria resta fra 0,657 e 0,685. Senza alcun esame renale, dunque, i dati di routine riconoscono la filtrazione ridotta con un'AUROC superiore a 0,80 in tre modelli su quattro. In nessun modello gli intervalli dei due criteri si sovrappingono, nonostante i soli 63 positivi della filtrazione ridotta. Il composito segue l'albuminuria, che riguarda da sola l'85\% dei positivi, e nella Figura~\ref{fig:criteri} A le due curve corrono quasi sovrapposte. La filtrazione ridotta lascia tracce nel sangue, perchè la malattia renale altera variabili ammesse come emoglobina e acido urico~\cite{stevens_kdigo_2024,bang_screening_2007}. L'albuminuria si misura invece nelle urine, e dal sangue se ne colgono soltanto i fattori di rischio, come nei punteggi della letteratura~\cite{muntner_development_2011,bragg-gresham_using_2025}. Il limite sul composto dipende quindi dal criterio che domina l'etichetta, non dal modello.
 
@@ -1130,7 +1145,7 @@ KDIGO divide i malati in quattro livelli di rischio, i modelli con l'etichetta b
 	\label{fig:livelli}
 \end{figure}
 
-In tutti e quattro i modelli principali la probabilità media sale a ogni livello. Nella Random Forest passa da 0,093 nel livello basso a 0,195 nel molto alto, in XGBoost da 0,086 a 0,284, cioè più del triplo. Con 4.350 soggetti il test di Jonckheere-Terpstra~\cite{hollander_nonparametric_2013} dà p inferiore a $10^{-32}$ in ogni modello, e conta quindi la dimensione dell'effetto. La concordanza della Random Forest vale 0,702 (IC 95\% 0,674--0,728): presa una coppia di persone di livello diverso, sette volte su dieci la più grave riceve la probabilità più alta. SCORED si ferma a 0,674 (0,646--0,702).
+In tutti e quattro i modelli principali la probabilità media sale a ogni livello. Nella Random Forest più che raddoppia (da 0,093 nel livello basso a 0,195 nel molto alto), in XGBoost più che triplica (da 0,086 a 0,284). Con 4.350 soggetti il test di Jonckheere-Terpstra~\cite{hollander_nonparametric_2013} dà p inferiore a $10^{-32}$ in ogni modello, e conta quindi la dimensione dell'effetto. La concordanza della Random Forest vale 0,702 (IC 95\% 0,674--0,728): presa una coppia di persone di livello diverso, sette volte su dieci la più grave riceve la probabilità più alta. SCORED si ferma a 0,674 (0,646--0,702).
 
 Fra i casi gravi la soglia funziona almeno quanto sul totale (Figura~\ref{fig:livelli}B). Nel livello alto i modelli trovano fra 46 e 47 persone su 50, nel molto alto fra 18 e 20 su 21. Sui 71 casi gravi la sensibilità va da 0,901 (0,810--0,951) della Random Forest a 0,944 (0,864--0,978) della logistica penalizzata. Con soli 21 soggetti nel livello più alto, tuttavia, gli intervalli arrivano a un'ampiezza di 0,30 e non permettono di distinguere i modelli.
 
@@ -1147,7 +1162,7 @@ Nei dati di screening i malati sono pochi, e riequilibrare le classi è una corr
 	\label{fig:bilanciamento}
 \end{figure}
 
-Alla soglia di 0,5 il bilanciamento appare efficace. Senza correzione la Random Forest non riconosce alcun positivo (sensibilità 0,000, IC 0,000--0,009), perchè con il 9,8\% di malati quasi nessuna probabilità raggiunge 0,5. Dopo il sottocampionamento ne riconosce 62,6\% (57,9--67,1). A sensibilità complessiva fissata, però, il vantaggio scompare (Figura~\ref{fig:bilanciamento}B). Senza correzionei modelli trovano fra 54 e 67 dei 71 casi gravi, con le sei tecniche principali fra 63 e 68. La Random Forest guadagna al massimo 3 casi, con pesi di classe, sovracampionamento o SMOTE-NC~\cite{chawla_smote_2002} per livello. Nel confronto appaiato sugli stessi soggetti la p corretta per confronti multipli vale 1 in tutti i 24 casi.
+Alla soglia di 0,5 il bilanciamento appare efficace. Senza correzione la Random Forest non riconosce alcun positivo (sensibilità 0,000, IC 0,000--0,009), perché con il 9,8\% di malati quasi nessuna probabilità raggiunge 0,5. Dopo il sottocampionamento ne riconosce il 62,6\% (57,9--67,1). A sensibilità complessiva fissata, però, il vantaggio scompare (Figura~\ref{fig:bilanciamento}B). Senza correzione i modelli trovano fra 64 e 67 dei 71 casi gravi, con le sei tecniche principali fra 63 e 68. La Random Forest guadagna al massimo 3 casi, con pesi di classe, sovracampionamento o SMOTE-NC~\cite{chawla_smote_2002} per livello. Nel confronto appaiato sugli stessi soggetti la p corretta per confronti multipli vale 1 in tutti i 24 casi.
 
 L'apparente vantaggio nasce in realtà da una probabilità sovrastimata (Figura~\ref{fig:bilanciamento}C). Con il sottocampionamento la Random Forest assegna in media una probabilità di 0,466, quasi cinque volte la prevalenza, e il Brier score~\cite{van_calster_evaluation_2025} sale da 0,083 a 0,222. Van den Goorbergh e colleghi avevano descritto lo stesso effetto nella regressione logistica~\cite{van_den_goorbergh_harm_2022}. Qui compare anche negli insiemi di alberi. La ricalibrazione di Platt~\cite{platt_probabilities_2000} riporta il Brier a 0,083, il valore di partenza. Le varianti con CTGAN~\cite{xu_modeling_2019} peggiorano anche la discriminazione, con AUROC fra 0,569 e 0,669 contro i valori fra 0,675 e 0,703 dei modelli senza correzione. Spostare la soglia dà lo stesso equilibrio fra sensibilità e specificità e lascia intatti i dati~\cite{van_den_goorbergh_harm_2022}.
 
@@ -1202,9 +1217,9 @@ La regola R-a riassume i fattori di rischio per cui le linee guida raccomandano 
 
 \section{Utilità clinica e confronto con la pratica}
 
-Per capire se il modello migliora la decisione su chi mandare all'esame la discriminazione da sola non basta~\cite{van_calster_evaluation_2025}. Per misurarlo si usano due strumenti. Il net benefit~\cite{van_calster_evaluation_2025} confronta il modello con le due strategie estreme, esaminare tutti o nessuno, e pesa ogni esame inutile secondo la soglia di probabilità scelta da chi decide. Il confronto a parità di esami conta invece i positivi trovati in più rispetto alle regole in uso.
+Per capire se il modello migliora la decisione su chi mandare all'esame la discriminazione da sola non basta~\cite{van_calster_evaluation_2025}. Per misurarlo si usano due strumenti. Il \texttt{net benefit}~\cite{van_calster_evaluation_2025} confronta il modello con le due strategie estreme, esaminare tutti o nessuno, e pesa ogni esame inutile secondo la soglia di probabilità scelta da chi decide. Il confronto a parità di esami conta invece i positivi trovati in più rispetto alle regole in uso.
 
-Sulle 37 soglie fra 0,02 e 0,20 la Random Forest~\cite{breiman_random_2001} supera entrambe le strategie in 36 casi, fra 0,020 e 0,040 e fra 0,050 e 0,200. Solo a 0,045 esaminare tutti non è peggio. Gli altri tre modelli prevalgono su un numero di soglie compreso fra 31 e 34. Il vantaggio cresce con la soglia, e a 0,20 equivale a una riduzione netta di 55,5 esami inutili ogni 100 persone rispetto a esaminare tutti. Il net benefit è riportato in forma descrittiva, senza intervalli.
+Sulle 37 soglie fra 0,02 e 0,20 la Random Forest~\cite{breiman_random_2001} supera entrambe le strategie in 36 casi, fra 0,020 e 0,040 e fra 0,050 e 0,200. Solo a 0,045 esaminare tutti non è peggio. Gli altri tre modelli prevalgono su un numero di soglie compreso fra 31 e 34. Il vantaggio cresce con la soglia, e a 0,20 equivale a una riduzione netta di 55,5 esami inutili ogni 100 persone rispetto a esaminare tutti. Il \texttt{net benefit} è riportato in forma descrittiva, senza intervalli.
 
 \begin{table}[H]
 	\centering
@@ -1238,9 +1253,9 @@ La divisione per diabete chiarisce dove il modello serve. Fra i diabetici la pre
 
 Il confronto con Bragg-Gresham e colleghi richiede il loro bersaglio e la loro popolazione, cioè la sola albuminuria negli adulti senza diabete~\cite{bragg-gresham_using_2025}. Alle due soglie la Random Forest trova una quota di casi più alta, ma esamina più persone. Una soglia di probabilità non si trasferisce da un modello all'altro, perché dipende dalla calibrazione e dalla prevalenza~\cite{van_calster_evaluation_2025}. A parità di casi trovati il confronto è sfavorevole, e per raggiungere la quota che il loro modello ottiene a 0,05 la Random Forest esamina il 72,0\% (70,6--73,3) dei non diabetici. Il loro modello finale, però, include fra gli ingressi l'eGFR ridotto, escluso qui per costruzione~\cite{bragg-gresham_using_2025}.
 
-Il confronto a parità di esami riproduce invece la scelta del medico. Agli stessi esami della regola R-a la Random Forest trova 120 positivi, la regola 98. Il guadagno è di 22 positivi (IC 95\% bootstrap da 6 a 38), il 22\% in più dei casi trovati dalla regola. Su 100 persone mandate all'esame, la regola trova 26 malati e il modello 32. Dei 64 positivi trovati da uno solo dei due, 43 li trova il modello e 21 la regola, e il test esatto su questi soggetti dà p = 0,008. Con dieci semi casuali diversi il guadagno resta fra 18 e 25 positivi.
+Il confronto a parità di esami riproduce invece la scelta del medico. Agli stessi esami della regola R-a la Random Forest trova 120 positivi, la regola 98. Il guadagno è di 22 positivi (IC 95\% bootstrap da 6 a 38), il 22\% in più dei casi trovati dalla regola. Su 100 persone mandate all'esame, la regola trova 26 malati e il modello 32. Dei 64 positivi trovati da uno solo dei due, 43 li trova il modello e 21 la regola, e il test esatto su questi soggetti dà p = 0,008. Riaddestrata con dieci semi casuali diversi, sugli stessi fold e con gli stessi iperparametri, la Random Forest mantiene un guadagno fra 18 e 25 positivi.
 
-I 43 casi trovati solo dal modello, per costruzione, non hanno diabete nè ipertensione noti. Rispetti ai 21 trovati solo dalla regola sono più anziani, con un'età mediana di 64 anni contro 47. Hanno anche più spesso una filtrazione ridotta (37\% contro 19\%) o un livello KDIGO alto o molto alto (28\% contro 14\%), differenze descrittive su gruppi piccoli. Il modello quindi non aggiunge casi lievi. Porta ll'esame persone più anziane, oggi escluse dalla regola, con una malattia più avanzata. Fra i non diabetici trova 61 positivi contro 30, fra i 50 e 64 anni 46 contro 40, dai 65 anni in su 34 contro 16. Sotto i 50 anni ne trova invece 2 in meno, 40 contro 42 (21 casi su 22 restano tali anche correggendo per la massa muscolare).
+I 43 casi trovati solo dal modello, per costruzione, non hanno diabete nè ipertensione noti. Rispetti ai 21 trovati solo dalla regola sono più anziani, con un'età mediana di 64 anni contro 47. Hanno anche più spesso una filtrazione ridotta (37\% contro 19\%) o un livello KDIGO alto o molto alto (28\% contro 14\%), differenze descrittive su gruppi piccoli. Il modello quindi non aggiunge casi lievi. Porta ll'esame persone più anziane, oggi escluse dalla regola, con una malattia più avanzata. Fra i non diabetici trova 61 positivi contro 30, fra i 50 e 64 anni 46 contro 40, dai 65 anni in su 34 contro 16. Sotto i 50 anni ne trova invece 2 in meno, 40 contro 42.
 
 \begin{figure}[H]
 	\centering
@@ -1249,7 +1264,7 @@ I 43 casi trovati solo dal modello, per costruzione, non hanno diabete nè ipert
 	\label{fig:parita}
 \end{figure}
 
-La Figura~\ref{fig:parita} confronta la Random Forest con regole e modelli più semplici. La sola età, con i più anziani esaminati per primi, trova 16 positivi in meno della regola (da $-$40 a +5). Pesare in un modello le informazioni della regola, più età e sesso, recupera dunque circa metà del guadagno, e il resto viene dalle altre variabili di routine. Quando la regola comprende anche chi ha almeno 60 anni, i suoi positivi salgono a 164. Il vantaggio scende allora a 10 positivi per la Random Forest (da $-$6 a +27) e a 4 per la logistica (da $-$1 a +10), con intervalli che comprendono lo zero. Con la regola R-b, che aggiunge la pressione misurata, i positivi della regola sono 162. La Random Forest ne trova 41 in più (da 21 a 62), il 25\% in più.
+La Figura~\ref{fig:parita} confronta la Random Forest con regole e modelli più semplici. La sola età, con i più anziani esaminati per primi, trova 16 positivi in meno della regola (da $-$40 a +5). Una logistica con le informazioni della regola più età e sesso trova 12 positivi in più (da 0 a +24): recupera circa metà del guadagno, e il resto viene dalle altre variabili di routine. Quando la regola comprende anche chi ha almeno 60 anni, i suoi positivi salgono a 164. Il vantaggio scende allora a 10 positivi per la Random Forest (da $-$6 a +27) e a 4 per la logistica (da $-$1 a +10), con intervalli che comprendono lo zero. Con la regola R-b, che aggiunge la pressione misurata, i positivi della regola sono 162. La Random Forest ne trova 41 in più (da 21 a 62), il 25\% in più.
 
 Nella coorte di sviluppo queste stime non sono cieche. La Random Forest è stata scelta dopo aver confrontato con la stessa regola, sugli stessi soggetti, 71 modelli già salvati. Il vantaggio però non dipende dal solo modello scelto. Dei 71 modelli, 63 trovano più positivi della regola R-a, con una mediana di 114 (da 66 a 127). In 32 l'intervallo è tutto sopra lo zero, in 5 tutto sotto. Una conferma indipendente richiede comunque una coorte che non abbia partecipato alla scelta~\cite{ramspek_external_2021}.
 
@@ -1295,7 +1310,7 @@ Anche le analisi di questa sezione sono predittive. NHANES offre al progetto le 
 
 La regola trova 4.300 positivi, la Random Forest 4.710 (Figura~\ref{fig:nhanes-parita}A). Il guadagno è di 410 positivi (IC 95\% bootstrap da 351 a 469), il 9,5\% in più, e soddisfa il criterio fissato prima del calcolo. Su 100 persone mandate all'esame la regola trova 31 malati, il modello 34. Dei 984 positivi trovati da uno solo dei due, 697 li trova il modello e 287 la regola, e il test esatto su questi soggetti dà $p < 10^{-39}$. Il guadagno relativo è minore che nella coorte di sviluppo, ma poggia su un campione quasi otto volte più grande e su un modello che non ha partecipato ad alcuna scelta.
 
-In NHANES sale invece la discriminazione del modello. Con le stesse 14 variabili l'AUROC passa da 0,690 (IC 95\% di DeLong~\cite{delong_comparing_1988} 0,662--0,719) nella coorte di sviluppo a 0,790 (0,783--0,796) in NHANES. Il modello non diventa migliore; cambia la popolazione. In NHANES il 45,1\% dei positivi ha una filtrazione ridotta, contro il 14,8\% della coorte di sviluppo, e la filtrazione ridotta è il criterio che i dati di routine riconoscono meglio. Le probabilità, invece, sottostimano il rischio: la media stimata è 14,6\%, sotto la prevalenza osservata. Il confronto a parità di esami dipende solo dall'ordinamento e non ne risente, ma un uso del rischio assoluto richiederebbe una ricalibrazione.
+In NHANES sale invece la discriminazione del modello. Con le stesse 14 variabili l'AUROC passa da 0,690 (IC 95\% di DeLong~\cite{delong_comparing_1988} 0,662--0,719) nella coorte di sviluppo a 0,790 (0,783--0,796) in NHANES. Il modello non diventa migliore; cambia la popolazione. In NHANES il 45,1\% dei positivi ha una filtrazione ridotta, contro il 14,8\% della coorte di sviluppo, e la filtrazione ridotta è il criterio che i dati di routine riconoscono meglio. Le probabilità, invece, sottostimano il rischio: la media stimata è 14,6\%, sotto la prevalenza osservata del 17,6\%. Il confronto a parità di esami dipende solo dall'ordinamento e non ne risente, ma un uso del rischio assoluto richiederebbe una ricalibrazione.
 
 I casi aggiunti non sono casi lievi. Fra i positivi trovati solo dal modello il 43,6\% ha una filtrazione ridotta, contro il 33,8\% di quelli trovati solo dalla regola (Figura~\ref{fig:nhanes-parita}B). Sono anche più anziani, con un'età mediana di 73 anni contro 52.
 
@@ -1303,7 +1318,7 @@ Resta da capire se questi casi in più abbiano un peso clinico, e il collegament
 
 \subsection{Modello per la filtrazione ridotta}
 
-L'analisi primaria su questo bersaglio dà esito negativo. XGBoost~\cite{chen_xgboost_2016} perde 0,053 di AUROC rispetto a SCORED~\cite{bang_screening_2007} (IC 95\% di DeLong da $-$0,059 a $-$0,047, $p < 0{,}001$), mentre la Random Forest e la logistica sulle 14 variabili restano entro 0,005 dal punteggio di riferimento. Con così pochi positivi nel training un modello flessibile si adatta troppo ai casi visti, e il vantaggio non si trasporta. Il guadagno viene dal modello più semplice.
+L'analisi primaria su questo bersaglio dà esito negativo. XGBoost~\cite{chen_xgboost_2016} (0,832) perde 0,053 di AUROC rispetto a SCORED~\cite{bang_screening_2007} (0,886; IC 95\% di DeLong da $-$0,059 a $-$0,047, $p < 0{,}001$), mentre la Random Forest e la logistica sulle 14 variabili restano entro 0,005 dal punteggio di riferimento. Con così pochi positivi nel training un modello flessibile si adatta troppo ai casi visti, e il vantaggio non si trasporta. Il guadagno viene dal modello più semplice.
 
 \begin{figure}[H]
 	\centering
@@ -1312,7 +1327,7 @@ L'analisi primaria su questo bersaglio dà esito negativo. XGBoost~\cite{chen_xg
 	\label{fig:filtrazione}
 \end{figure}
 
-Aggiungere l'acido urico ai cinque predittori di SCORED porta l'AUROC a 0,914 (0,909--0,919), con un guadagno di 0,028 (da 0,024 a 0,033, $p < 0{,}001$). Il vantaggio non è un effetto dell'età. Rispetto a un modello con età e sesso, l'acido urico aggiunge 0,032 (da 0,027 a 0,037), e il guadagno su SCORED resta in entrambe le fasce d'età (Figura~\ref{fig:filtrazione}A). La scelta dell'acido urico è avvenuta sulla coorte di sviluppo, e i coefficienti non sono ristimati su NHANES.
+Aggiungere l'acido urico ai cinque predittori di SCORED (0,886) porta l'AUROC a 0,914 (0,909--0,919), con un guadagno di 0,028 (da 0,024 a 0,033, $p < 0{,}001$). Il vantaggio non è un effetto dell'età. Rispetto a un modello con età e sesso, l'acido urico aggiunge 0,032 (da 0,027 a 0,037), e il guadagno su SCORED resta in entrambe le fasce d'età (Figura~\ref{fig:filtrazione}A). La scelta dell'acido urico è avvenuta sulla coorte di sviluppo, e i coefficienti non sono ristimati su NHANES.
 
 In termini di casi trovati il guadagno è concreto (Figura~\ref{fig:filtrazione}B). Esaminando il 5\% di NHANES con il punteggio più alto, SCORED con l'acido urico trova 1.076 persone con filtrazione ridotta e SCORED 841, cioè 235 in più (IC 95\% bootstrap da 180 a 294). Su 100 persone esaminate ne trova 62 invece di 49. Al 10\% il guadagno è di 236 casi (da 180 a 290), al 20\% di 175 (da 135 a 219), mentre XGBoost ne trova meno di SCORED a tutte e tre le quote. Sull'albuminuria il guadagno quasi scompare, con 0,005 di AUROC e 8 casi in più al 5\% (da $-$25 a +38). La filtrazione ridotta lascia quindi nel sangue tracce che si trasportano da una popolazione all'altra, e un punteggio semplice con l'acido urico le coglie meglio del riferimento della letteratura. Entrambi i risultati principali reggono così fuori dalla coorte in cui sono nati.
 
@@ -1324,7 +1339,7 @@ L'analisi è esplicativa. Secondo i valori SHAP~\cite{lundberg_unified_2017}, la
 
 \subsection{Verifiche sulla pipeline e sull'etichetta}
 
-Nel controllo positivo, esplicativo, l'albumina urinaria fra i predittori porta l'AUROC di XGBoost da 0,696 (IC 95\% di DeLong~\cite{delong_comparing_1988} 0,668--0,724) a 0,933 (0,917--0,949), e la pipeline riconosce quindi un segnale quando c'è. Le verifiche predittive confermano il resto. Senza le sette variabili alterate dalla malattia renale l'AUROC dei quattro modelli cambia non significativamente. Con l'altra unità possibile dell'ACR, che porta la soglia a 53 nei dati, la Random Forest ottiene 0,706 (0,673--0,738). Dal 60 al 100\% del training l'AUROC media sale da 0,694 a 0,700 nella logistica penalizzata e da 0,690 a 0,698 in XGBoost. Più dati della stessa popolazione cambierebbero poco.
+Nel controllo positivo, esplicativo, l'albumina urinaria fra i predittori porta l'AUROC di XGBoost da 0,696 (IC 95\% di DeLong~\cite{delong_comparing_1988} 0,668--0,724) a 0,933 (0,917--0,949), e la pipeline riconosce quindi un segnale quando c'è. Le verifiche predittive confermano il resto. Senza le sette variabili alterate dalla malattia renale l'AUROC dei quattro modelli cambia non significativamente. Con l'altra unità possibile dell'ACR, che porta la soglia a 53 nei dati, la Random Forest ottiene 0,706 (0,673--0,738). Dal 20 al 60\% del training l'AUROC media sale da 0,665 a 0,694 nella logistica penalizzata e da 0,661 a 0,690 in XGBoost; dal 60 al 100\% soltanto fino a 0,700 e 0,698. Più dati della stessa popolazione cambierebbero poco.
 
 \subsection{Verifiche sul segnale appreso}
 
@@ -1339,11 +1354,61 @@ In NHANES la mortalità cresce con l'ACR senza salti~\cite{matsushita_associatio
 	\label{fig:sotto-soglia}
 \end{figure}
 
-Il punteggio non supervisionato intercetta questo rischio graduale già prima della soglia clinica. Fra i 28.433 soggetti di NHANES classificati come sani da KDIGO, a parità di età e sesso il punteggio cresce di 0,092 deviazioni standard (IC 95\% 0,080--0,104) per ogni raddoppio dell'ACR. A ogni deviazione standard in più, il rischio di morte cardiovascolare sale del 38\% (HR 1,38; 1,20--1,58) — e del 28\% anche a parità di ACR (HR 1,28; 1,12--1,47) — mentre resta nullo per le morti accidentali (Figura~\ref{fig:sotto-soglia}B). Senza aver mai visto né etichetta né soglie, l'algoritmo riconosce quindi un danno progressivo già sotto la soglia KDIGO.
+Il punteggio non supervisionato intercetta questo rischio graduale già prima della soglia clinica. Fra i 28.433 soggetti di NHANES classificati come sani da KDIGO, a parità di età e sesso il punteggio cresce di 0,092 deviazioni standard (IC 95\% 0,080--0,104) per ogni raddoppio dell'ACR. A ogni deviazione standard in più, il rischio di morte cardiovascolare sale del 38\% (HR 1,38; 1,20--1,58) — e del 28\% anche a parità di ACR (HR 1,28; 1,12--1,47), mentre per le morti accidentali l'associazione non è significativa (HR 1,08; 0,82--1,42) (Figura~\ref{fig:sotto-soglia}B). Senza aver mai visto né etichetta né soglie, l'algoritmo assegna quindi un rischio più alto a chi, sotto la soglia KDIGO, ha più albuminuria. Poiché il punteggio combina fattori di rischio cardiovascolare noti, questo rischio è cardiometabolico e non specificamente renale.
 
 \chapter{Conclusioni e sviluppi futuri}
 
-\chapter*{Ringraziamenti}
+Questo capitolo raccoglie i contributi del lavoro, i limiti entro cui valgono e le direzioni da seguire.
+
+\section{Contributi}
+
+Senza esami renali i dati di routine riconoscono la malattia entro un limite che dipende dall'etichetta, non dal modello. La filtrazione ridotta si riconosce bene, con un'AUROC fino a 0,837, mentre l'albuminuria non va oltre 0,685, e il bersaglio composito segue la seconda perché ne è dominato. Nessuno dei candidati esplorativi supera la Random Forest~\cite{breiman_random_2001} secondo la regola fissata prima, e sull'insieme di test la sua AUROC di 0,743 conferma la validazione incrociata. Un miglioramento va quindi cercato in un dato diverso, non in un algoritmo più complesso.
+
+Tutti i modelli, seppur alcuni allenati su un'etichetta binaria, rispettano la gravità clinica. In tutti i modelli la probabilità media cresce a ogni livello KDIGO, e fino a sette coppie su dieci di persone di livello diverso sono ordinate come nella stratificazione clinica. Il kappa pesato~\cite{cohen_weighted_1968}, però, non supera 0,23. Il modello mette in ordine i livelli, ma non li ricostruisce.
+
+I modelli non supervisionati non ritrovano KDIGO. Raggruppano i soggetti per sesso ed età, e con gli esami renali fra i dati il punteggio arriva a un'AUROC di 0,706 sullo split senza leakage, contro 0,997 della Random Forest allenata con l'etichetta sugli stessi ingressi. L'informazione per ricostruire la definizione c'è, ma senza l'etichetta l'algoritmo non sa quali variabili contino. Sulle sole variabili ammesse trova tanti positivi quanti la regola delle linee guida, senza mai aver visto un caso. È interessante però vedere come fra i sani si comporta in maniera diversa da KDIGO trovando malati al di sotto della soglia di albuminuria imposta da quest'ultima. Infatti nel modello ogni deviazione standard in più rispetto al punteggio corrisponde a un rischio di morte cardiovascolare 1,38 volte maggiore, non significativo invece per le morti accidentali. L'algoritmo coglie così un rischio continuo, coerente con quello descritto da Matsushita e colleghi~\cite{matsushita_association_2010}, che la soglia clinica imposta da KDIGO non separa.
+
+A parità di esami il modello trova più malati della regola basata su diabete e ipertensione noti: individua 22 positivi in più (IC 95\% da 6 a 38). Il guadagno non dipende dalla massa muscolare. Al denominatore dell'ACR c'è la creatinina urinaria, che è più bassa in chi ha meno muscoli, come le persone anziane che il modello tende a privilegiare. In loro l'ACR può superare 30 mg/g anche senza danno renale. Con la creatinina urinaria fissata al valore mediano del campione, il modello trova ancora 21 positivi in più della regola sui 22 iniziali. I casi aggiunti non sono lievi. Sono persone più anziane, oggi escluse dalla regola, con più spesso una filtrazione ridotta o un livello KDIGO alto.
+
+Il vantaggio regge anche fuori dalla coorte in cui è nato. Applicata senza riaddestramento a 34.494 adulti statunitensi, la Random Forest trova 410 positivi in più della regola (da 351 a 469). A parità di etù e sesso questi casi hanno un rischio di morte compatibile con quello dei casi che la regola già individua (HR 0,92; IC 95\% 0,65--1,30), e non sono quindi diagnosi marginali. Sulla filtrazione ridotta, invece, il guadagno viene dal modello più semplice. L'acido urico aggiunto ai cinque predittori di SCORED~\cite{bang_screening_2007} porta l'AUROC da 0,886 a 0,914, mentre XGBoost~\cite{chen_xgboost_2016}, più flessibile, perde terreno nel trasporto.
+
+Sul piano del metodo il lavoro mostra che il vantaggio del bilanciamento è apparente. Alla soglia di 0,5 le tecniche sembrano efficaci, ma a sensibilità complessiva fissata nessuna trova più casi gravi, con $p$ corretta pari a 1 in tutti i 24 confronti. Con il sottocampionamento il Brier score~\cite{van_calster_evaluation_2025} sale da 0,083 a 0,222. Van den Goorbergh e colleghi avevano descritto lo stesso effetto nella regressione logistica~\cite{van_den_goorbergh_harm_2022}, e qui compare anche negli insiemi di alberi.
+
+Il lavoro non compete sull'AUROC con i modelli che usano gli esami renali, nè sostituisce l'esame delle urine. Consegna una valutazione priva di \textit{leakage}~\cite{kapoor_leakage_2023}, un confronto diretto con la regola che il medico applica oggi e una verifica su una popolazione mai vista, consultabile anche nel prototipo interattivo. Il contributo è di metodo. Stabilisce che cosa i dati di routine possono dire alla malattia renale tramite machine learning, quanto ne guadagna la pratica e fin dove si trasferisce il risultato.
+
+\section{Limiti}
+
+I limiti che seguono delimitano il campo di validità dei risultati.
+
+L'etichetta deriva da una sola rilevazione per soggetto. KDIGO richiede invece che l'alterazione persista per almeno tre mesi~\cite{stevens_kdigo_2024}, e qui la persistenza non è verificabile. Le unità dell'albumina e della creatinina urinarie non sono documentate. La prevalenza dei positivi varia fra il 4,5\% e il 24,5\% nelle 39 giornate di raccolta, e la quota di ACR oltre 30~mg/g cresce nelle giornate con creatinina urinaria più bassa. Con l'altra unità possibile la Random Forest~\cite{breiman_random_2001} ottiene un'AUROC di 0,706, praticamente uguale allo 0,703 di partenza, e con l'ACR riportato alla creatinina urinaria mediana restano 21 dei 22 casi aggiunti.
+
+I dati provengono da un solo reparto e da una sola minoranza etnica~\cite{li_bimodal_2026,jiang_jinuo_2016}. La validazione incrociata non separa le giornate di raccolta, e l'insieme di test proviene dalla stessa coorte e dallo stesso periodo. Per questo la trasferibilità è stata misurata su NHANES, con modelli applicati senza ristimare alcun parametro~\cite{ramspek_external_2021}.
+
+Con 71 casi gravi nel training e 23 nel test, e una sola partizione a cinque fold, emergono soltanto differenze grandi. Il guadagno di 22 casi sualla regola delle linee guida non è inoltre una stima cieca. La Random Forest è stata scelta dopo averne confrontati svariati (71) con la stessa regola. Il vantaggio non dipende però solo dal modello scelto, perché 63 dei 71 modelli superano la regola. Il \texttt{net benefit}, infine, è riportato senza intervalli.
+
+Sulla popolazione esterna il modello usa le sole 14 variabili comuni, e diabete e ipertensione sono riferiti dal partecipante. La regola delle linee guida vi esamina il 40,0\% dei soggetti, contro l'8,7\% della coorte di sviluppo. Le probabilità trasportate sottostimano il rischio, con una media del 14,6\% contro una prevalenza del 17,6\%. Le analisi non sono pesate e descrivono il campione, non la popolazione statunitense. Il confronto a parità di esami dipenmde solo dall'ordinamento e non risente della sottostima.
+
+L'analisi della mortalità è stata decisa dopo i risultati principali, con la regola di lettura fissata prima del calcolo. Il punteggio non supervisionato combina fattori di rischio cardiovascolare noti. Aggiustata per età, sesso e ACR, la sua associazione con la morte cardiovascolare non dimostra quindi un rischio indipendente da quei fattori, e resta un'associazione osservazionale.
+
+Il modello, infine, non sostituisce l'esame renale. Dal sangue si colgono i fattori di rischio dell'albuminuria, non l'albuminuria stessa, e più dati dello stesso tipo cambierebbero poco. Dal 60 al 100\% del training l'AUROC della logistica penalizzata sale soltanto da 0,694 a 0,700.
+
+\section{Sviluppi futuri}
+
+Ogni limite indica una direzione di lavoro. Le prime riguardano i dati e il protocollo, l'ultima l'uso del modello nella pratica. 
+
+Una coorte con due misure dell'ACR a distanza di almeno tre mesi, e con unità documentate, darebbe un'etichetta conforme alla definizione KDIGO~\cite{stevens_kdigo_2024}. Lo scopo non è alzare le prestazioni ma separare l'albuminuria persistente da quella transitoria.
+
+Sui dati attuali si può già escludere una giornata di raccolta per volta, con 39 stime invece di cinque. Lo schema misurerebbe quanto della prestazione dipende dal lotto di raccolta. Una seconda coorte ospedaliera, di un altro centro di un'altra popolazione, permetterebbe poi la validazione esterna con un addestramento su base più ampia.
+
+In NHANES il confronto a parità di esami è stato confermato con le sole 14 variabili comuni. Resta da confermare il modello completo, con le 74 variabili, su una coorte che non abbia partecipato alla sua scelta~\cite{ramspek_external_2021}, con modello, regola e criterio di lettura fissati prima di vedere i dati. Una validazione incrociata ripetuta con più semi e intervalli bootstrap per il \texttt{net benefit} renderebbero più stabili i confronti fra modelli.
+
+Su una popolazione con le stesse variabili in ingresso il trasporto potrebbe usare il modello completo. Prima di leggere le probabilità come rischio assoluto servirebbe una ricalibrazione dell'intercetta sulla popolazione di destinazione, che corregge la sottostima e lascia intatto l'ordinamento. Con i pesi campionari, inoltre, le stime descriverebbero la popolazione statunitense e non solo il campione.
+
+Aggiustare l'associazione per un punteggio di rischio cardiovascolare consolidato direbbe se il punteggio non supervisionato aggiunge l'informazione ai fattori già noti. Una coorte con misure renali ripetute permetterebbe poi di studiare la comparsa della malattia fra i sani KDIGO, al posto della sola mortalità.
+
+Lo schema di valutazione, inoltre, non dipende dalla malattia renale. Escludere dagli ingressi gli esami che definiscono la diagnosi~\cite{kapoor_leakage_2023}, fissare le regole di lettura prima del calcolo, confrontare il modello con la regola clinica a parità di esami e verificarlo su una popolazione esterna~\cite{ramspek_external_2021} sono passaggi che si possono ripetere per altre condizioni diagnosticate con un esame dedicato. Applicarli ad altre diagnosi direbbe se il limite trovato qui, per cui dal sangue si colgono i fattori di rischio e non il danno, riguarda i dati di routine in generale o la sola albuminuria.
+
+Il modello non sostituisce l'esame renale, ma potrebbe aiutare a decidere chi mandare all'esame, soprattutto fra i non diabetici, per i quali le linee guida non prevedono uno screening sistematico~\cite{bragg-gresham_using_2025}. Il prototipo interattivo, che oggi mostra solo risultati aggregati, potrebbe diventare lo strumento per questa scelta, dopo una ricalibrazione e una verifica prospettica. Una verifica di questo tipo misurerebbe anche se, nella pratica, la scelta guidata dal modello anticipa la diagnosi rispetto alla regola attuale.
 \addcontentsline{toc}{chapter}{Ringraziamenti}
 \clearpage
 \cleardoublepage
