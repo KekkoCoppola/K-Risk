@@ -1,4 +1,4 @@
-"""Figure della fase E: richieste dei relatori (analisi post-hoc, esplorativa).
+"""Figure della fase E: modelli aggiuntivi (analisi post-hoc, esplorativa).
 
 Richiede le tabelle di `python -m src.models.phase_e --evaluate` (analytics/phase_e/). Il test set
 non viene letto.

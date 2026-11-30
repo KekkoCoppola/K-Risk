@@ -21,8 +21,8 @@ progetto. L'insieme di test non viene letto. In uscita ci sono solo statistiche 
 
 ### Domanda
 
-I relatori hanno chiesto che il modello impari da solo, senza etichetta, senza formula KDIGO e
-senza soglie, cosa distingue i malati, e che il risultato venga poi confrontato con KDIGO. Il
+La domanda è se un modello possa imparare da solo, senza etichetta, senza formula KDIGO e
+senza soglie, cosa distingue i malati, e come il risultato si confronti con KDIGO. Il
 filone risponde con tre esperimenti da non mescolare:
 
 | Esperimento | Tipo | Ingressi | Etichetta | Domanda |

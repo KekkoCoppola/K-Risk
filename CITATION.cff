@@ -3,12 +3,13 @@ message: "Se utilizzi questo software o la pipeline della tesi, cita sia questo 
 type: software
 title: "K-Risk: screening dei marcatori di malattia renale cronica senza esami renali"
 abstract: >-
-  Pipeline di machine learning riproducibile che stima, da dati di screening metabolico
-  e senza esami renali, la presenza di marcatori di malattia renale cronica secondo i criteri
-  KDIGO (ACR >= 30 mg/g oppure eGFR CKD-EPI 2021 < 60 ml/min/1,73 m2). Le stime sono
-  confrontate con la stratificazione clinica KDIGO e con tecniche di data augmentation
-  per classi sbilanciate (undersampling, oversampling, SMOTE, CTGAN). Progetto di tesi
-  di laurea triennale.
+  Pipeline di machine learning riproducibile che stima, da esami del sangue e dati di
+  routine e senza esami renali, la presenza di marcatori di malattia renale cronica secondo
+  i criteri KDIGO (ACR >= 30 mg/g oppure eGFR CKD-EPI 2021 < 60 ml/min/1,73 m2). Comprende
+  cross-validation annidata, confronto delle tecniche di bilanciamento delle classi,
+  apprendimento non supervisionato confrontato con KDIGO, validazione esterna senza
+  riaddestramento su 34.494 adulti NHANES e analisi della mortalità. Progetto di tesi di
+  laurea triennale in Informatica (Università degli Studi di Salerno).
 authors:
   - family-names: "Coppola"
     given-names: "Francesco"
@@ -21,18 +22,28 @@ keywords:
   - machine learning
   - clinical prediction model
   - class imbalance
-  - data augmentation
   - missing data imputation
-version: 0.2.0
-date-released: 2026-09-18
+  - unsupervised learning
+  - external validation
+  - NHANES
+version: 3.0.0
+date-released: 2026-11-30
 references:
   - type: article
     title: "A bimodal dataset for diabetes research"
     authors:
       - family-names: "Li"
         given-names: "Jiandun"
+      - family-names: "Zheng"
+        given-names: "Huiyao"
+      - family-names: "Zhou"
+        given-names: "Yabin"
+      - family-names: "Jiang"
+        given-names: "Fusong"
     journal: "Scientific Data"
     volume: 13
+    issue: 1
+    start: 652
     year: 2026
     doi: "10.1038/s41597-026-06923-y"
     url: "https://doi.org/10.1038/s41597-026-06923-y"

@@ -7,12 +7,6 @@ __pycache__/
 # Ambienti virtuali
 venv/
 .venv/
-env/
-ENV/
-
-# Checkpoint dei notebook Jupyter
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/*
 
 # Dati e dataset
 # data/raw: dataset originale incluso nel repository (CC BY 4.0, fonte in data/README.md)
@@ -23,20 +17,8 @@ data/raw/*
 data/processed/*
 data/augmented/*
 
-# Checkpoint e pesi dei modelli
-models/*.pt
-models/*.pth
-models/*.onnx
-models/*.pkl
-models/**/*.joblib
-models/*.h5
-
-# Log e tracciamento degli esperimenti
-logs/
-wandb/
-mlruns/
-outputs/
-results/figures/
+# Modelli addestrati salvati in locale (rigenerabili con gli script di src/models/)
+models/
 
 # File di sistema e dell'IDE
 .DS_Store
@@ -44,7 +26,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-#Paper da studiare
+# Copie locali degli articoli scientifici
 papers/*
 # valori SHAP per le figure (rigenerabili con python -m src.models.interpretation)
 analytics/phase_a/interpretation/*.npz
@@ -74,7 +56,7 @@ docs/thesis/main.run.xml
 !README_EN.md
 !data/README.md
 
-#Versioning della testi
+# PDF della tesi: versionato
 !main.pdf
 # analisi_impatto: versionati solo codice e risultati del filone post-hoc
 # (non supervisionato, confine AI/NHANES/mortalità, filtrazione, parità di testati, capitolo 4).

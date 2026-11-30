@@ -450,7 +450,7 @@ final_test:
   # criteri delle affermazioni (A)-(E)
   claims: {min_models: 3, diabetic_alert_rate: 0.90, utility_thresholds: [0.07, 0.10], naive_threshold: 0.5}
 
-# fase E: richieste dei relatori (29/09/2026). Analisi POST-HOC ed esplorativa, registrata qui PRIMA di
+# fase E: modelli aggiuntivi (29/09/2026). Analisi POST-HOC ed esplorativa, registrata qui PRIMA di
 # scrivere il codice e di calcolare. Il test set non viene letto (la conferma del 22/09/2026 resta
 # definitiva); stessi fold esterni e interni delle fasi A-D; uscite in una cartella propria.
 # Richieste: (1) provare più famiglie di modelli; (2) combinare ACR ed eGFR togliendo la soglia: i
