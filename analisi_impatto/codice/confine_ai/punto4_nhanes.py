@@ -9,7 +9,6 @@ Solo aggregati in uscita.
 """
 from pathlib import Path
 import importlib.util
-import shutil
 import sys
 
 import numpy as np
@@ -24,7 +23,6 @@ from sklearn.model_selection import StratifiedKFold
 ROOT = Path(__file__).resolve().parents[3]
 NH = ROOT / "data/external/nhanes"
 OUT = ROOT / "analisi_impatto/04_esperimenti/confine_ai/punto4"
-FIGDIR = ROOT / "analytics/soglia_ai/punto4"
 SEED = 42
 CICLI = {"D": 2005, "E": 2007, "F": 2009, "G": 2011, "H": 2013, "I": 2015, "J": 2017}
 
@@ -370,7 +368,6 @@ def figure(r4a, curve, r4b, r4c):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    FIGDIR.mkdir(parents=True, exist_ok=True)
     d, n_tot = load()
     print("NHANES righe totali", n_tot, "| analizzati", len(d), "| morti", int(d.morte.sum()),
           "| morti CV", int(d.morte_cv.sum()), "| follow-up mediano mesi", float(d.permth.median()))
@@ -385,8 +382,6 @@ def main():
                    "morti_cv": int(d.morte_cv.sum()), "followup_mediano_mesi": float(d.permth.median()),
                    "prevalenza_y": float(d.y.mean())}]).to_csv(OUT / "P4_campione.csv", index=False)
     figure(r4a, curve, r4b, r4c)
-    for f in OUT.glob("fig*.png"):
-        shutil.copy(f, FIGDIR / f.name)
     pd.set_option("display.width", 250)
     print(r4a.round(3).T.to_string())
     print(r4b.round(3).T.to_string())

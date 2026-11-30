@@ -6,7 +6,6 @@
 Piano fissato prima: analisi_impatto/04_esperimenti/confine_ai/piano_punto6.md
 """
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
@@ -31,7 +30,6 @@ from src.data import kidney  # noqa: E402
 from src.config import CONFIG  # noqa: E402
 
 OUT = ROOT / "analisi_impatto/04_esperimenti/confine_ai/punto6"
-FIGDIR = ROOT / "analytics/soglia_ai/punto6"
 B = 1000
 
 
@@ -214,14 +212,12 @@ def figura(a, b, cal):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    FIGDIR.mkdir(parents=True, exist_ok=True)
     a = analisi_6a()
     a.to_csv(OUT / "P6A_nonsupervisionato_vs_regola.csv", index=False)
     b, cal = analisi_6b()
     b.to_csv(OUT / "P6B_validazione_esterna.csv", index=False)
     cal.to_csv(OUT / "P6B_calibrazione_e_riferimenti.csv", index=False)
     figura(a, b, cal)
-    shutil.copy(OUT / "fig1_nonsup_e_validazione.png", FIGDIR / "fig1_nonsup_e_validazione.png")
     pd.set_option("display.width", 250)
     print(a.round(3).to_string(index=False))
     print(b.round(3).to_string(index=False))

@@ -4,7 +4,6 @@ altre cause censurate, aggiustato per età e sesso. Controllo negativo: incident
 Piano: analisi_impatto/04_esperimenti/confine_ai/piano_punto7.md, sezione 7c.
 """
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
@@ -20,7 +19,7 @@ sys.path.insert(0, str(HERE))
 import punto4_nhanes as p4  # noqa: E402
 import punto7_modello_sotto_30 as p7  # noqa: E402
 
-OUT, FIGDIR = p7.OUT, p7.FIGDIR
+OUT = p7.OUT
 CAUSE = {"Malattie renali (9)": [9], "Cuore (1)": [1], "Cerebrovascolari (5)": [5], "Diabete (7)": [7],
          "Tumori (2)": [2], "Incidenti (4) - controllo negativo": [4], "Tutte le cause": None}
 
@@ -68,7 +67,6 @@ def main():
     fig.tight_layout()
     fig.savefig(OUT / "fig2_cause_di_morte.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
-    shutil.copy(OUT / "fig2_cause_di_morte.png", FIGDIR / "fig2_cause_di_morte.png")
     pd.set_option("display.width", 250)
     print(t.round(3).to_string(index=False))
 

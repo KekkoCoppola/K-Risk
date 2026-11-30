@@ -6,7 +6,6 @@ Piano fissato prima: analisi_impatto/04_esperimenti/confine_ai/piano_punto3.md
 """
 from pathlib import Path
 import importlib.util
-import shutil
 import sys
 
 import numpy as np
@@ -27,7 +26,6 @@ p0 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p0)
 
 OUT = ROOT / "analisi_impatto/04_esperimenti/confine_ai/punto3"
-FIGDIR = ROOT / "analytics/soglia_ai/punto3"
 SEED = 42
 B = 1000
 MODELLI = {"Random Forest (Fase A)": "phase_a/main/random_forest", "TabPFN (Fase D)": "phase_d/tabpfn"}
@@ -58,7 +56,6 @@ def spine(ax):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    FIGDIR.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(ROOT / "data/processed/train.csv", low_memory=False)
     n = len(df)
     y = kidney.target(df).to_numpy()
@@ -222,9 +219,6 @@ def main():
     fig.tight_layout()
     fig.savefig(OUT / "fig3_sesso.png", dpi=200)
     plt.close(fig)
-
-    for f in OUT.glob("fig*.png"):
-        shutil.copy(f, FIGDIR / f.name)
 
     print(q31.round(3).to_string(index=False))
     print("diff donne-uomini", {k: round(v, 3) for k, v in diff_sesso.items()})

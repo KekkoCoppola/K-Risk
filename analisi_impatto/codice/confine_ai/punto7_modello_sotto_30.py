@@ -4,7 +4,6 @@ applicato a NHANES senza riaddestramento. Secondario: RF supervisionato trasport
 Piano fissato prima: analisi_impatto/04_esperimenti/confine_ai/piano_punto7.md
 """
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
@@ -22,7 +21,6 @@ import punto6_nonsup_e_validazione as p6  # noqa: E402
 
 ROOT, SEED = p4.ROOT, p4.SEED
 OUT = ROOT / "analisi_impatto/04_esperimenti/confine_ai/punto7"
-FIGDIR = ROOT / "analytics/soglia_ai/punto7"
 FASCE = [0, 5, 10, 15, 20, 25, 30, 60, 300, np.inf]
 NS = "non supervisionato (k-means, nessuna etichetta)"
 SUP = "supervisionato (Random Forest, confronto)"
@@ -52,7 +50,6 @@ def punteggi(d):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    FIGDIR.mkdir(parents=True, exist_ok=True)
     d, _ = p4.load()
     sc = punteggi(d)
     for k, v in sc.items():
@@ -130,7 +127,6 @@ def main():
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(OUT / "fig1_ai_sotto_30.png", dpi=200)
     plt.close(fig)
-    shutil.copy(OUT / "fig1_ai_sotto_30.png", FIGDIR / "fig1_ai_sotto_30.png")
 
     pd.set_option("display.width", 250)
     print(grad.round(4).to_string(index=False))

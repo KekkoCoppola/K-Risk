@@ -350,8 +350,8 @@ To address the committee's research inquiry (*"What does artificial intelligence
   3. **Split E (74 routine non-renal blood tests):** Yields a continuous risk score that mirrors progressive systemic cardiometabolic stress.
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto2/fig1_profilo_e_ai.png" width="48%" alt="Metabolic Profile and Emergence of Unsupervised AI Risk" />
-  <img src="analytics/soglia_ai/punto7/fig1_ai_sotto_30.png" width="48%" alt="AI Risk Trajectory Below the 30 mg/g Threshold" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto2/fig1_profilo_e_ai.png" width="48%" alt="Metabolic Profile and Emergence of Unsupervised AI Risk" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto7/fig1_ai_sotto_30.png" width="48%" alt="AI Risk Trajectory Below the 30 mg/g Threshold" />
 </p>
 
 #### Continuous Response Discovery Below the 30 mg/g Clinical Cutoff
@@ -360,7 +360,7 @@ In clinical guidelines, 30 mg/g uACR acts as an artificial binary step. Unsuperv
 - **No biological step at 30 mg/g:** The response curve exhibits no inflection or discontinuity at 30 mg/g. The AI demonstrates empirically that microvascular endothelial and podocyte stress progresses as an uninterrupted continuum.
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto2/fig3_punti_di_piega.png" width="55%" alt="Inflection Points and Metabolic Threshold Dynamics" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto2/fig3_punti_di_piega.png" width="55%" alt="Inflection Points and Metabolic Threshold Dynamics" />
 </p>
 
 ---
@@ -374,8 +374,8 @@ The geographic, ethnic, and epidemiological robustness of K-Risk was subjected t
 - **Field Diagnostic Gain:** At identical total urine test prescription volume, K-Risk identifies **410 additional diseased individuals** compared to the conventional rule of testing only diabetic or hypertensive patients (+410 cases, 95% CI: 351–469).
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto3/fig1_reni_o_muscoli.png" width="48%" alt="Renal Damage vs Muscle Mass Artifact" />
-  <img src="analytics/soglia_ai/punto3/fig2_piu22_muscoli.png" width="48%" alt="Diagnostic Gain with Lean-Mass Corrected Target" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto3/fig1_reni_o_muscoli.png" width="48%" alt="Renal Damage vs Muscle Mass Artifact" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto3/fig2_piu22_muscoli.png" width="48%" alt="Diagnostic Gain with Lean-Mass Corrected Target" />
 </p>
 
 #### Confutation of the Muscle Mass / Sarcopenia Hypothesis
@@ -390,8 +390,8 @@ Because uACR is the ratio of urinary albumin to urinary creatinine, an elevated 
 Linking the NHANES cohort with the CDC National Death Index (NDI), we evaluated the prospective ability of K-Risk to predict hard clinical survival endpoints (median follow-up: 9.2 years).
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto4/fig1_mortalita_lungo_acr.png" width="48%" alt="Cardiovascular Mortality Along the Albuminuria Gradient" />
-  <img src="analytics/soglia_ai/punto7/fig2_cause_di_morte.png" width="48%" alt="Etiology Specificity of Longitudinal Mortality" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto4/fig1_mortalita_lungo_acr.png" width="48%" alt="Cardiovascular Mortality Along the Albuminuria Gradient" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto7/fig2_cause_di_morte.png" width="48%" alt="Etiology Specificity of Longitudinal Mortality" />
 </p>
 
 #### Cox Proportional Hazards Model Findings:
@@ -409,7 +409,7 @@ Linking the NHANES cohort with the CDC National Death Index (NDI), we evaluated 
 Decomposing the composite KDIGO target into its constituent biological components yields critical insights:
 
 <p align="center">
-  <img src="analytics/benchmark_thesis/03_target_decomposition_eGFR_vs_all.png" width="65%" alt="Target Decomposition: eGFR vs uACR vs Composite KDIGO" />
+  <img src="docs/charts/03_target_decomposition_eGFR_vs_all.png" width="65%" alt="Target Decomposition: eGFR vs uACR vs Composite KDIGO" />
 </p>
 
 - **Reduced eGFR Target (< 60 ml/min):** Impaired filtration causes profound circulating metabolic retention. Machine learning models achieve **AUROC 0.841** on development data and **0.886–0.914** on NHANES.
@@ -484,7 +484,7 @@ A high-performance interactive research platform is deployed publicly on **GitHu
 📂 **Source Directory:** [`docs/index.html`](docs/index.html), [`docs/app.js`](docs/app.js), [`docs/data.js`](docs/data.js), [`docs/app.css`](docs/app.css)
 
 <p align="center">
-  <img src="analytics/benchmark_thesis/01_all_models_comprehensive_comparison.png" width="70%" alt="K-Risk Research Platform Overview" />
+  <img src="docs/charts/01_all_models_comprehensive_comparison.png" width="70%" alt="K-Risk Research Platform Overview" />
 </p>
 
 ### Platform Architecture & Features:
@@ -583,7 +583,6 @@ MetaRisk/
 │   ├── phase_d/               Information ceiling diagnostics, positive controls, advanced models
 │   ├── presentation/          High-resolution summary figures for presentation and defense
 │   ├── quality/               Decision Curve Analysis, net benefit, and cost curves
-│   ├── soglia_ai/             Unsupervised AI, continuous threshold, NHANES, and mortality figures
 │   └── test/                  Official test lockbox evaluation reports and checksums
 ├── configs/
 │   └── config.yaml            Single source of truth: paths, seed 42, thresholds, feature sets

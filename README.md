@@ -349,8 +349,8 @@ Per rispondere al quesito dei relatori (*"Cosa vede un'intelligenza artificiale 
   3. **Split E (Solo 74 ematochimici generici, zero renali):** genera un punteggio continuo che riflette il decadimento cardio-metabolico sistemico.
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto2/fig1_profilo_e_ai.png" width="48%" alt="Profilo Metabolico ed Emergenza del Rischio AI" />
-  <img src="analytics/soglia_ai/punto7/fig1_ai_sotto_30.png" width="48%" alt="Risposta dell'AI sotto la Soglia dei 30 mg/g" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto2/fig1_profilo_e_ai.png" width="48%" alt="Profilo Metabolico ed Emergenza del Rischio AI" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto7/fig1_ai_sotto_30.png" width="48%" alt="Risposta dell'AI sotto la Soglia dei 30 mg/g" />
 </p>
 
 #### La scoperta della risposta continua sotto i 30 mg/g
@@ -359,7 +359,7 @@ Nelle linee guida, l'ACR a 30 mg/g agisce come un interruttore binario. L'analis
 - **Nessuno scalino alla soglia:** Non esiste alcuna discontinuità a 30 mg/g. L'AI dimostra empiricamente che il danno microvascolare renale ed endoteliale è un continuum biologico progressivo.
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto2/fig3_punti_di_piega.png" width="55%" alt="Punti di Piega e Dinamica delle Soglie Metaboliche" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto2/fig3_punti_di_piega.png" width="55%" alt="Punti di Piega e Dinamica delle Soglie Metaboliche" />
 </p>
 
 ---
@@ -373,8 +373,8 @@ La trasferibilità geografica, etnica ed epidemiologica del modello K-Risk è st
 - **Guadagno clinico sul campo:** A parità di volume di esami delle urine richiesti, il modello K-Risk intercetta **410 individui malati in più** rispetto alla consueta regola empirica di inviare all'esame solo i soggetti ipertesi o diabetici (+410 casi, IC 95%: 351–469).
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto3/fig1_reni_o_muscoli.png" width="48%" alt="Danno Renale vs Massa Muscolare" />
-  <img src="analytics/soglia_ai/punto3/fig2_piu22_muscoli.png" width="48%" alt="Guadagno Diagnostico con Target Corretto" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto3/fig1_reni_o_muscoli.png" width="48%" alt="Danno Renale vs Massa Muscolare" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto3/fig2_piu22_muscoli.png" width="48%" alt="Guadagno Diagnostico con Target Corretto" />
 </p>
 
 #### Confutazione dell'obiezione della massa muscolare (Sarcopenia)
@@ -389,8 +389,8 @@ Poiché l'ACR è il rapporto tra albumina e creatinina urinaria, un aumento dell
 Collegando la coorte NHANES con il National Death Index (CDC NCHS), è stata verificata la capacità del modello di predire eventi clinici duri (*hard outcomes*) a lungo termine (follow-up mediano di 9,2 anni).
 
 <p align="center">
-  <img src="analytics/soglia_ai/punto4/fig1_mortalita_lungo_acr.png" width="48%" alt="Mortalita Cardiovascolare lungo il Gradiente ACR" />
-  <img src="analytics/soglia_ai/punto7/fig2_cause_di_morte.png" width="48%" alt="Specificita delle Cause di Morte" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto4/fig1_mortalita_lungo_acr.png" width="48%" alt="Mortalita Cardiovascolare lungo il Gradiente ACR" />
+  <img src="analisi_impatto/04_esperimenti/confine_ai/punto7/fig2_cause_di_morte.png" width="48%" alt="Specificita delle Cause di Morte" />
 </p>
 
 #### Risultati del modello di sopravvivenza di Cox:
@@ -408,7 +408,7 @@ Collegando la coorte NHANES con il National Death Index (CDC NCHS), è stata ver
 La scomposizione del target KDIGO nelle sue due componenti biologiche rivela un quadro illuminante:
 
 <p align="center">
-  <img src="analytics/benchmark_thesis/03_target_decomposition_eGFR_vs_all.png" width="65%" alt="Decomposizione Target: eGFR vs ACR vs Composito KDIGO" />
+  <img src="docs/charts/03_target_decomposition_eGFR_vs_all.png" width="65%" alt="Decomposizione Target: eGFR vs ACR vs Composito KDIGO" />
 </p>
 
 - **Target eGFR ridotto (< 60 ml/min):** L'insufficienza di filtrazione altera profondamente il profilo biochimico sierico. I modelli raggiungono un'AUROC di **0,841** nella coorte di sviluppo e **0,886–0,914** su NHANES.
@@ -483,7 +483,7 @@ In data 22 settembre 2026, il comitato di ricerca ha autorizzato lo sblocco del 
 📂 **Sorgente locale:** [`docs/index.html`](docs/index.html), [`docs/app.js`](docs/app.js), [`docs/data.js`](docs/data.js), [`docs/app.css`](docs/app.css)
 
 <p align="center">
-  <img src="analytics/benchmark_thesis/01_all_models_comprehensive_comparison.png" width="70%" alt="Dashboard K-Risk Comprehensive Comparison" />
+  <img src="docs/charts/01_all_models_comprehensive_comparison.png" width="70%" alt="Dashboard K-Risk Comprehensive Comparison" />
 </p>
 
 ### Caratteristiche della piattaforma:
@@ -581,7 +581,6 @@ MetaRisk/
 │   ├── phase_d/               Diagnostica del data ceiling, controlli positivi e modelli avanzati
 │   ├── presentation/          Figure riassuntive ad alta definizione per la discussione di tesi
 │   ├── quality/               Curve DCA di net benefit e analisi dei costi sanitari
-│   ├── soglia_ai/             Grafici su AI non supervisionata, NHANES e mortalità
 │   └── test/                  Risultati ufficiali dell'esecuzione sul Test Set sigillato
 ├── configs/
 │   └── config.yaml            Unica fonte di verità: percorsi, seed 42, soglie e feature groups
