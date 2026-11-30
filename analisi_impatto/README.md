@@ -3,8 +3,9 @@
 Codice e risultati aggregati delle analisi successive alle Fasi A–E: apprendimento non
 supervisionato confrontato con KDIGO, confine dell'AI rispetto alla soglia di ACR 30,
 replica esterna e mortalità su NHANES, separazione dei due criteri KDIGO (filtrazione e
-albuminuria). Sono tutte analisi **post-hoc**, decise dopo aver visto i risultati delle fasi
-registrate in `configs/config.yaml`.
+albuminuria), più il codice delle figure e delle verifiche del capitolo 4 della tesi. Sono
+tutte analisi **post-hoc**, decise dopo aver visto i risultati delle fasi registrate in
+`configs/config.yaml`.
 
 Ogni script dichiara nella docstring il tipo di esperimento:
 
@@ -146,7 +147,8 @@ analisi_impatto/
 │   ├── non_supervisionato/    passo 0, parte A, parte B (split G e T), XAI, post-hoc, figure
 │   ├── impatto/               screening a parità di testati contro la regola diabete/ipertensione
 │   ├── confine_ai/            punti 2–7: corpo lungo l'ACR, NHANES, mortalità, trasporto
-│   └── filtrazione/           eGFR < 60 e ACR ≥ 30 separati, replica e trasporto su NHANES
+│   ├── filtrazione/           eGFR < 60 e ACR ≥ 30 separati, replica e trasporto su NHANES
+│   └── capitolo4/             figure e verifiche dei numeri del capitolo 4 della tesi
 └── 04_esperimenti/            uscite (CSV, figure, log) con la stessa suddivisione
 ```
 
@@ -175,8 +177,18 @@ Fasi A–E in `analytics/`.
    I punti 4–7 richiedono i dati NHANES (sotto).
 5. Filtrazione (`codice/filtrazione/`): `01_addestra.py --bersaglio {G,A} --modelli ...`
    (CV annidata 5 × 5), poi `02_valuta.py`, `03_nhanes.py`, `04_nhanes_trasporto.py`.
+6. Capitolo 4 della tesi (`codice/capitolo4/`), dopo i punti 1–5. Le figure vanno in
+   `docs/analytics/capitolo4/`, i CSV di risultato in `04_esperimenti/capitolo4/`:
+   1. `s41_criteri.py`, poi `s41_figure.py` (`fig4_1`–`fig4_3`)
+   2. `s42_44_figure.py` (`fig4_4`–`fig4_6` e `s44_candidati.csv`)
+   3. `s45_46_figure.py` (`fig4_7`–`fig4_9`)
+   4. `v47_48_verifiche.py`, poi `s47_48_figure.py` (`fig4_10`, `fig4_11`)
+   5. `v49_verifiche.py`, poi `s49_figure.py` (`fig4_12`)
+   6. `mortalita_trovati.py`: mortalità dei casi trovati in più dal modello trasportato in NHANES
 
-Le figure dei punti del confine AI sono copiate anche in `analytics/soglia_ai/`.
+   `v47_48_verifiche.py` e `v49_verifiche.py` scrivono in `04_esperimenti/capitolo4/` file `v4*`
+   non versionati: i dati intermedi delle figure `fig4_10` e `fig4_12` e il ricalcolo dei numeri.
+   `v47_48_verifiche.py`, `v49_verifiche.py` e `mortalita_trovati.py` richiedono i dati NHANES.
 
 ## Dati NHANES
 
