@@ -9,7 +9,7 @@ Ricalibrazione (Platt annidato): per ogni fold esterno il modello con i parametr
 riaddestrato sui 5 fold interni bilanciati e predice le righe interne reali; la regressione di
 Platt su logit(p) si applica alle previsioni del fold esterno.
 "nessuna correzione" = risultati della Fase A (per XGBoost l'analisi di sensibilità depth_1_12).
-Il test set non viene letto. Protocollo: Notepad, "Fase B — protocollo fissato prima dei risultati".
+Il test set non viene letto. Protocollo: blocco phase_b di configs/config.yaml.
 """
 import argparse
 import json

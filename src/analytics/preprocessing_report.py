@@ -142,7 +142,7 @@ def imputation_plot(feature_set):
                      textcoords="offset points", fontsize=8, color=TEXT_SECONDARY)
     for ax in axes:
         ax.grid(axis="y")
-    fig.suptitle(f"Imputazione, set {feature_set}: adottato {chosen} (in blu, motivazione nel Notepad)",
+    fig.suptitle(f"Imputazione, set {feature_set}: adottato {chosen} (in blu)",
                  x=0.01, ha="left", fontweight="bold")
     fig.subplots_adjust(top=0.82)
     save(fig, SECTION, f"04_imputation_{feature_set}")

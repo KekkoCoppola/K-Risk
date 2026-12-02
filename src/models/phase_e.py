@@ -1,4 +1,4 @@
-"""Fase E: richieste dei relatori (analisi post-hoc ed esplorativa, registrata il 29/09/2026).
+"""Fase E: modelli aggiuntivi (analisi post-hoc ed esplorativa, registrata il 29/09/2026).
 
 (1) Zoo: undici famiglie di modelli mai provate nelle fasi A-D, sul target composito binario, con la
     stessa validazione annidata; le sette famiglie già calcolate si riusano senza riaddestrarle

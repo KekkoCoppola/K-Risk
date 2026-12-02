@@ -1,4 +1,4 @@
-"""Valutazione della Fase A sulle previsioni out-of-fold del training (domande 1-4 dello Scope).
+"""Valutazione della Fase A sulle previsioni out-of-fold del training (domande 1-4).
 
 1. discriminazione: AUC e PR-AUC; precision, recall, specificità e quota da testare alla soglia
 2. probabilità per livello KDIGO e test di tendenza di Jonckheere-Terpstra
@@ -9,7 +9,7 @@ sensibilità no_consequence contro main.
 
 Legge solo train.csv (target e livello KDIGO) e le previsioni out-of-fold: il test set non viene
 letto. Soglia e fasce stimate qui si applicheranno una volta sola al test, alla fine.
-Scelte fissate prima dei risultati: Notepad, sezione "Fase A — valutazione".
+Scelte fissate prima dei risultati: blocco evaluation di configs/config.yaml.
 """
 import argparse
 from itertools import combinations

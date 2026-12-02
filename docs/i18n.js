@@ -883,8 +883,6 @@ window.KRISK_I18N = {
       foot_left: "<strong>K-Risk</strong> · Prototipo interattivo della tesi",
       // r.65, r.70, r.97, r.103
       foot_center: "Francesco Coppola · Università degli Studi di Salerno · Corso di Laurea Triennale in Informatica · Anno Accademico 2025/2026",
-      // r.91
-      foot_supervisors: "Relatori: Dott.ssa Fabiola De Marco, Dott. Domenico Rossi",
       // r.1084
       foot_code: "Codice: github.com/KekkoCoppola/K-Risk"
     },
@@ -1764,8 +1762,6 @@ window.KRISK_I18N = {
       foot_left: "<strong>K-Risk</strong> · Interactive prototype of the thesis",
       // r.65, r.70, r.97, r.103
       foot_center: "Francesco Coppola · University of Salerno · Bachelor's Degree in Computer Science · Academic Year 2025/2026",
-      // r.91
-      foot_supervisors: "Supervisors: Dr Fabiola De Marco, Dr Domenico Rossi",
       // r.1084
       foot_code: "Code: github.com/KekkoCoppola/K-Risk"
     }

@@ -1,4 +1,4 @@
-"""Grafici per la presentazione ai relatori (01/10/2026). Analisi descrittiva post-hoc: legge solo le
+"""Grafici riassuntivi dei risultati (01/10/2026). Analisi descrittiva post-hoc: legge solo le
 previsioni out-of-fold già salvate (fasi A, B, D, E) e train.csv; nessun modello riaddestrato, test set mai letto.
 
 01_tutte_le_varianti: AUROC (media dei 5 fold esterni) di ogni modello completo, per metodologia, con i

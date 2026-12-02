@@ -8,7 +8,7 @@
   correzione" con Nadeau-Bengio; calibrazione (intercetta, pendenza, Brier: Van Calster et al.
   2016) grezza e ricalibrata; soglia "ingenua" 0,5 sulle probabilità grezze
 Legge solo train.csv e le previsioni out-of-fold: il test set non viene letto.
-Protocollo: Notepad, "Fase B — protocollo fissato prima dei risultati".
+Protocollo: blocco phase_b di configs/config.yaml.
 """
 import numpy as np
 import pandas as pd

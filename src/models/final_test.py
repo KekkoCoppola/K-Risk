@@ -1,7 +1,7 @@
 """Conferma finale sul test set: si esegue UNA volta sola.
 
-Protocollo: Notepad, "Conferma finale sul test set — protocollo" (22/09/2026), e blocco final_test
-di configs/config.yaml, entrambi fissati prima di scrivere questo codice. Nessun modello nuovo e
+Protocollo: blocco final_test di configs/config.yaml, fissato il 22/09/2026 prima di scrivere
+questo codice. Nessun modello nuovo e
 nessun riaddestramento: si usano i modelli finali già salvati; soglie e fasce sono quelle stimate
 sulle previsioni out-of-fold e non vengono mai ristimate sul test.
 

@@ -5,7 +5,7 @@
   training di ogni fold viene bilanciato una volta sola e salvato in
   data/augmented/<tecnica>/<set>/<fold>.npz, così tutti i modelli vedono gli stessi dati
 La validazione resta sempre reale; il livello KDIGO serve solo per pesi e generazione e non entra
-mai fra le variabili. Protocollo: Notepad, "Fase B — protocollo fissato prima dei risultati".
+mai fra le variabili. Protocollo: blocco phase_b di configs/config.yaml.
 """
 import argparse
 import hashlib

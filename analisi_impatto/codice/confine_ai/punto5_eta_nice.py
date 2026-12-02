@@ -4,7 +4,6 @@ Piano fissato prima: analisi_impatto/04_esperimenti/confine_ai/piano_punto5.md
 Jinuo: solo training, OOF del RF Fase A. NHANES: RF in CV come nel punto 4c.
 """
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
@@ -26,7 +25,6 @@ sys.path.insert(0, str(ROOT))
 from src.data import kidney  # noqa: E402
 
 OUT = ROOT / "analisi_impatto/04_esperimenti/confine_ai/punto5"
-FIGDIR = ROOT / "analytics/soglia_ai/punto5"
 ETA = 60
 
 
@@ -131,11 +129,9 @@ def figura(t):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    FIGDIR.mkdir(parents=True, exist_ok=True)
     t = pd.DataFrame(jinuo() + nhanes())
     t.to_csv(OUT / "P5_eta_nice.csv", index=False)
     figura(t)
-    shutil.copy(OUT / "fig1_eta_nice.png", FIGDIR / "fig1_eta_nice.png")
     pd.set_option("display.width", 250)
     print(t.to_string(index=False))
 

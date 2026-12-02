@@ -38,7 +38,7 @@ _spec_s.loader.exec_module(S)
 OUT = ROOT / "analisi_impatto/04_esperimenti/non_supervisionato/parteB/T"
 EX = CONFIG["features"]["exclude"]
 TARGET_COLS = set(EX["leakage"]) | set(EX["renal_exams"])
-# le 10 classificazioni derivate del gruppo `leakage` (CLAUDE.md, "Variabili escluse per leakage")
+# le 10 classificazioni derivate del gruppo `leakage` (configs/config.yaml, features.exclude.leakage)
 CLASSIFICATIONS = {"highCr", "HighUmALB", "HighACR", "ACR3degree", "GFR5lev", "GFR6levG5", "EUGFRabACR012",
                    "EUGFR90UACR01", "EUGFR60abACR012", "UACRGFR"}
 

@@ -13,7 +13,7 @@ riaddestramento; il test set non viene letto.
 6-7. punti operativi a 0,05 e 0,07 e costo per caso trovato ($49 a test ACR, Cusick et al. 2023)
 8.   calibrazione dentro i sottogruppi
 Nessun test formale e nessun intervallo sul net benefit (Vickers et al. 2023).
-Protocollo: Notepad, "Qualita' e utilita' clinica - protocollo post-hoc".
+Protocollo: blocco quality di configs/config.yaml.
 """
 import numpy as np
 import pandas as pd
@@ -321,7 +321,7 @@ def calibration_row(y, p, samples, alpha=ALPHA, simple_samples=None):
     samples: bootstrap stratificato sul livello KDIGO, come fissato nel protocollo. Ogni livello
     sopra "basso" e' positivo per definizione, quindi quei campioni hanno tutti lo stesso numero di
     eventi e gli intervalli di intercetta e O:E escludono la variabilita' della prevalenza.
-    simple_samples: bootstrap semplice, colonne *_simple (deviazione dichiarata nel Notepad)."""
+    simple_samples: bootstrap semplice, colonne *_simple (deviazione dichiarata dal protocollo)."""
     y, p = np.asarray(y), np.asarray(p, dtype=float)
     row = calibration(y, p)
     row["oe_ratio"] = float(y.sum() / p.sum())
