@@ -162,11 +162,11 @@ window.KRISK_I18N = {
       c5_l3: "Il guadagno di {{22}} casi sulla regola delle linee guida non è una stima cieca.",
       c5_l4: "Sulla popolazione esterna il modello usa le sole {{14}} variabili comuni, e le probabilità trasportate sottostimano il rischio.",
       c5_l5: "L'analisi della mortalità è stata decisa dopo i risultati principali e resta un'associazione osservazionale, non un effetto causale.",
-      c5_l6: "Il modello non sostituisce l'esame delle urine.",
+      c5_l6: "Il modello non sostituisce l'esame renale.",
       c5_s1: "Una coorte con due misure dell'ACR a distanza di almeno tre mesi, e con unità documentate, darebbe un'etichetta conforme alla definizione KDIGO.",
       c5_s2: "Il confronto a parità di esami va confermato su una coorte che non abbia partecipato alla scelta del modello.",
-      c5_s3: "Il posto del modello è il primo passo di uno screening in due tempi, in cui il modello sceglie chi inviare all'esame delle urine.",
-      c5_s4: "Il prototipo interattivo, che oggi mostra solo risultati aggregati, potrebbe diventare lo strumento con cui calcolare il rischio individuale.",
+      c5_s3: "Il modello potrebbe aiutare a decidere chi mandare all'esame renale, soprattutto fra i non diabetici, per i quali le linee guida non prevedono uno screening sistematico.",
+      c5_s4: "Il prototipo interattivo, che oggi mostra solo risultati aggregati, potrebbe diventare lo strumento per questa scelta, dopo una ricalibrazione e una verifica prospettica.",
 
       // ===== Scheda: Dataset =====
       // r.415
@@ -475,7 +475,7 @@ window.KRISK_I18N = {
       // r.1159
       fig44_cap: "Effetto del bilanciamento (riga grigia = nessuna correzione): (A) sensibilità a soglia {{0.5}}; (B) casi gravi trovati su 71 a sensibilità globale {{0.90}}; (C) probabilità media pre-ricalibrazione.",
       // r.1163
-      bil_p5: "Alla soglia {{0.5}} il bilanciamento appare efficace (RF da {{0.000}} a {{0.626}} [{{57.9}}–{{67.1}}%] col sottocampionamento), ma a sensibilità complessiva {{0.90}} il vantaggio scompare: da 54–67/71 casi gravi senza correzione a 63–68/71 (RF al massimo +3; p di Holm = 1 in tutti i 24 confronti appaiati; Figura 4.4).",
+      bil_p5: "Alla soglia {{0.5}} il bilanciamento appare efficace (sensibilità della RF da {{0.000}} a {{0.626}} [{{0.579}}–{{0.671}}] col sottocampionamento), ma a sensibilità complessiva {{0.90}} il vantaggio scompare: da 54–67/71 casi gravi senza correzione a 63–68/71 (RF al massimo +3; p di Holm = 1 in tutti i 24 confronti appaiati; Figura 4.4).",
       // r.1165
       bil_p6: "Il guadagno a {{0.5}} nasce dalla sovrastima delle probabilità (media RF {{0.466}} col sottocampionamento; Brier da {{0.083}} a {{0.222}}, riportato a {{0.083}} da Platt; effetto analogo a Van Den Goorbergh et al., 2022). CTGAN riduce anche l'AUROC ({{0.569}}–{{0.669}} vs {{0.675}}–{{0.703}}).",
 
@@ -1041,11 +1041,11 @@ window.KRISK_I18N = {
       c5_l3: "The gain of {{22}} cases over the guideline rule is not a blind estimate.",
       c5_l4: "In the external population the model uses only the {{14}} common variables, and the transported probabilities underestimate the risk.",
       c5_l5: "The mortality analysis was decided after the main results and remains an observational association, not a causal effect.",
-      c5_l6: "The model does not replace the urine test.",
+      c5_l6: "The model does not replace the kidney test.",
       c5_s1: "A cohort with two ACR measurements at least three months apart, and with documented units, would give a label that complies with the KDIGO definition.",
       c5_s2: "The equal-tests comparison must be confirmed on a cohort that did not take part in choosing the model.",
-      c5_s3: "The model's place is the first step of a two-stage screening, in which the model chooses whom to send to the urine test.",
-      c5_s4: "The interactive prototype, which today shows only aggregate results, could become the tool for calculating individual risk.",
+      c5_s3: "The model could help decide whom to send for the kidney test, especially among people without diabetes, for whom the guidelines do not recommend systematic screening.",
+      c5_s4: "The interactive prototype, which today shows only aggregate results, could become the tool for this choice, after recalibration and a prospective evaluation.",
 
       // ===== Tab: Dataset =====
       // r.415
@@ -1354,7 +1354,7 @@ window.KRISK_I18N = {
       // r.1159
       fig44_cap: "Effect of balancing (grey row = no correction): (A) sensitivity at threshold {{0.5}}; (B) severe cases found out of 71 at {{0.90}} global sensitivity; (C) mean pre-recalibration probability.",
       // r.1163
-      bil_p5: "At threshold {{0.5}} balancing appears effective (RF from {{0.000}} to {{0.626}} [{{57.9}}–{{67.1}}%] with undersampling), but at fixed {{0.90}} overall sensitivity the gain vanishes: 54–67/71 severe cases without correction vs 63–68/71 (RF at most +3; Holm p = 1 in all 24 paired comparisons; Figure 4.4).",
+      bil_p5: "At threshold {{0.5}} balancing appears effective (RF sensitivity from {{0.000}} to {{0.626}} [{{0.579}}–{{0.671}}] with undersampling), but at fixed {{0.90}} overall sensitivity the gain vanishes: 54–67/71 severe cases without correction vs 63–68/71 (RF at most +3; Holm p = 1 in all 24 paired comparisons; Figure 4.4).",
       // r.1165
       bil_p6: "The {{0.5}} effect comes from probability inflation (mean RF {{0.466}} under undersampling; Brier rises from {{0.083}} to {{0.222}}, restored to {{0.083}} by Platt; consistent with Van Den Goorbergh et al., 2022). CTGAN also lowers AUROC ({{0.569}}–{{0.669}} vs {{0.675}}–{{0.703}}).",
 
