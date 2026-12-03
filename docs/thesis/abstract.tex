@@ -1,0 +1,37 @@
+\DocumentMetadata{pdfstandard=a-1b, lang=it-IT}
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\linespread{1.3}
+\usepackage{parskip}
+\pagestyle{empty}
+\usepackage{hyperref}
+\hypersetup{
+	pdftitle={Abstract - Profili Clinici e Metabolici per l'Individuazione del Danno Renale Occulto},
+	pdfauthor={Francesco Coppola}
+}
+
+
+\begin{document}
+	\begin{center}
+		{\large\textsc{Università degli Studi di Salerno}}\\[1mm]
+		Dipartimento di Informatica -- Corso di Laurea Triennale in Informatica\\[6mm]
+		{\Large\bfseries Profili Clinici e Metabolici per l'Individuazione del Danno Renale Occulto: Modelli di Machine Learning e Stratificazione KDIGO}\\[5mm]
+		Candidato: Francesco Coppola \quad Relatori: Dott.ssa Fabiola De Marco, Dott. Domenico Rossi\\[1mm]
+		Anno Accademico 2025/2026
+	\end{center}
+	\section*{Abstract}
+	
+La malattia renale cronica è frequente e spesso non riconosciuta da chi ne è affetto, anche se per individuarla bastano un esame del sangue e uno delle urine. Questi esami vengono prescritti soprattutto a chi ha già un motivo preciso, come il diabete. Per chi non ha il diabete manca un'indicazione analoga, e i modelli di rischio proposti in letteratura dicono di rado cosa cambierebbe nella pratica rispetto ai criteri usati oggi. 
+
+Questo lavoro affronta lo stesso problema senza alcun esame renale fra gli ingressi. Dai dati pubblici di un'indagine su 5.801 adulti di etnia Jinuo si costruisce l'etichetta secondo i criteri KDIGO, poi gli esami che la definiscono vengono esclusi e restano 74 variabili raccolte in una normale visita. Modelli supervisionati e non supervisionati sono stimati in validazione incrociata annidata, verificati su un insieme di test letto una sola volta e applicati senza riaddestramento a 34.494 adulti statunitensi dell'indagine NHANES.
+
+A parità di esami prescritti il modello individua 22 malati in più della regola basata su diabete e ipertensione (IC 95\% da 6 a 38). Il guadagno non dipende dalla scelta del modello, perché 63 dei 71 modelli confrontati superano la regola. Resta a 21 casi anche fissando al valore mediano la creatinina urinaria, legata alla massa muscolare. Sull'insieme di test la Random Forest raggiunge un'AUROC di 0,743, che conferma lo 0,703 della validazione incrociata, e dal solo sangue la filtrazione ridotta si riconosce con un'AUROC fino a 0,837. Il rischio stimato rispetta anche la gravità clinica. Con una soglia fissata per trovare il 90\% dei casi, i modelli riconoscono fino a 47 dei 50 casi di rischio alto e fino a 20 dei 21 di rischio molto alto.
+
+Il vantaggio si trasferisce a una popolazione mai vista. Su NHANES il modello trova 410 malati in più della regola (da 351 a 469), e a parità di età e sesso questi casi hanno un rischio di morte compatibile con quello dei casi che la regola già individua (HR 0,92; IC 95\% 0,65--1,30). Nella coorte di sviluppo l'apprendimento non supervisionato, senza mai vedere un caso, trova tanti positivi quanti la regola delle linee guida. Coglie inoltre un rischio che la soglia KDIGO non separa. Fra 28.433 statunitensi sani secondo KDIGO, ogni deviazione standard in più del suo punteggio corrisponde a un rischio di morte cardiovascolare 1,38 volte maggiore (da 1,20 a 1,58), mentre con le morti accidentali l'associazione non è significativa. Per la filtrazione ridotta, infine, l'acido urico aggiunto a un punteggio di cinque variabili porta l'AUROC su NHANES da 0,886 a 0,914.
+
+Il contributo è di metodo: una valutazione priva di \textit{leakage}, un confronto diretto con la regola che il medico applica oggi e una verifica su una popolazione esterna. Il modello non sostituisce l'esame delle urine, ma a parità di esami indica a chi prescriverlo meglio della regola attuale.
+	
+\end{document}

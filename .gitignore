@@ -83,3 +83,10 @@ analisi_impatto/codice/giro2/out/*
 analisi_impatto/04_esperimenti/G_fedelta_xai/
 # capitolo4: verifiche e dati intermedi delle figure, ricreati dagli script v4*_verifiche.py
 analisi_impatto/04_esperimenti/capitolo4/v4*
+
+# versioni pdfa dei pdf
+docs/thesis/main.xmpdata
+docs/thesis/pdfa.xmpi
+
+#abstract
+!docs/thesis/abstract.pdf
